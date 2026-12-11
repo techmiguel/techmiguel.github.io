@@ -47,3 +47,5 @@ The wake word also runs in your browser, with the same front-end and the same we
 Every error message is prerecorded in the firmware, so NEO can tell you the server is down without a server. Wi-Fi sleeps after 10 min idle and the CPU drops to 80 MHz while the wake word keeps listening.
 
 A compact custom PCB (NEO Lite, 31 × 43 mm) is designed in KiCad and ready for assembly.
+
+{% include model-viewer.html file="/assets/3d/neo-lite-pcb.glb" caption="NEO Lite, 31 × 43 mm — the USB-C and the two buttons have no 3D model in the KiCad 10 library" alt="3D model of the NEO Lite board" %}
