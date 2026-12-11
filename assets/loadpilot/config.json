@@ -7,6 +7,15 @@
    "nominalW": 0.0,
    "minOnS": 0,
    "minOffS": 180,
+   "params": {
+    "socLowPct": 40,
+    "hystPct": 5,
+    "normalOn": 3600,
+    "normalOff": 3600,
+    "austereOn": 3600,
+    "austereOff": 18000,
+    "minOffS": 180
+   },
    "default": {
     "type": "cycle",
     "onS": 3600,
@@ -77,6 +86,12 @@
    "nominalW": 600.0,
    "minOnS": 1200,
    "minOffS": 0,
+   "params": {
+    "surplusW": 800,
+    "socMinPct": 60,
+    "minOnS": 1200,
+    "nominalW": 600
+   },
    "default": {
     "type": "off",
     "onS": 0,
@@ -115,6 +130,7 @@
    "nominalW": 0.0,
    "minOnS": 0,
    "minOffS": 0,
+   "params": {},
    "default": {
     "type": "off",
     "onS": 0,
@@ -146,6 +162,7 @@
    "nominalW": 0.0,
    "minOnS": 0,
    "minOffS": 0,
+   "params": {},
    "default": {
     "type": "off",
     "onS": 0,
@@ -184,6 +201,7 @@
    "nominalW": 0.0,
    "minOnS": 0,
    "minOffS": 0,
+   "params": {},
    "default": {
     "type": "off",
     "onS": 0,

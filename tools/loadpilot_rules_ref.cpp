@@ -52,15 +52,26 @@ static void printAction(const Action& a) {
   printf("{\"type\":\"%s\",\"onS\":%u,\"offS\":%u}", t, (unsigned)a.onS, (unsigned)a.offS);
 }
 
+// Parámetros con los que las plantillas construyen cada configuración: son los
+// que la demo deja editar (y con los que el port a JS tiene que reproducirlas).
+static const char* paramsOf(const char* kind) {
+  if (strcmp(kind, "freezer") == 0)
+    return "{\"socLowPct\":40,\"hystPct\":5,\"normalOn\":3600,\"normalOff\":3600,"
+           "\"austereOn\":3600,\"austereOff\":18000,\"minOffS\":180}";
+  if (strcmp(kind, "pump") == 0)
+    return "{\"surplusW\":800,\"socMinPct\":60,\"minOnS\":1200,\"nominalW\":600}";
+  return "{}";
+}
+
 static void printConfigs() {
   printf("{\"relays\":[");
   for (int r = 0; r < 5; r++) {
     const RelayConfig& c = configs[r];
     if (r) printf(",");
     printf("{\"kind\":\"%s\",\"name\":\"%s\",\"essential\":%s,\"nominalW\":%.1f,"
-           "\"minOnS\":%u,\"minOffS\":%u,\"default\":",
+           "\"minOnS\":%u,\"minOffS\":%u,\"params\":%s,\"default\":",
            kinds[r], c.name, c.essential ? "true" : "false", (double)c.nominalW,
-           (unsigned)c.minOnS, (unsigned)c.minOffS);
+           (unsigned)c.minOnS, (unsigned)c.minOffS, paramsOf(kinds[r]));
     printAction(c.defaultAction);
     printf(",\"rules\":[");
     for (int i = 0; i < c.nRules; i++) {

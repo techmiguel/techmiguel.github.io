@@ -12,8 +12,39 @@ const here = dirname(fileURLToPath(import.meta.url));
 const site = dirname(here);
 
 const LP = require(join(site, 'assets', 'js', 'loadpilot-rules.js'));
+const Config = require(join(site, 'assets', 'js', 'loadpilot-config.js'));
 const config = JSON.parse(readFileSync(join(site, 'assets', 'loadpilot', 'config.json'), 'utf8'));
 const cases = JSON.parse(readFileSync(join(here, 'loadpilot_expected.json'), 'utf8'));
+
+// 0) Las plantillas del port tienen que producir exactamente las configuraciones
+//    que construyó el C++ con Templates.h.
+function stable(v) {
+  if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+  if (v && typeof v === 'object') {
+    return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+  }
+  return typeof v === 'number' ? String(Math.round(v * 1e6) / 1e6) : JSON.stringify(v);
+}
+const byKind = {};
+config.relays.forEach(r => { byKind[r.kind] = r; });
+const built = Config.build({
+  freezer: byKind.freezer.params,
+  pump: byKind.pump.params,
+  ac: byKind.ac.params
+});
+let configBad = 0;
+for (const b of built) {
+  const ref = byKind[b.kind];
+  if (stable(b) !== stable(ref)) {
+    configBad++;
+    console.log(`  config distinta para ${b.kind}`);
+    console.log('    JS :', stable(b).slice(0, 220));
+    console.log('    C++:', stable(ref).slice(0, 220));
+  } else {
+    console.log(`  ${b.kind.padEnd(8)} config idéntica a Templates.h`);
+  }
+}
+if (configBad) { console.log('PLANTILLAS DISTINTAS'); process.exit(1); }
 
 let bad = 0;
 const byRelay = {};

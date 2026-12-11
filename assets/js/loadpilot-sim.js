@@ -25,14 +25,8 @@
   var DAY_S = 86400;
   var SAMPLE_S = 60;            // resolución de la traza
 
-  // Cargas nominales del escenario (W)
-  var LOADS = {
-    freezer: { nominalW: 150, base: 0 },
-    pump: { nominalW: 600, base: 0 },
-    ac: { nominalW: 1200, base: 0 },
-    lights: { nominalW: 200, base: 0 },
-    emergency: { nominalW: 60, base: 0 }
-  };
+  // Cargas nominales por defecto (W); la demo las deja editar.
+  var LOADS = { freezer: 150, pump: 600, ac: 1200 };
   var HOUSE_BASE_W = 250;
 
   function pvAt(t, peak) {
@@ -66,6 +60,8 @@
     var relays = opts.relays;
     var engines = opts.engines;
     var capacityWh = opts.capacityWh || 5000;
+    var baseW = opts.baseW == null ? HOUSE_BASE_W : opts.baseW;
+    var loads = opts.loads || LOADS;
     var pvPeak = opts.pvPeakW || 3000;
     var outageFrom = opts.outageStartMin == null ? -1 : opts.outageStartMin;
     var outageTo = opts.outageEndMin == null ? -1 : opts.outageEndMin;
@@ -85,9 +81,9 @@
       var grid = !inOutage;
       var pv = pvAt(t, pvPeak);
 
-      var load = HOUSE_BASE_W;
+      var load = baseW;
       for (var i = 0; i < relays.length; i++) {
-        if (relayOn[i]) load += LOADS[relays[i].kind].nominalW;
+        if (relayOn[i]) load += (loads[relays[i].kind] || 0);
       }
 
       var batteryA = grid ? Math.max(0, (pv - load) / socToVolts(soc))
