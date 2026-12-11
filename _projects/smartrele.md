@@ -29,9 +29,7 @@ A parametric FreeCAD enclosure, checked for zero interference against the assemb
 |---|---|
 | ![Enclosure closed](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_closed.png) | ![Enclosure open](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_open_with_pcb.png) |
 
-{% include model-viewer.html file="/assets/3d/smartrele-v5-pcb.glb" caption="The board, straight out of KiCad: 70 × 46 mm, relay, terminal blocks and the ESP32-C6 module" alt="3D model of the SmartRele v5 PCB with its components" %}
-
-{% include model-viewer.html file="/assets/3d/smartrele-v5-case.glb" caption="The enclosure: parametric FreeCAD model with the DIN clip and the embossed ratings" alt="3D model of the SmartRele v5 enclosure" %}
+{% include turntable.html slug="smartrele" caption="SmartRele v5, rendered with KiCad's raytracer — drag to spin" alt="360 degree view of the SmartRele v5 board" %}
 
 ## Firmware
 

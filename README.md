@@ -90,3 +90,22 @@ MinGW installed under a path with spaces makes `ld` fail on `default-manifest.o`
 2. Set `url:` in `_config.yml` to `https://miguel.dev`.
 3. DNS: apex `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` `CNAME` → `techmiguel.github.io`.
 4. Settings → Pages → *Enforce HTTPS*.
+
+## 3D: boards and enclosures
+
+The project pages show a 360° of each board, built from KiCad's own raytracer instead of a WebGL mesh — the mesh looked like plastic, the raytrace looks like the board.
+
+| Piece | File |
+|---|---|
+| Renders the frames | `tools/render_turntable.py` |
+| Player (drag to spin) | `assets/js/turntable.js`, `_includes/turntable.html` |
+| Frames | `assets/3d/turn/<slug>/frame-NN.webp` + `frames.json` |
+
+```sh
+kicad-cli pcb export step --subst-models --force -o board.step board.kicad_pcb   # si se quiere el STEP
+python tools/render_turntable.py --pcb board.kicad_pcb --slug smartrele           # 16 ángulos, ~1 MB
+```
+
+Each frame is 900 × 620 at `--quality high`, `--floor --perspective --zoom 0.78`, transparent background, converted to WebP q82 (~40 KB). 16 frames cover 360° in 22.5° steps; the player drags through them and auto-spins when idle.
+
+The earlier STEP → GLB path was removed: guessing colours from footprint names gave a plastic look that had nothing to do with the real board.

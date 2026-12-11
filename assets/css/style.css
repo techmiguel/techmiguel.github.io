@@ -466,3 +466,47 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   .about-list li { grid-template-columns: 1fr; gap: 2px; }
   .about-lead { font-size: 1.1rem; }
 }
+/* ── visor 360 fotorrealista (render de KiCad) ────────────────────────────── */
+.tt {
+  position: relative;
+  margin: 36px 0;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(70% 60% at 50% 42%, rgba(255, 255, 255, .06), transparent 70%),
+    linear-gradient(180deg, #14171e, #0b0d12);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.tt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 1px;
+  background: var(--accent2);
+  transform: rotate(45deg) translate(8px, 3px);
+  transform-origin: right;
+  opacity: .7;
+}
+.tt-canvas {
+  display: block;
+  width: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity .35s ease-out;
+}
+.tt.is-ready .tt-canvas { opacity: 1; }
+.tt.is-grabbing .tt-canvas { cursor: grabbing; }
+.tt-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: .67rem;
+  color: var(--muted);
+}
+.tt-hint { color: rgba(122, 128, 140, .65); }

@@ -1,0 +1,12 @@
+<figure class="tt" data-dir="{{ '/assets/3d/turn' | relative_url }}/{{ include.slug }}"
+        data-count="{{ include.count | default: 16 }}"
+        data-w="{{ include.width | default: 900 }}"
+        data-h="{{ include.height | default: 620 }}">
+  <canvas class="tt-canvas" role="img" aria-label="{{ include.alt | default: '360 degree view of the board' }}"></canvas>
+  <figcaption class="tt-cap">
+    <span>{{ include.caption }}</span>
+    <span class="tt-hint">drag to rotate</span>
+  </figcaption>
+</figure>
+
+<script src="{{ '/assets/js/turntable.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
