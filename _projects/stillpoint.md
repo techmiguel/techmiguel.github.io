@@ -26,7 +26,7 @@ Fall detection in a home usually means a camera on the ceiling or a pendant nobo
 |---|---|
 | ![Board top](https://raw.githubusercontent.com/techmiguel/stillpoint/main/docs/img/board_top.png) | ![Board bottom](https://raw.githubusercontent.com/techmiguel/stillpoint/main/docs/img/board_bottom.png) |
 
-{% include turntable.html slug="stillpoint" caption="The Ø60 mm board, rendered with KiCad's raytracer — drag to spin" alt="360 degree view of the Stillpoint board" %}
+{% include spin.html slug="stillpoint" caption="The Ø60 mm board — click to pause, flip to see the radar" alt="360 degree view of the Stillpoint board" %}
 
 Ø60 mm, 4 layers. The radar's 0.5 mm-pitch BGA sits on the bottom face with a solid ground on L2, a ground island on L3 under the chip and a custom DRC rule keeping every other net away. Each radar supply is a straight lane through its π filter, smallest capacitor closest to the ball.
 

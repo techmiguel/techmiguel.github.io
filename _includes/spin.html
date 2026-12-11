@@ -1,0 +1,11 @@
+<figure class="spin" data-dir="{{ '/assets/3d/spin' | relative_url }}/{{ include.slug }}/{{ include.slug }}" data-side="top">
+  <video class="spin-video" muted loop playsinline preload="none"
+         aria-label="{{ include.alt | default: '360 degree view of the board' }}"></video>
+  <div class="spin-ui">
+    <button type="button" class="spin-btn js-spin-side">↓ see the back</button>
+    <span class="spin-state js-spin-state">click to pause</span>
+  </div>
+  <figcaption class="spin-cap">{{ include.caption }}</figcaption>
+</figure>
+
+<script src="{{ '/assets/js/spin.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

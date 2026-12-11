@@ -91,21 +91,20 @@ MinGW installed under a path with spaces makes `ld` fail on `default-manifest.o`
 3. DNS: apex `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` `CNAME` → `techmiguel.github.io`.
 4. Settings → Pages → *Enforce HTTPS*.
 
-## 3D: boards and enclosures
+## 3D: the boards spin
 
-The project pages show a 360° of each board, built from KiCad's own raytracer instead of a WebGL mesh — the mesh looked like plastic, the raytrace looks like the board.
+Each project page has a 360° of its board, rendered by KiCad's raytracer and delivered as video — a WebGL mesh looked like plastic, a frame sequence stuttered, video is smooth and can be paused.
 
 | Piece | File |
 |---|---|
-| Renders the frames | `tools/render_turntable.py` |
-| Player (drag to spin) | `assets/js/turntable.js`, `_includes/turntable.html` |
-| Frames | `assets/3d/turn/<slug>/frame-NN.webp` + `frames.json` |
+| Renders + encodes | `tools/render_spin.py` |
+| Player | `assets/js/spin.js`, `_includes/spin.html` |
+| Videos | `assets/3d/spin/<slug>/<slug>-top.webm|mp4`, `-bottom.webm|mp4` |
 
 ```sh
-kicad-cli pcb export step --subst-models --force -o board.step board.kicad_pcb   # si se quiere el STEP
-python tools/render_turntable.py --pcb board.kicad_pcb --slug smartrele           # 16 ángulos, ~1 MB
+python tools/render_spin.py --pcb board.kicad_pcb --slug smartrele
 ```
 
-Each frame is 900 × 620 at `--quality high`, `--floor --perspective --zoom 0.78`, transparent background, converted to WebP q82 (~40 KB). 16 frames cover 360° in 22.5° steps; the player drags through them and auto-spins when idle.
+96 frames per side at 760 × 520, `--quality basic --floor --perspective --zoom 0.78 --background transparent`, rendered at 2.5–3 s a frame (~10 min per board for both sides). ffmpeg encodes them twice: VP9 with alpha (`yuva420p`, CRF 36) so the page background shows through, and H.264 as a fallback for browsers without VP9 alpha.
 
-The earlier STEP → GLB path was removed: guessing colours from footprint names gave a plastic look that had nothing to do with the real board.
+The player autoplays muted and loops, click pauses (with a "paused — click to spin" hint), drag scrubs the timeline, and the button swaps to the bottom-face video. Nothing downloads until the figure is 300 px from the viewport.
