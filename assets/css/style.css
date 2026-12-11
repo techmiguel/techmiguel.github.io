@@ -510,3 +510,71 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   color: var(--muted);
 }
 .tt-hint { color: rgba(122, 128, 140, .65); }
+/* ── visor 360 en video (render de KiCad) ─────────────────────────────────── */
+.spin {
+  position: relative;
+  margin: 36px 0;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(70% 60% at 50% 42%, rgba(255, 255, 255, .05), transparent 70%),
+    linear-gradient(180deg, #14171e, #0b0d12);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.spin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 1px;
+  background: var(--accent2);
+  transform: rotate(45deg) translate(8px, 3px);
+  transform-origin: right;
+  opacity: .7;
+}
+.spin-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 760 / 520;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity .3s ease-out;
+}
+.spin.is-ready .spin-video { opacity: 1; }
+.spin.is-grabbing .spin-video { cursor: grabbing; }
+.spin-ui {
+  position: absolute;
+  right: 10px;
+  bottom: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: .62rem;
+  color: var(--muted);
+}
+.spin-btn {
+  font: inherit;
+  font-family: var(--mono);
+  color: var(--text);
+  background: rgba(10, 11, 14, .72);
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.spin-btn:hover { border-color: rgba(0, 229, 255, .55); color: var(--accent); }
+.spin-state { opacity: .0; transition: opacity .2s; }
+.spin.is-paused .spin-state { opacity: .85; }
+.spin-cap {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: .67rem;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .spin-ui { bottom: 42px; right: 8px; }
+  .spin-state { display: none; }
+}

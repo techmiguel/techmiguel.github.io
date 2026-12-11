@@ -29,7 +29,7 @@ A parametric FreeCAD enclosure, checked for zero interference against the assemb
 |---|---|
 | ![Enclosure closed](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_closed.png) | ![Enclosure open](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_open_with_pcb.png) |
 
-{% include turntable.html slug="smartrele" caption="SmartRele v5, rendered with KiCad's raytracer — drag to spin" alt="360 degree view of the SmartRele v5 board" %}
+{% include spin.html slug="smartrele" caption="SmartRele v5 — click to pause, flip to see the solder side" alt="360 degree view of the SmartRele v5 board" %}
 
 ## Firmware
 

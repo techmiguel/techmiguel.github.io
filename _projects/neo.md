@@ -48,4 +48,4 @@ Every error message is prerecorded in the firmware, so NEO can tell you the serv
 
 A compact custom PCB (NEO Lite, 31 × 43 mm) is designed in KiCad and ready for assembly.
 
-{% include turntable.html slug="neo-lite" caption="NEO Lite, 31 × 43 mm, rendered with KiCad's raytracer — drag to spin" alt="360 degree view of the NEO Lite board" %}
+{% include spin.html slug="neo-lite" caption="NEO Lite, 31 × 43 mm — click to pause, flip to see the back" alt="360 degree view of the NEO Lite board" %}
