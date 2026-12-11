@@ -59,10 +59,10 @@
   function run(opts) {
     var relays = opts.relays;
     var engines = opts.engines;
-    var capacityWh = opts.capacityWh || 5000;
+    var capacityWh = opts.capacityWh == null ? 5000 : opts.capacityWh;
     var baseW = opts.baseW == null ? HOUSE_BASE_W : opts.baseW;
     var loads = opts.loads || LOADS;
-    var pvPeak = opts.pvPeakW || 3000;
+    var pvPeak = opts.pvPeakW == null ? 3000 : opts.pvPeakW;
     var outageFrom = opts.outageStartMin == null ? -1 : opts.outageStartMin;
     var outageTo = opts.outageEndMin == null ? -1 : opts.outageEndMin;
 
