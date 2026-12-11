@@ -39,3 +39,7 @@ All of it fits an ESP8266: TLS for Telegram with ~12 KB of free heap, history in
 
 - Home pilot: ECO-LV 3.6 kW, 24 V LiFePO4.
 - Client: Bluesun SPI-10K-UP installation with four freezers.
+
+## Try the rules
+
+The rule engine from `lib/core/Rules.cpp` runs in the browser against a simulated day: [cut the grid and watch the freezer ration itself](/lab/loadpilot/). The page uses the compiled C++ as its reference — 810 states, zero disagreements.
