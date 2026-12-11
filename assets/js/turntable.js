@@ -9,7 +9,7 @@
 (function (root) {
   'use strict';
 
-  var REV_MS = 14000;   // una vuelta completa cada 14 s
+  var REV_MS = 7000;    // una vuelta completa cada 7 s
 
   function attach(fig) {
     var canvas = fig.querySelector('canvas');
@@ -57,18 +57,9 @@
     function paint() {
       var d = size();
       ctx.clearRect(0, 0, d.w, d.h);
-      var base = Math.floor(pos);
-      var i0 = ((base % count) + count) % count;
-      var frac = pos - base;
-      var i1 = (i0 + 1) % count;
-
-      if (frames[i0]) ctx.drawImage(frames[i0], 0, 0, d.w, d.h);
-      if (frac > 0.004 && frames[i1]) {
-        ctx.globalAlpha = frac;
-        ctx.drawImage(frames[i1], 0, 0, d.w, d.h);
-        ctx.globalAlpha = 1;
-      }
-      if (frames[i0]) fig.classList.add('is-ready');
+      // sin fundido: mezclar dos vistas distintas se ve como doble exposición
+      var idx = ((Math.round(pos) % count) + count) % count;
+      if (frames[idx]) { ctx.drawImage(frames[idx], 0, 0, d.w, d.h); fig.classList.add('is-ready'); }
     }
 
     function loop(ts) {
@@ -117,17 +108,33 @@
       paint();
     }, { passive: false });
 
-    load(0);
-    var k = 1;
-    var timer = setInterval(function () {
-      if (k >= count) { clearInterval(timer); return; }
-      load(k++);
-    }, 55);
-
     var ro = window.ResizeObserver ? new ResizeObserver(paint) : null;
     if (ro) ro.observe(canvas);
     window.addEventListener('resize', paint);
-    requestAnimationFrame(loop);
+
+    // Los 36 cuadros pesan ~1.5 MB: se empiezan a pedir cuando la figura se
+    // acerca a la pantalla, no al cargar la página.
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      load(0);
+      var k = 1;
+      var timer = setInterval(function () {
+        if (k >= count) { clearInterval(timer); return; }
+        load(k++);
+      }, 40);
+      requestAnimationFrame(loop);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); start(); } });
+      }, { rootMargin: '300px' });
+      io.observe(fig);
+    } else {
+      start();
+    }
   }
 
   function boot() {
