@@ -7,8 +7,30 @@ layout: default
   <p class="lead">{{ site.description }}</p>
 </section>
 
+<section id="about">
+  <h2 class="label">01 / about</h2>
+  <div class="about">
+    <p class="about-lead">I'm Miguel. I build the layer where hardware and models meet: the firmware on the chip, the board it sits on, and the small model that has to run inside 8 MB of flash.</p>
+    <p>I studied at CUJAE in Havana and published my thesis on citizen environmental monitoring. Since then I have been building things that get installed rather than demoed: a mains relay, a solar load manager running at home and at a client site, a 60 GHz radar that watches a room without a camera, an ESP32 voice assistant that listens offline.</p>
+    <p>The part I enjoy is the unglamorous middle — reading a datasheet until the pinout makes sense, measuring instead of assuming, and leaving a test behind so the next person doesn't have to guess.</p>
+
+    <ul class="about-list">
+      <li><strong>Firmware</strong><span>ESP32-S3 · ESP8266 · AVR · C/C++ · FreeRTOS</span></li>
+      <li><strong>Hardware</strong><span>KiCad: schematic, PCB, DRC, JLCPCB assembly</span></li>
+      <li><strong>On-device AI</strong><span>TinyML, wake words, sensors under a byte budget</span></li>
+      <li><strong>Verification</strong><span>Design gates, measured specs, bench logs</span></li>
+    </ul>
+
+    <p class="about-contact">
+      Have something that works on the bench and misbehaves in the field?
+      <a class="about-mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      — I answer faster than a wake word.
+    </p>
+  </div>
+</section>
+
 <section id="projects">
-  <h2 class="label">01 / projects</h2>
+  <h2 class="label">02 / projects</h2>
   <div class="grid">
     {% assign projects = site.projects | sort: 'order' %}
     {% for p in projects %}
@@ -25,7 +47,7 @@ layout: default
 </section>
 
 <section>
-  <h2 class="label">02 / writing</h2>
+  <h2 class="label">03 / writing</h2>
   {% if site.posts.size > 0 %}
   <ul class="posts">
     {% for post in site.posts limit: 5 %}

@@ -29,6 +29,8 @@ A parametric FreeCAD enclosure, checked for zero interference against the assemb
 |---|---|
 | ![Enclosure closed](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_closed.png) | ![Enclosure open](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_open_with_pcb.png) |
 
+{% include model-viewer.html file="/assets/3d/smartrele-v5.glb" caption="SmartRele v5 — enclosure, board and DIN clip, meshed from the FreeCAD assembly" alt="3D model of the SmartRele v5 enclosure with the board inside" %}
+
 ## Firmware
 
 Web page and JSON REST API: manual control, timers, ON/OFF cycles and up to 16 weekly NTP schedules. OTA updates. Tasmota and ESPHome also work.
