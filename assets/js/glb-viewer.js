@@ -173,7 +173,7 @@
 
       radius = 0.5 * Math.hypot(maxs[0] - mins[0], maxs[1] - mins[1], maxs[2] - mins[2]);
       target = [(mins[0] + maxs[0]) / 2, (mins[1] + maxs[1]) / 2, (mins[2] + maxs[2]) / 2];
-      dist = radius * 2.4;
+      dist = radius * 3.7;
       draw();
     }
 
@@ -252,7 +252,7 @@
     });
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
-      dist = Math.max(radius * 1.2, Math.min(radius * 8, dist * (1 + Math.sign(e.deltaY) * 0.12)));
+      dist = Math.max(radius * 1.3, Math.min(radius * 9, dist * (1 + Math.sign(e.deltaY) * 0.12)));
     }, { passive: false });
 
     fetch(url)
