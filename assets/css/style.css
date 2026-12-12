@@ -610,15 +610,15 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 }
 .status-detail {
   margin: 3px 0 0;
-  font-size: .72rem;
+  font-size: .8rem;
   line-height: 1.7;
-  color: var(--muted);
+  color: #aeb7c4;
 }
-.status .sep { color: rgba(122, 128, 140, .45); }
+.status .sep { color: rgba(174, 183, 196, .5); }
 
 @media (max-width: 560px) {
-  .status-main { font-size: .74rem; }
-  .status-detail { font-size: .68rem; }
+  .status-main { font-size: .78rem; }
+  .status-detail { font-size: .75rem; }
 }
 /* cita de cliente en la tarjeta del proyecto */
 .card-quote {
