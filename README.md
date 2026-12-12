@@ -108,3 +108,12 @@ python tools/render_spin.py --pcb board.kicad_pcb --slug smartrele
 96 frames per side at 760 × 520, `--quality basic --floor --perspective --zoom 0.78 --background transparent`, rendered at 2.5–3 s a frame (~10 min per board for both sides). ffmpeg encodes them twice: VP9 with alpha (`yuva420p`, CRF 36) so the page background shows through, and H.264 as a fallback for browsers without VP9 alpha.
 
 The player autoplays muted and loops, click pauses (with a "paused — click to spin" hint), drag scrubs the timeline, and the button swaps to the bottom-face video. Nothing downloads until the figure is 300 px from the viewport.
+## CV
+
+`cv.pdf` at the site root, linked from the availability line and the about section.
+
+```sh
+python tools/cv/print_cv.py     # tools/cv/cv.html -> cv.pdf (Chromium, A4, one page)
+```
+
+The source is plain HTML with a print stylesheet, so the layout is edited like a page and printed like a document. If the content grows past one A4 page, the PDF silently becomes two — check with `pypdf`.

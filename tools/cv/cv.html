@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Miguel Muñoz — Embedded systems &amp; edge AI</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font: 8.5pt/1.34 "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #16181d;
+    background: #fff;
+  }
+  .mono { font-family: "Cascadia Code", Consolas, "JetBrains Mono", monospace; }
+  a { color: #0b5f6e; text-decoration: none; }
+
+  header { border-bottom: 1.4pt solid #16181d; padding-bottom: 6pt; margin-bottom: 9pt; }
+  h1 { margin: 0; font-size: 23pt; letter-spacing: -.02em; line-height: 1; }
+  .role { margin: 4pt 0 0; font-size: 10pt; color: #0b5f6e; letter-spacing: .01em; }
+  .contact { margin: 6pt 0 0; font-size: 8.2pt; color: #4a505c; }
+  .contact a { color: #4a505c; }
+  .avail { margin: 5pt 0 0; font-size: 8.2pt; }
+  .avail b { color: #16181d; }
+  .avail .dot { color: #0b5f6e; }
+
+  h2 {
+    margin: 9pt 0 4pt;
+    font-size: 8pt;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #0b5f6e;
+    border-bottom: .5pt solid #d7dae0;
+    padding-bottom: 2pt;
+  }
+  p { margin: 0 0 4pt; }
+
+  .lead { font-size: 9.6pt; color: #2b303a; }
+
+  .item { margin-bottom: 5pt; page-break-inside: avoid; }
+  .item h3 { margin: 0; font-size: 9.6pt; }
+  .item h3 span { font-weight: 400; color: #6a7180; font-size: 8.4pt; }
+  .item ul { margin: 2pt 0 0; padding-left: 11pt; }
+  .item li { margin-bottom: .5pt; }
+  .item li::marker { color: #0b5f6e; }
+
+  .skills { display: grid; grid-template-columns: 22mm 1fr; gap: 1.5pt 8pt; font-size: 8.4pt; }
+  .skills dt { color: #6a7180; }
+  .skills dd { margin: 0; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14pt; }
+  footer { margin-top: 9pt; border-top: .5pt solid #d7dae0; padding-top: 4pt; font-size: 7.4pt; color: #8a909c; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Miguel Muñoz</h1>
+  <p class="role">Embedded systems &amp; edge AI engineer — firmware, custom hardware, on-device inference</p>
+  <p class="contact mono">
+    techmigue@gmail.com &nbsp;·&nbsp; techmiguel.github.io &nbsp;·&nbsp; github.com/techmiguel &nbsp;·&nbsp; linkedin.com/in/techmigue
+  </p>
+  <p class="avail"><span class="dot">●</span> <b>Open to embedded systems roles</b> — Sevilla from March 2027 · remote in the EU · Spanish citizen, no visa or sponsorship</p>
+</header>
+
+<p class="lead">
+  I build embedded products end to end: the KiCad board that goes to fabrication, the firmware on
+  the chip, and the small model that has to fit in flash. I work the same way everywhere — measure
+  first, write the number down, and leave a test behind so the next person does not have to guess.
+</p>
+
+<h2>Selected work</h2>
+
+<div class="item">
+  <h3>NEO <span>— open-source ESP32-S3 voice assistant</span></h3>
+  <ul>
+    <li>16 KB int8 wake-word CNN on the chip: <b>95.7 %</b> on 302 clips, 0.32–0.40 s with ESP-NN kernels (2.6 s with the reference ones), 0.76 threshold.</li>
+    <li>16 kHz I2S audio, VAD, 8 MB flash partition, streaming TTS; <b>1.1 s</b> from the end of the phrase to the answer.</li>
+    <li>Power measured per state (119 / 137 / 153 / 302 mA at 5 V) and turned into a public battery model: 99 % of the budget is spent listening.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>Stillpoint <span>— 60 GHz radar that counts people and reports falls, without a camera</span></h3>
+  <ul>
+    <li>3 RX × 32 chirps × 128 samples at 10 Hz: 0.12 m range resolution, ±3.5 m/s, CA-CFAR plus a micro-motion path that finds a person by their breathing (0.1–2 Hz).</li>
+    <li>int8 CNN (15.6 KB) every 0.5 s on an EFR32MG26; Matter over Thread, no cloud, no account.</li>
+    <li>Ø60 mm 4-layer board with a 0.5 mm-pitch BGA on the bottom face, ground island under the chip and a radome milled to half a wavelength.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>SmartRele <span>— mains relay, 110–120 VAC / 10 A, ESP-12F</span></h3>
+  <ul>
+    <li>Three revisions of the same board: isolated supply, then a non-isolated buck that saves the transformer volume, then a v5 with energy metering and a hardware cut-off — each trade-off written down, not hidden.</li>
+    <li>Tested with real loads: a 200 W motor drawing <b>1.2 kW at start</b> switched 50 consecutive times without a single MCU reset.</li>
+    <li>Verified before paying for fabrication: DRC/ERC 0 errors, 4.35 mm measured clearance, duplicated 10 A path on both layers, antenna cut-out, relay held open during reset.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>LoadPilot <span>— load manager for hybrid solar inverters, installed at a client site</span></h3>
+  <ul>
+    <li>Read-only Modbus master (only functions 0x03/0x04 can be built), own coulomb-counting SOC estimator (±10–15 %) because the inverter's own gauge reads 100 % at 40 %.</li>
+    <li>Portable C++ core with 151 host tests and a simulator; 7 rules × 3 conditions per relay, 7-day history in 197 KB of flash, works without internet.</li>
+    <li>Four relays at the client's installation; the same rule engine runs in the browser on this site, checked against the compiled firmware on 810 states.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>kicad-verify <span>— verification gate for KiCad boards, for CI and AI agents</span></h3>
+  <ul>
+    <li>40 requirements, 32 verifiers, 87 tests; every requirement ends in VERIFIED, FAILED, NOT_VERIFIABLE or NOT_RUN, and nothing is VERIFIED by default.</li>
+    <li>Seeded 23 defects into a board that was actually fabricated: <b>21 block the fab gate</b> and the unmodified board passes.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>Gesture recognition <span>— IMU classifier on an ESP32-S3</span></h3>
+  <ul>
+    <li>Two Conv1D blocks on 100-sample windows of 6-axis data: <b>98.5 %</b> on 201 held-out windows, 437 KB float32 TFLite, 300 KB tensor arena in PSRAM.</li>
+    <li>The same graph re-implemented in plain JavaScript runs on the project page, matching Keras to 5 × 10⁻⁷.</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>Firmware</dt><dd>C/C++, ESP-IDF, PlatformIO, Arduino, FreeRTOS, I2S · I2C · SPI · UART, low-power and sleep design, OTA</dd>
+  <dt>Hardware</dt><dd>KiCad schematic and PCB, DRC/DFM, mains isolation and creepage, JLCPCB assembly, FreeCAD enclosures, metrology with INA219 and logic analysers</dd>
+  <dt>On-device AI</dt><dd>TensorFlow Lite and TFLite Micro, int8 quantisation, ESP-NN kernels, MFCC and feature engineering, sensor fusion</dd>
+  <dt>Software</dt><dd>Python, pytest, Git, CI, Modbus RTU, MQTT, WebSockets, plain JavaScript for the demos on this site</dd>
+</dl>
+
+<div class="two">
+  <div>
+    <h2>Education</h2>
+    <p><b>CUJAE</b>, Havana — engineering degree, undergraduate thesis on an open-hardware environmental monitoring system.</p>
+    <p>Published as González Muñoz, M. Á. &amp; Cabrera Sarmiento, A. J. (2022), <i>Revista Cubana de Transformación Digital</i> 3(3), 4–17.</p>
+  </div>
+  <div>
+    <h2>Languages</h2>
+    <p>Spanish — native<br>English — professional working proficiency</p>
+  </div>
+</div>
+
+
+
+</body>
+</html>
