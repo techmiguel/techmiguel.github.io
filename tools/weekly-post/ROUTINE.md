@@ -13,13 +13,27 @@ One post a week on https://techmiguel.github.io/blog/. Short, direct, human, in 
    - effort: **ready** (material exists) or **needs Miguel** (a photo, a measurement, an opinion).
 3. Mark one as the recommendation, and say why in one sentence.
 4. Do not repeat a topic published in the last 8 weeks; prefer the ones with real data.
-5. Notify Miguel and wait for his pick ("el 2", or his own topic).
+5. Email Miguel (Gmail `send_message`, to his own address, `htmlBody` from
+   `python3 email/make_email.py proposals/YYYY-Www.md <his address>`) with subject
+   `Blog semanal YYYY-Www: elige el tema de esta semana`. Each topic has an
+   **Aceptar** button: a mailto that opens a reply with subject
+   `[Blog semanal YYYY-Www] Acepto tema N`; he only presses Send.
 
 ## After the pick — draft (Claude)
+
+A pickup task runs every weekday evening. It searches Gmail for
+`subject:"Blog semanal" ("Acepto tema" OR "Tema propio" OR "Publica" OR "Cambios") -label:blog-procesado newer_than:10d`,
+handles each message, and labels it `blog-procesado` so it is never handled twice.
+The topic details come from the Monday email of the same week (its proposals are also
+in the email body), so the pickup does not depend on any branch.
 
 1. Write the post in `_drafts/<slug>.md` with full front matter (`title`, `description`, `tags`; `date` is added on publish).
 2. 500–800 words, structure and habits from `STYLE.md`. Only numbers that exist in the sources.
 3. Run the checklist below.
+4. Commit and push; email Miguel the draft (rendered HTML, in the thread of the Monday
+   email) with the branch name, and two buttons: **Publicar** (mailto, subject
+   `[Blog semanal YYYY-Www] Publica`) and **Pedir cambios** (subject `... Cambios`, body
+   for his notes).
 
 ## Draft done — repo link check (Claude)
 
@@ -30,10 +44,11 @@ Only **after** the draft exists: check if one of Miguel's repos is a natural ref
 
 ## Publish (Miguel approves)
 
-1. Miguel reads the draft and says "publica" (or asks for changes).
+1. Miguel reads the draft and says "publica" (button or chat), or asks for changes.
 2. Move it to `_posts/YYYY-MM-DD-<slug>.md`, add `date: YYYY-MM-DD HH:MM:SS -0400`.
 3. Add the "Next / Before this" link in the previous post if there is a real thread.
 4. Commit, push to the working branch and open a PR; merging it to `main` publishes on GitHub Pages.
+   Email Miguel the PR link: his merge is the final click.
 5. Log the post in `BACKLOG.md` under *Published*.
 
 ## Checklist before showing a draft
