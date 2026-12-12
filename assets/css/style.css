@@ -658,8 +658,8 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 /* foto en about */
 .about-intro { display: flex; gap: 20px; align-items: flex-start; margin-bottom: .4em; }
 .about-photo {
-  width: 120px;
-  height: 120px;
+  width: 180px;
+  height: 180px;
   flex-shrink: 0;
   object-fit: cover;
   border: 1px solid var(--line);
@@ -668,7 +668,7 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 .about-text p:first-child { margin-top: 0; }
 @media (max-width: 560px) {
   .about-intro { gap: 14px; }
-  .about-photo { width: 84px; height: 84px; }
+  .about-photo { width: 110px; height: 110px; }
 }
 
 /* historial y traducción al vocabulario de seguridad */
