@@ -134,7 +134,9 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 .foot a { color: var(--muted); }
 
 @media (max-width: 560px) {
-  nav a { margin-left: 14px; }
+  .nav { flex-wrap: wrap; gap: 4px 0; padding-bottom: 24px; }
+  nav { display: flex; flex-wrap: wrap; }
+  nav a { margin-left: 12px; font-size: .8rem; }
   .posts li { flex-direction: column; gap: 2px; }
 }
 
