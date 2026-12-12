@@ -581,19 +581,16 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 /* ── portada: disponibilidad ──────────────────────────────────────────────── */
 .status {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 10px;
   margin: 26px 0 0;
   font-family: var(--mono);
-  font-size: .74rem;
-  line-height: 1.85;
-  color: var(--muted);
 }
 .status-dot {
   width: 6px;
   height: 6px;
   flex-shrink: 0;
-  translate: 0 -2px;
+  margin-top: 7px;
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 9px var(--accent);
@@ -603,13 +600,21 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   0%, 100% { opacity: 1; }
   50% { opacity: .35; }
 }
-.status-text strong {
-  font-weight: 400;
+.status-body { min-width: 0; }
+.status-main {
+  margin: 0;
+  font-size: .8rem;
   color: var(--text);
-  letter-spacing: .01em;
 }
-.status .sep { color: rgba(122, 128, 140, .55); }
+.status-detail {
+  margin: 3px 0 0;
+  font-size: .72rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.status .sep { color: rgba(122, 128, 140, .45); }
 
 @media (max-width: 560px) {
-  .status { font-size: .68rem; line-height: 1.9; }
+  .status-main { font-size: .74rem; }
+  .status-detail { font-size: .68rem; }
 }
