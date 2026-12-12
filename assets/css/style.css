@@ -632,3 +632,51 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   opacity: .92;
 }.status-cv { color: var(--accent); border-bottom: 1px solid rgba(0, 229, 255, .3); padding-bottom: 1px; }
 .status-cv:hover { border-bottom-color: var(--accent); }
+/* botón de CV en la portada */
+.cv-row { margin: 0 0 22px; }
+.cv-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 9px 15px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--bg);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.cv-btn span { font-size: .66rem; opacity: .72; }
+.cv-btn:hover {
+  background: transparent;
+  color: var(--accent);
+  text-shadow: none;
+  box-shadow: 0 0 22px rgba(0, 229, 255, .18);
+}
+
+/* foto en about */
+.about-intro { display: flex; gap: 20px; align-items: flex-start; margin-bottom: .4em; }
+.about-photo {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  filter: saturate(.92) contrast(1.03);
+}
+.about-text p:first-child { margin-top: 0; }
+@media (max-width: 560px) {
+  .about-intro { gap: 14px; }
+  .about-photo { width: 84px; height: 84px; }
+}
+
+/* historial y traducción al vocabulario de seguridad */
+.about-history, .about-aero {
+  margin: 1.3em 0 0;
+  font-size: .95rem;
+  color: var(--muted);
+}
+.about-history strong { color: var(--text); font-weight: 600; }
+.about-aero { border-left: 2px solid rgba(0, 229, 255, .35); padding-left: 14px; }
+.about-aero b { color: var(--accent); font-weight: 400; }
