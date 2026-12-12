@@ -2,6 +2,7 @@
 layout: default
 ---
 <section class="hero">
+  <p class="cv-row"><a class="cv-btn" href="{{ '/cv.pdf' | relative_url }}">Download CV <span>PDF · one page</span></a></p>
   <p class="meta">// {{ site.tagline }}</p>
   <h1>Hardware that thinks<br>at the edge<span class="accent">.</span></h1>
   <p class="lead">{{ site.description }}</p>
@@ -10,7 +11,7 @@ layout: default
     <span class="status-dot" aria-hidden="true"></span>
     <div class="status-body">
       <p class="status-main">Open to embedded systems roles</p>
-      <p class="status-detail">Sevilla from March 2027 <span class="sep">·</span> remote in the EU <span class="sep">·</span> Spanish citizen, no visa or sponsorship <span class="sep">·</span> <a class="status-cv" href="{{ '/cv.pdf' | relative_url }}">CV (PDF)</a></p>
+      <p class="status-detail">Sevilla from March 2027 <span class="sep">·</span> remote in the EU <span class="sep">·</span> Spanish citizen, no visa or sponsorship</p>
     </div>
   </div>
 </section>
@@ -18,8 +19,13 @@ layout: default
 <section id="about">
   <h2 class="label">01 / about</h2>
   <div class="about">
-    <p class="about-lead">I'm Miguel. I build the layer where hardware and models meet: the firmware on the chip, the board it sits on, and the small model that has to run inside 8 MB of flash.</p>
-    <p>I studied at CUJAE in Havana and published my thesis on citizen environmental monitoring. Since then I have been building things that get installed rather than demoed: a mains relay, a solar load manager running at home and at a client site, a 60 GHz radar that watches a room without a camera, an ESP32 voice assistant that listens offline.</p>
+    <div class="about-intro">
+      <img class="about-photo" src="{{ '/assets/img/miguel.jpg' | relative_url }}" alt="Miguel at the bench, KiCad open on the laptop" width="120" height="120" loading="lazy">
+      <div class="about-text">
+        <p class="about-lead">I'm Miguel. I build the layer where hardware and models meet: the firmware on the chip, the board it sits on, and the small model that has to run inside 8 MB of flash.</p>
+        <p>I studied at CUJAE in Havana and published my thesis on citizen environmental monitoring. Since then I have been building things that get installed rather than demoed: a mains relay, a solar load manager running at home and at a client site, a 60 GHz radar that watches a room without a camera, an ESP32 voice assistant that listens offline.</p>
+      </div>
+    </div>
     <p>The part I enjoy is the unglamorous middle — reading a datasheet until the pinout makes sense, measuring instead of assuming, and leaving a test behind so the next person doesn't have to guess.</p>
 
     <ul class="about-list">
@@ -28,6 +34,10 @@ layout: default
       <li><strong>On-device AI</strong><span>TinyML, wake words, sensors under a byte budget</span></li>
       <li><strong>Verification</strong><span>Design gates, measured specs, bench logs</span></li>
     </ul>
+
+    <p class="about-history"><strong>2022 – now · independent.</strong> After the thesis I have worked on my own: an automatic transfer switch for a freezer bank, a mains relay designed, verified and sent to fabrication, LoadPilot running in a client's solar installation, and a 60 GHz radar in development. The first board I sent out was reviewed in public before it shipped — fourteen comments, two of them changed the next revision.</p>
+
+    <p class="about-aero">I have not written a DO-178C artefact or a MISRA deviation file, and I won't pretend otherwise. What I do has the same shape: a requirement carries its source, nothing is verified by default, every change is tested, and the measurements are written down next to what is still unknown. The same discipline safety-critical teams call <b>V&amp;V</b>.</p>
 
     <p class="about-contact">
       Have something that works on the bench and misbehaves in the field?
