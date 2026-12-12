@@ -620,3 +620,14 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   .status-main { font-size: .74rem; }
   .status-detail { font-size: .68rem; }
 }
+/* cita de cliente en la tarjeta del proyecto */
+.card-quote {
+  margin: 12px 0 0 !important;
+  padding-left: 10px;
+  border-left: 2px solid var(--accent2);
+  color: var(--text) !important;
+  font-size: .84rem !important;
+  font-style: normal;
+  line-height: 1.5;
+  opacity: .92;
+}

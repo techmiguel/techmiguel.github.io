@@ -48,6 +48,7 @@ layout: default
         <span class="meta">{{ p.year }}</span>
       </div>
       <p>{{ p.description }}</p>
+      {% if p.quote %}<p class="card-quote">“{{ p.quote }}”</p>{% endif %}
       <p class="tags">{{ p.tags | join: ' · ' }}</p>
     </a>
     {% endfor %}
