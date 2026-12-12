@@ -19,7 +19,7 @@ An INA219 at NEO's 5 V input, with the board powered the way the finished produc
 | Waiting for the answer | 135.1 mA | 7.5 s |
 | Speaking | 301.7 mA | 2.2 s |
 
-The speaker peaks at 797 mA when it is loud. It looks scary on the scope and it barely shows up in the energy budget.
+The speaker peaks at 797 mA when it is loud. It looks scary in the trace and it barely shows up in the energy budget.
 
 ## The arithmetic
 
