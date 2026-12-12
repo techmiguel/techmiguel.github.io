@@ -39,6 +39,6 @@ Gate fab: BLOCKED by 4
 
 ## Results
 
-Defects seeded into a board that was actually fabricated ([SmartRele](/projects/smartrele/)): **21 of 23 block the fab gate**, and the unmodified board passes. Tested on ten public KiCad 8–10 boards; every false alarm became a regression test.
+Defects seeded into a board that was actually fabricated ([SmartRele](/projects/smartrele/)): **21 of 23 block the fab gate**, and the unmodified board passes. The two that slip through are named in `docs/RESULTS.md`, and the built-in fab profiles still ship marked `confirmed: false`.
 
 > No tool can prove a board works. VERIFIED means "no defect of this kind, within this coverage".

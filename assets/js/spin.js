@@ -11,6 +11,9 @@
   'use strict';
 
   var RATE = 0.7;   // una vuelta cada ~5,7 s
+  // con "reducir movimiento" la placa empieza quieta: un click la hace girar
+  var reduceMotion = !!(root.matchMedia &&
+    root.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function attach(fig) {
     var video = fig.querySelector('video');
@@ -28,6 +31,7 @@
 
     function setSide(s) {
       if (s === side) return;
+      loaded = true;
       var t = video.currentTime || 0;
       var wasPaused = video.paused;
       side = s;
@@ -113,8 +117,10 @@
       mp4.src = base + '-' + side + '.mp4';
       mp4.type = 'video/mp4';
       video.appendChild(mp4);
+      if (reduceMotion) video.preload = 'auto';
       video.load();
       video.playbackRate = RATE;
+      if (reduceMotion) { syncState(); return; }
       var p = video.play();
       if (p && p.catch) p.catch(function () { syncState(); });
     }
