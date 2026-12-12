@@ -43,7 +43,7 @@ ADC (3 RX × 32 chirps × 128 samples, 10 Hz)
   → range FFT ─┬─ motion path: MTI + Doppler + CFAR + angle
                └─ micro-motion: 10 s of phase → breathing
   → tracks with room logic (doors, occlusion, ghosts)
-  → int8 CNN (14.6 KB) every 0.5 s → fail-safe decision → Matter
+  → int8 CNN (15.6 KB) every 0.5 s → fail-safe decision → Matter
 ```
 
 The classic failures are regression tests: a still person hidden behind someone walking is kept as *occluded*; a running fan is learned as an interferer; a mirror ghost is recognised as multipath; an unverifiable fall is reported as *uncertain*, never silenced.

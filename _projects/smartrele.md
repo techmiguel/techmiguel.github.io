@@ -13,6 +13,8 @@ image: https://raw.githubusercontent.com/techmiguel/smartRele/main/docs/pcb_top.
 
 A 66.5 × 49 mm, 2-layer board that switches a mains load from an ESP-12F. Isolated HLK-PM01 supply, fuse and varistor protection, a 16 A Omron relay, and every part on the top side — no hand soldering.
 
+That is v3.2, the revision that was built and tested. Two more followed on paper: **v4.0** swaps the isolated supply for a non-isolated LNK3206D buck (66 × 44 mm, so the whole board sits at mains potential) and was never manufactured; **v5.0** moves to an ESP32-C6 with BL0942 metering and has not been built yet.
+
 ## Design highlights
 
 - **Strict mains / low-voltage zoning** enforced by custom design rules: 4 mm between zones, 2 mm between mains nets. Measured minimum: 4.35 mm.
@@ -29,7 +31,7 @@ A parametric FreeCAD enclosure, checked for zero interference against the assemb
 |---|---|
 | ![Enclosure closed](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_closed.png) | ![Enclosure open](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_open_with_pcb.png) |
 
-{% include spin.html slug="smartrele" caption="SmartRele v5 — click to pause, flip to see the solder side" alt="360 degree view of the SmartRele v5 board" %}
+{% include spin.html slug="smartrele" caption="SmartRele v5, the design that is not built yet — click to pause, flip to see the solder side" alt="360 degree view of the SmartRele v5 board" %}
 
 ## Firmware
 

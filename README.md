@@ -110,7 +110,7 @@ python tools/render_spin.py --pcb board.kicad_pcb --slug smartrele
 The player autoplays muted and loops, click pauses (with a "paused — click to spin" hint), drag scrubs the timeline, and the button swaps to the bottom-face video. Nothing downloads until the figure is 300 px from the viewport.
 ## CV
 
-`cv.pdf` at the site root, linked from the availability line and the about section.
+`cv.pdf` at the site root, linked from the "Download CV" button at the top of the home page.
 
 ```sh
 python tools/cv/print_cv.py     # tools/cv/cv.html -> cv.pdf (Chromium, A4, one page)

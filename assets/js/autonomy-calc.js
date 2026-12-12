@@ -89,8 +89,23 @@
     return {
       wh: wh, total: total, battery: battery,
       days: usable / total,
+      usable: usable,
+      rest: rest,
       restPct: wh.rest / total * 100
     };
+  }
+
+  // Corriente en reposo que haría durar el pack 7 días, manteniendo fijo
+  // lo que cuestan las interacciones.
+  function idleTarget(r) {
+    if (r.days >= 7) return '. That already covers a week.';
+    var activeWh = r.total - r.wh.rest;
+    var restBudget = r.usable / 7 - activeWh;
+    if (restBudget <= 0 || r.rest <= 0)
+      return '. At this many interactions, no idle current lasts a week.';
+    var ma = restBudget / (V * r.rest / 3600) * 1000;
+    return '. To last a week, idle current has to fall from ' + STATES.rest.ma +
+      ' mA to ' + ma.toFixed(0) + ' mA.';
   }
 
   function render() {
@@ -128,14 +143,14 @@
       (isFinite(toDouble)
         ? '. You would need about ' + Math.round(toDouble / 10) * 10 + ' interactions a day to double the drain'
         : '') +
-      '. To last a week, idle current has to fall from 118.9 mA to ' +
-      (118.9 * (r.days / 7)).toFixed(0) + ' mA.';
+      idleTarget(r);
 
     stats.textContent = r.battery.toFixed(1) + ' Wh pack × ' + ETA.toFixed(2) +
       ' boost efficiency = ' + (r.battery * ETA).toFixed(1) + ' Wh usable · ' +
       'at rest NEO draws ' + (V * STATES.rest.ma / 1000).toFixed(2) + ' W';
   }
 
+  inSpeak.value = SPEAK_DEFAULT;
   buildLegend();
   [inN, inSpeak, inCap].forEach(function (i) { i.addEventListener('input', render); });
   render();

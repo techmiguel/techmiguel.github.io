@@ -11,7 +11,7 @@ The first board I ever designed myself is a Wi-Fi relay for 110–120 VAC, up to
 
 A single-channel relay: ESP-12F, an isolated HLK-PM01 supply, a fuse, a varistor, an Omron G5RL relay, and full assembly at the fab — SMD and through-hole, nothing soldered by hand. Two layers, 66.5 × 49 mm.
 
-The interesting part is not the parts. It is what happens when 230 V and an antenna share 33 cm².
+The interesting part is not the parts. It is what happens when mains voltage and an antenna share 33 cm².
 
 ## The checks, in the order that matters
 
