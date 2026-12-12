@@ -74,3 +74,10 @@ https://claude.ai/artifact/F4G1hZmiTnsSQYpz5scVwE — source in `review/index.ht
   `status`, `draft{title,description,tags,markdown,branch,path,repoNote,pr}`, `log[]`).
   The Monday task creates it; the pickup task updates it after every step.
 - The email buttons keep working as a fallback.
+
+### Lite page (iPhone app)
+
+https://claude.ai/artifact/8R8ot4fkrSfvzDpNK53k3W — `review/lite.html`, built by `review/build_lite.py`
+from `review/weeks/*.json`. No capabilities, so it opens on app versions that cannot run the db
+page (iOS 26.1). Its buttons prepare the reply email (open in Mail, or copy). The tasks rebuild and
+republish it after every change.
