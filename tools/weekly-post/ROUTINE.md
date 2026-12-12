@@ -62,3 +62,15 @@ Only **after** the draft exists: check if one of Miguel's repos is a natural ref
 - [ ] Internal links point to pages that exist (`_posts`, `_projects`, `lab`), not to `_drafts`; repo link only if it is natural.
 - [ ] No words from the "Avoid" list in `STYLE.md`.
 - [ ] Reads aloud in under 5 minutes.
+
+## Review page
+
+https://claude.ai/artifact/F4G1hZmiTnsSQYpz5scVwE — source in `review/index.html`.
+
+- Shows each week's topics, the draft rendered, SEO meters (title, description, words) and a history.
+- **Aceptar**, **Publicar** and **Pedir cambios** fire the pickup scheduled task right away
+  (`fire_trigger`, with the request as extra text) and record the decision in the page's db.
+- Data: db document `weeks/<YYYY-Www>` (`topics`, `recommended`, `recommendedWhy`, `choice`,
+  `status`, `draft{title,description,tags,markdown,branch,path,repoNote,pr}`, `log[]`).
+  The Monday task creates it; the pickup task updates it after every step.
+- The email buttons keep working as a fallback.

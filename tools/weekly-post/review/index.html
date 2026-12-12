@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog semanal</title>
+<meta name="claude:search" content="Panel para revisar el blog cada semana: los temas propuestos con un botón para aceptar uno, el borrador del post con su título, descripción y tags SEO, y botones para publicar o pedir cambios. Diseño limpio en blanco con tarjetas y una barra de progreso de tres pasos. También: editorial calendar, content review board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c33);--card:light-dark(#f6f7f9,#171c22);--y:#ffd84a;--ok:light-dark(#0a7a4b,#3ccf8e);--warn:light-dark(#a05a00,#ffb44a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
+h2{font-size:22px;margin:0 0 14px;font-weight:800}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+select,textarea,button{font:inherit}
+select{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.step{border-top:6px solid var(--line);padding-top:8px;font-weight:700;color:var(--mute)}
+.step.done{border-color:var(--ink);color:var(--ink)}
+.step.now{border-color:var(--y);color:var(--ink)}
+.step small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.topics{display:grid;gap:12px}
+.t{border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.t.reco{border-color:var(--ink)}
+.t.chosen{background:var(--y);border-color:var(--y);color:#101418}
+.t.chosen .mute{color:#3a3f46}
+.t h3{margin:0;font-size:18px;line-height:1.3}
+.t ul{margin:6px 0 0;padding-left:18px;font-size:15px;grid-column:1}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:20px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.t.chosen button{border-color:#101418;background:#101418;color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.t{grid-template-columns:minmax(0,1fr)}}
+aside{position:sticky;top:16px;display:grid;gap:14px}
+.box{background:var(--card);border-radius:10px;padding:16px}
+.meter{height:8px;background:var(--line);border-radius:4px;margin:4px 0 2px;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ok)}
+.meter.bad i{background:var(--warn)}
+.lbl{display:flex;justify-content:space-between;font-size:14px}
+textarea{width:100%;font-size:16px;min-height:96px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.post{border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,32px);max-width:720px}
+.post h1{font-size:clamp(26px,4vw,36px)}
+.post table{border-collapse:collapse;font-size:15px;margin:10px 0}
+.post th,.post td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:left}
+.post .tw{overflow-x:auto}
+.post a{color:inherit}
+.post code{font-size:14px;background:var(--card);padding:1px 4px;border-radius:4px}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--mute)}
+#msg{min-height:24px;font-weight:600}
+#msg.err{color:var(--warn)}
+.log{font-size:14px;margin:0;padding-left:18px}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="mute">techmiguel.github.io · blog</p>
+        <h1 id="h">Blog semanal</h1>
+      </div>
+      <label class="mute" for="wk">Semana <select id="wk"></select></label>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="s-topics">
+    <div class="wrap">
+      <h2>Temas de la semana</h2>
+      <p class="mute" id="reco"></p>
+      <div class="topics" id="topics"><div class="empty">Cargando…</div></div>
+    </div>
+  </section>
+
+  <section class="band" id="s-draft" style="border-top:1px solid var(--line)">
+    <div class="wrap grid">
+      <div>
+        <h2>Borrador</h2>
+        <div id="draft"><div class="empty">Todavía no hay borrador. Acepta un tema y Claude lo escribe.</div></div>
+      </div>
+      <aside>
+        <div class="box" id="seo"></div>
+        <div class="box">
+          <h2 style="font-size:18px">Decidir</h2>
+          <div class="acts" style="margin-bottom:12px">
+            <button id="pub" disabled>Publicar</button>
+          </div>
+          <label for="notes" class="mute" style="font-size:14px">Cambios que quieres</label>
+          <textarea id="notes" placeholder="Ej.: acorta la intro, añade la foto del banco…"></textarea>
+          <div class="acts" style="margin-top:8px"><button class="alt" id="chg" disabled>Pedir cambios</button></div>
+          <p id="msg" aria-live="polite"></p>
+        </div>
+        <div class="box">
+          <h2 style="font-size:18px">Historial</h2>
+          <ul class="log" id="log"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+{
+const PICKUP = "trig_011mZ6ayAjkh4fkSkCGRZn8R";
+const SERVER = "Claude Code Remote";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATUS = {
+  proposed: [1, "Elige un tema"],
+  drafting: [2, "Claude está escribiendo el borrador"],
+  review: [2, "Borrador listo para revisar"],
+  changes: [2, "Claude está aplicando tus cambios"],
+  publishing: [3, "Claude está abriendo el PR"],
+  pr: [3, "PR abierto: fusiónalo para publicar"],
+  published: [3, "Publicado"]
+};
+let db = null, weeks = [], cur = null, unsub = null, busy = false;
+
+function say(t, err) { const m = $("msg"); m.textContent = t; m.className = err ? "err" : ""; }
+
+function steps(w) {
+  const [n, label] = STATUS[w.status] || STATUS.proposed;
+  const names = ["Temas", "Borrador", "Publicar"];
+  $("steps").innerHTML = names.map((s, i) => {
+    const k = i + 1, cls = k < n || w.status === "published" ? "done" : k === n ? "now" : "";
+    return `<div class="step ${cls}">${s}<small>${k === n ? esc(label) : k < n ? "Hecho" : ""}</small></div>`;
+  }).join("");
+}
+
+function topics(w) {
+  $("reco").textContent = w.recommendedWhy ? `Recomendado: ${w.recommended}. ${w.recommendedWhy}` : "";
+  const locked = w.choice != null;
+  $("topics").innerHTML = (w.topics || []).map(t => {
+    const chosen = w.choice === t.n, reco = w.recommended === t.n;
+    return `<div class="t ${chosen ? "chosen" : reco ? "reco" : ""}">
+      <h3>${t.n}. ${esc(t.title)}${reco ? '<span class="tag">recomendado</span>' : ""}${chosen ? '<span class="tag">elegido</span>' : ""}</h3>
+      <button data-n="${t.n}" ${locked ? "disabled" : ""}>${chosen ? "Aceptado" : "Aceptar"}</button>
+      <ul>
+        <li><b>Gancho:</b> ${esc(t.hook)}</li>
+        <li><b>Material:</b> ${esc(t.material)}</li>
+        <li><b>Keyword:</b> ${esc(t.keyword)} · <b>Esfuerzo:</b> ${esc(t.effort)}</li>
+      </ul></div>`;
+  }).join("") || '<div class="empty">Sin temas esta semana todavía. Llegan el lunes.</div>';
+}
+
+function meter(label, len, lo, hi) {
+  const ok = len >= lo && len <= hi, pct = Math.min(100, len / hi * 100);
+  return `<div class="lbl"><span>${label}</span><span>${len} / ${lo}–${hi}</span></div>
+    <div class="meter ${ok ? "" : "bad"}"><i style="width:${pct}%"></i></div>`;
+}
+
+function draft(w) {
+  const d = w.draft;
+  if (!d || !d.markdown) {
+    $("draft").innerHTML = `<div class="empty">${w.status === "drafting" ? "Claude está escribiendo el borrador. Esta página se actualiza sola." : "Todavía no hay borrador. Acepta un tema y Claude lo escribe."}</div>`;
+    $("seo").innerHTML = '<h2 style="font-size:18px">SEO</h2><p class="mute">Aparece con el borrador.</p>';
+  } else {
+    const host = document.createElement("div"); host.className = "post";
+    const h = document.createElement("h1"); h.textContent = d.title; host.append(h);
+    const body = document.createElement("div");
+    const md = String(d.markdown).replace(/\]\((\/[^)]*)\)/g, "](https://techmiguel.github.io$1)");
+    const html = window.marked ? marked.parse(md) : null;
+    if (html && window.DOMPurify) {
+      body.innerHTML = DOMPurify.sanitize(html, {FORBID_TAGS: ["style", "form", "input", "button", "select", "textarea"], FORBID_ATTR: ["style", "color", "bgcolor"]});
+      body.querySelectorAll("table").forEach(t => { const s = document.createElement("div"); s.className = "tw"; t.replaceWith(s); s.append(t); });
+      body.querySelectorAll("a").forEach(a => { if (!/^https:\/\//.test(a.getAttribute("href") || "")) a.removeAttribute("href"); a.target = "_blank"; a.rel = "noopener"; });
+    } else body.textContent = d.markdown;
+    host.append(body);
+    $("draft").replaceChildren(host);
+    const words = (String(d.markdown).match(/\b\w+\b/g) || []).length;
+    $("seo").innerHTML = `<h2 style="font-size:18px">SEO</h2>
+      ${meter("Título", (d.title || "").length, 30, 60)}
+      ${meter("Descripción", (d.description || "").length, 140, 160)}
+      ${meter("Palabras", words, 500, 800)}
+      <p style="font-size:14px;margin-top:10px"><b>Tags:</b> ${esc((d.tags || []).join(", "))}</p>
+      <p style="font-size:14px"><b>Repo:</b> ${esc(d.repoNote || "—")}</p>
+      <p style="font-size:14px" class="mute"><code>${esc(d.path)}</code> en <code>${esc(d.branch)}</code></p>
+      ${d.pr && /^https:\/\//.test(d.pr) ? `<p style="font-size:14px"><a href="${esc(d.pr)}" target="_blank" rel="noopener">Abrir el PR</a></p>` : ""}`;
+  }
+  const canAct = !busy && ["review"].includes(w.status);
+  $("pub").disabled = !canAct;
+  $("chg").disabled = !canAct;
+  $("log").innerHTML = (w.log || []).slice(-8).reverse().map(l => `<li>${esc(l)}</li>`).join("") || '<li class="mute">Nada todavía.</li>';
+}
+
+function render(w) {
+  cur = w;
+  $("h").textContent = `Blog semanal · ${w.id}`;
+  steps(w); topics(w); draft(w);
+}
+
+function stamp() {
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+async function fire(text) {
+  const mcp = await claude.use("mcp");
+  if (!mcp) throw new Error("Sin acceso a Claude Code desde esta vista.");
+  await mcp.callTool(SERVER, "fire_trigger", {trigger_id: PICKUP, text});
+}
+
+async function act(patch, text, note) {
+  if (busy || !db || !cur) return;
+  busy = true; draft(cur); say("Enviando…");
+  try {
+    await fire(text);
+    const log = [...(cur.log || []), `${stamp()} · ${note}`];
+    await db.doc("weeks/" + cur.id).update({...patch, log});
+    say("Hecho. Claude ya está trabajando; esta página se actualiza sola.");
+  } catch (e) {
+    say("No se pudo lanzar la tarea: " + (e && e.message ? e.message : "error") + ". Usa el botón del correo.", true);
+  }
+  busy = false; if (cur) draft(cur);
+}
+
+$("topics").addEventListener("click", e => {
+  const b = e.target.closest("button[data-n]"); if (!b || !cur) return;
+  const n = +b.dataset.n, t = cur.topics.find(x => x.n === n);
+  act({choice: n, status: "drafting"},
+    `Desde la página de revisión del blog: [Blog semanal ${cur.id}] Acepto tema ${n}: ${t.title}. Gancho: ${t.hook}. Material: ${t.material}. Keyword: ${t.keyword}.`,
+    `Aceptado el tema ${n}`);
+});
+$("pub").addEventListener("click", () => {
+  const d = cur.draft || {};
+  act({status: "publishing"}, `Desde la página de revisión del blog: [Blog semanal ${cur.id}] Publica. Rama: ${d.branch}. Borrador: ${d.path}.`, "Pedido publicar");
+});
+$("chg").addEventListener("click", () => {
+  const notes = $("notes").value.trim();
+  if (!notes) { say("Escribe qué cambiar.", true); $("notes").focus(); return; }
+  const d = cur.draft || {};
+  act({status: "changes"}, `Desde la página de revisión del blog: [Blog semanal ${cur.id}] Cambios. Rama: ${d.branch}. Borrador: ${d.path}. Cambios: ${notes}`, "Pedidos cambios").then(() => { if (!$("msg").className) $("notes").value = ""; });
+});
+
+function watch(id) {
+  if (unsub) unsub();
+  unsub = db.doc("weeks/" + id).onSnapshot(s => { if (s.exists) render({id, ...s.data()}); });
+}
+
+$("wk").addEventListener("change", e => watch(e.target.value));
+
+(async () => {
+  const t = setTimeout(() => { if (!weeks.length) $("topics").innerHTML = '<div class="empty">No pude cargar los datos. Recarga la página.</div>'; }, 10000);
+  db = await claude.use("db");
+  if (!db) { clearTimeout(t); $("topics").innerHTML = '<div class="empty">Inicia sesión en claude.ai para ver la revisión.</div>'; return; }
+  db.collection("weeks").onSnapshot(snap => {
+    clearTimeout(t);
+    weeks = snap.docs.map(d => d.id).sort().reverse();
+    if (!weeks.length) { if (!snap.metadata || !snap.metadata.fromCache) $("topics").innerHTML = '<div class="empty">Sin semanas todavía. El lunes llegan los primeros temas.</div>'; return; }
+    const sel = $("wk"), keep = sel.value;
+    sel.innerHTML = weeks.map(w => `<option>${esc(w)}</option>`).join("");
+    const pick = weeks.includes(keep) ? keep : weeks[0];
+    sel.value = pick;
+    if (!cur || cur.id !== pick) watch(pick);
+  }, () => { clearTimeout(t); $("topics").innerHTML = '<div class="empty">No pude cargar los datos.</div>'; });
+})();
+}
+</script>
+</body>
+</html>
