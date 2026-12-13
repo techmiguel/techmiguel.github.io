@@ -237,7 +237,9 @@ function showPost(p, live) {
   const url = https(d.url);
   $("actin").innerHTML = live ? `<button class="primary" disabled>Escribiendo…</button>`
     : d.status === "published" ? `<a class="primary" style="display:grid;place-items:center;text-decoration:none" href="${esc(url || SITE)}" target="_blank" rel="noopener">Ver en el blog ↗</a>`
-    : d.status === "publishing" ? `<button class="primary" disabled>Publicando… aparecerá en unos minutos</button>`
+    : d.status === "publishing" ? (Date.now() - Date.parse(d.updated || 0) > 6e5
+        ? `<button class="second" id="undo">Volver a borrador</button><button class="primary" id="publish">Reintentar publicar</button>`
+        : `<button class="primary" disabled>Publicando… aparecerá en unos minutos</button>`)
     : `<button class="second" id="change">Cambiar</button><button class="primary" id="publish">Publicar</button>`;
   if (!$("reader").classList.contains("open")) { openReader(); $("reader").scrollTop = 0; }
 }
@@ -333,7 +335,7 @@ async function publish(p) {
   try {
     await db.doc("posts/" + p.id).set({...p.data, status: "publishing", updated: now()});
     await fire(`Publica post ${p.id} (colección posts de la página).`);
-    toast("Publicando. Aparecerá en el blog en unos minutos.");
+    toast("Enviado. Aparecerá en el blog en unos minutos; si tarda más de 10, podrás reintentar.");
   } catch (e) {
     await db.doc("posts/" + p.id).set({...p.data, status: "draft"});
     toast("No se pudo publicar: " + (e && e.message || "error"));
@@ -369,6 +371,8 @@ $("actin").addEventListener("click", async e => {
     const p = usedBy(view.kind + ":" + view.item.title); if (p) showPost(p, false);
   } else if (id === "publish") {
     const p = posts.find(x => x.id === view.id); if (p) { e.target.disabled = true; await publish(p); }
+  } else if (id === "undo") {
+    const p = posts.find(x => x.id === view.id); if (p) await db.doc("posts/" + p.id).set({...p.data, status: "draft", updated: now()});
   } else if (id === "change") {
     $("actin").innerHTML = `<textarea id="notes" rows="1" placeholder="Qué cambiarías…"></textarea><button class="primary" id="apply" style="flex:none;padding:0 22px">Aplicar</button>`;
     $("notes").focus();
