@@ -60,6 +60,14 @@ nav sup{font-size:11px;margin-left:3px}
 .body hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 .body code{font-size:14px}
 .tw{overflow-x:auto}
+.chart{margin:28px 0;padding:18px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.chart b{display:block;font:800 16px/1.3 "Inter Tight",Inter,sans-serif;margin-bottom:14px}.chart b i{font:400 14px Inter,sans-serif;color:var(--mute)}
+.crow{display:grid;grid-template-columns:minmax(80px,34%) 1fr auto;gap:10px;align-items:center;font-size:14px;margin:6px 0;padding:0}
+.crow u{display:block;text-decoration:none}.crow s{display:block;height:12px;background:var(--ink);border-radius:0 4px 4px 0;text-decoration:none}
+.crow em{font-style:normal;font-variant-numeric:tabular-nums}
+.chart small{display:block;margin-top:12px;font-size:12px;color:var(--mute)}
+.srcs{margin-top:32px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mute)}.srcs h2{font-size:16px;margin:0 0 8px}.srcs ol{padding-left:20px;margin:0}
+.body a[href^="#src-"]{font-size:12px;vertical-align:super;line-height:0;text-decoration:none}
 .quote{border-left:2px solid var(--ink);padding-left:16px;font-size:18px;margin:24px 0}
 .meta{font-size:13px;color:var(--mute);margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
 .meta span{margin-right:16px;display:inline-block}
@@ -149,13 +157,26 @@ function cleanSvg(text) {
   if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", "0 0 1200 630");
   return new XMLSerializer().serializeToString(root);
 }
-function md(text) {
-  const src = String(text || "").replace(/\]\((\/[^)]*)\)/g, `](${SITE}$1)`);
+function chartHtml(c, sources) {
+  if (!c || !Array.isArray(c.bars) || !c.bars.length) return "";
+  const max = Math.max(...c.bars.map(b => +b.value || 0)) || 1, s = c.source && sources[c.source - 1];
+  return `<div class="chart"><b>${esc(c.title || "")}${c.unit ? ` <i>(${esc(c.unit)})</i>` : ""}</b>${c.bars.map(b =>
+    `<div class="crow"><span>${esc(b.label)}</span><u><s style="width:${Math.max(0.6, (+b.value || 0) / max * 100)}%"></s></u><em>${esc(b.value)}</em></div>`).join("")}
+    <small>${c.note ? esc(c.note) + " · " : ""}Fuente: ${s ? `[${c.source}] ${esc(s.publisher || s.title)}` : esc(c.source_text || "medida propia")}</small></div>`;
+}
+function md(text, data) {
+  data = data || {};
+  const charts = Array.isArray(data.charts) ? data.charts : [], sources = Array.isArray(data.sources) ? data.sources : [];
+  const slots = [];
+  let raw = String(text || "").replace(/\{%\s*include\s+chart\.html\s+id="([^"]+)"\s*%\}/g, (m, id) => { slots.push(id); return `\n\nCHARTSLOT${slots.length - 1}\n\n`; });
+  const src = raw.replace(/\]\((\/[^)]*)\)/g, `](${SITE}$1)`);
   const div = document.createElement("div"); div.className = "body";
   if (window.marked && window.DOMPurify) {
     div.innerHTML = DOMPurify.sanitize(marked.parse(src), {FORBID_TAGS: ["style", "form", "input", "button", "select", "textarea", "img"], FORBID_ATTR: ["style", "color", "bgcolor"]});
     div.querySelectorAll("table").forEach(t => { const s = document.createElement("div"); s.className = "tw"; t.replaceWith(s); s.append(t); });
-    div.querySelectorAll("a").forEach(a => { if (!https(a.getAttribute("href"))) a.removeAttribute("href"); a.target = "_blank"; a.rel = "noopener"; });
+    div.querySelectorAll("a").forEach(a => { const h = a.getAttribute("href") || ""; if (/^#src-\d+$/.test(h)) return; if (!https(h)) a.removeAttribute("href"); a.target = "_blank"; a.rel = "noopener"; });
+    div.querySelectorAll("p").forEach(p => { const m = p.textContent.trim().match(/^CHARTSLOT(\d+)$/); if (m) { const w = document.createElement("div"); w.innerHTML = chartHtml(charts.find(c => c.id === slots[+m[1]]), sources); p.replaceWith(w); } });
+    if (sources.length) { const S = document.createElement("div"); S.className = "srcs"; S.innerHTML = `<h2>Sources</h2><ol>${sources.map((x, i) => `<li id="src-${i + 1}">${x.author ? esc(x.author) + ". " : ""}${https(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}${x.publisher ? ". <i>" + esc(x.publisher) + "</i>" : ""}${x.date ? ", " + esc(x.date) : ""}.</li>`).join("")}</ol>`; div.append(S); }
   } else div.textContent = src;
   return div;
 }
@@ -227,7 +248,7 @@ function showPost(p, live) {
   const cov = el("div", "cover"); cov.innerHTML = d.svg ? svgImg(d.svg) : glyph(d.title || d.sourceKey || p.id, true); A.append(cov);
   A.append(el("h1", null, d.title || "…"));
   if (d.description) A.append(el("p", "lede", d.description));
-  const b = md(d.markdown); if (live) b.classList.add("caret"); A.append(b);
+  const b = md(d.markdown, d); if (live) b.classList.add("caret"); A.append(b);
   if (!live && d.markdown) {
     const tl = (d.title || "").length, dl = (d.description || "").length, wc = (String(d.markdown).match(/\b\w+\b/g) || []).length;
     const m = el("div", "meta");
@@ -265,15 +286,19 @@ function postPrompt(kind, item, extra) {
     : kind === "note"
     ? `Miguel's own free writing (any language, possibly messy):\n"""${item.text}"""\nTurn it into a post in English in his voice. Keep his ideas, examples and order where it works. Do not add facts, numbers or claims that are not in his text or in the material. If he wrote in Spanish, translate naturally.`
     : `A topic Miguel chose. Title idea: ${item.title}. Hook: ${item.hook}. Material: ${item.material || ""}. Keyword: ${item.keyword || ""}.`;
-  return `You write posts for Miguel's engineering blog (techmiguel.github.io).\n\n${material()}\n\n<task>\n${source}\n${extra || ""}\n\nRules: follow the voice guide exactly. English. 500–800 words. No H1. Open straight into the situation. Section headings (##) that say something. Every number with units and only from the material. Say what failed or what is untested; separate measured from assumed. At least one internal link from the list of existing paths. End with a line '---' and one related link. No marketing words, no emojis.\n\nOutput exactly this, nothing before it:\nTITLE: <≤60 chars, concrete, with the main keyword>\nDESCRIPTION: <140–160 chars, what happened + result, keyword in the first half>\nTAGS: <3–5 tags; reuse existing ones like SmartRele, KiCad, NEO, ESP32-S3, Power, Measurement, Testing>\nSLUG: <short-kebab-case>\n---\n<markdown body>\n</task>`;
+  return `You write posts for Miguel's engineering blog (techmiguel.github.io).\n\n${material()}\n\n<task>\n${source}\n${extra || ""}\n\nRules: follow the voice guide exactly. English. 500–800 words. No H1. Open straight into the situation. Section headings (##) that say something. Every number with units and only from the material. Say what failed or what is untested; separate measured from assumed. At least one internal link from the list of existing paths. End with a line '---' and one related link. No marketing words, no emojis.\n\nSources and charts: every fact or number that comes from outside Miguel's own work (a news item, a study, a datasheet, a vendor, another person) gets an inline citation right after it, written exactly [[n]](#src-n), and an entry in sources (title, publisher, date, url — only real URLs you were given; never invent one). A news post always cites its news item as source 1. Miguel's own measurements need no citation. When the post compares 2–8 numbers with the same unit that are central to the argument, add ONE bar chart: put the line {% include chart.html id="<kebab-id>" %} on its own line where it belongs and define it in charts; values copied exactly from the text, never derived or invented; source = the number of its source, or source_text "own measurement" (or the repo) for Miguel's data. No chart if there is no real comparison.\n\nOutput exactly this, nothing before it:\nTITLE: <≤60 chars, concrete, with the main keyword>\nDESCRIPTION: <140–160 chars, what happened + result, keyword in the first half>\nTAGS: <3–5 tags; reuse existing ones like SmartRele, KiCad, NEO, ESP32-S3, Power, Measurement, Testing>\nSLUG: <short-kebab-case>\n---\n<markdown body>\n===DATA===\n<one line of JSON: {\"sources\":[{\"title\":\"\",\"publisher\":\"\",\"date\":\"\",\"url\":\"\"}],\"charts\":[{\"id\":\"\",\"title\":\"\",\"unit\":\"\",\"label_header\":\"\",\"source\":1,\"source_text\":\"\",\"note\":\"\",\"bars\":[{\"label\":\"\",\"value\":0}]}]} — empty arrays if none>\n</task>`;
 }
 
 function parse(text) {
   const t = String(text || ""), i = t.search(/^---\s*$/m);
-  const head = i >= 0 ? t.slice(0, i) : t, body = i >= 0 ? t.slice(i).replace(/^---\s*\n?/, "") : "";
+  const head = i >= 0 ? t.slice(0, i) : t;
+  let body = i >= 0 ? t.slice(i).replace(/^---\s*\n?/, "") : "", extra = {sources: [], charts: []};
+  const j = body.search(/^===DATA===\s*$/m);
+  if (j >= 0) { const js = body.slice(j).replace(/^===DATA===\s*/, "").trim(); body = body.slice(0, j);
+    try { const o = JSON.parse(js.slice(js.indexOf("{"), js.lastIndexOf("}") + 1)); extra = {sources: Array.isArray(o.sources) ? o.sources.filter(x => x && x.title) : [], charts: Array.isArray(o.charts) ? o.charts.filter(c => c && c.id && Array.isArray(c.bars) && c.bars.length) : []}; } catch (e) {} }
   const g = k => ((head.match(new RegExp("^" + k + ":\\s*(.*)$", "mi")) || [])[1] || "").replace(/^"|"$/g, "").trim();
   return {title: g("TITLE"), description: g("DESCRIPTION"), tags: g("TAGS").split(",").map(s => s.trim()).filter(Boolean),
-    slug: g("SLUG").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, ""), markdown: body.trim()};
+    slug: g("SLUG").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, ""), markdown: body.trim(), ...extra};
 }
 
 async function cover(title, description) {

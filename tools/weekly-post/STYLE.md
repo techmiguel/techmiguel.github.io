@@ -46,3 +46,17 @@ Posts are in **English** (the site is `lang: en`). Conversation with Miguel abou
 - Internal links: at least one to `/projects/…` or `/lab/…`, and one to a previous post when there is a real thread.
 - Images, if any: in `assets/img/posts/`, with real `alt` text.
 - `jekyll-seo-tag` and `jekyll-sitemap` already generate meta tags and the sitemap: front matter is enough.
+
+## Sources and charts
+
+- Anything that does not come from Miguel's own bench (a news item, a study, a datasheet, a vendor
+  claim, someone else's numbers) gets a citation right after it: `[[1]](#src-1)`. The list goes in
+  front matter as `sources:` (title, publisher, date, url) and the post layout prints it as
+  **Sources** at the end. A post about a news item always cites that news item as source 1.
+- Only real URLs that were actually read. No source, no number.
+- When 2–8 numbers with the same unit carry the argument, show them as one bar chart:
+  `{% include chart.html id="…" %}` in the text, data in front matter `charts:`
+  (id, title, unit, source = number in `sources` or `source_text`, note, bars of label/value).
+  Values copied from the text, never derived for the chart. Every chart says where its data came
+  from; Miguel's own data says "own measurement" or links the repo.
+- No chart for the sake of a chart: one comparison, one chart.
