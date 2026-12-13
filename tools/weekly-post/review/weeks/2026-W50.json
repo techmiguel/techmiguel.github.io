@@ -1,68 +1,104 @@
 {
- "topics": [
-  {
-   "n": 1,
-   "title": "My PI loop was fine. The MOSFET never turned on",
-   "hook": "el PI pedía 1 A, la PWM estaba clavada en 255 desde el primer segundo y la celda nunca pasó de 260 mA. No era inestable: estaba saturado.",
-   "material": "_drafts/tester18650.md (log completo, 4.54 V de gate vs ~4.3 V de umbral del IRF520).",
-   "keyword": "MOSFET gate drive / PI loop saturation.",
-   "effort": "listo."
+  "choice": null,
+  "draft": {
+    "branch": "claude/clever-babbage-l5j0tg",
+    "description": "I measured every state of an ESP32-S3 voice assistant with an INA219. Answering questions barely matters: waiting for the wake word eats 99 % of the battery.",
+    "markdown": "I assumed the expensive part of a voice assistant was talking: Wi-Fi up, audio streaming, a speaker pulling hundreds of milliamps. Then I measured NEO state by state, and the expensive part turned out to be doing nothing.\n\n## How I measured it\n\nAn INA219 at NEO's 5 V input, with the board powered the way the finished product will be: 3 × 18650 → TP4056 → MT3608 boost → 5 V pin, no USB. One full interaction, timed state by state, in the same session.\n\n| State | Current | Time per interaction |\n|---|---|---|\n| Listening for \"Hola NEO\" | 118.9 mA | the rest of the day |\n| Wake word + inference | 137.4 mA | 3.9 s |\n| Recording the question | 131.0 mA | 8.2 s |\n| Sending audio over Wi-Fi | 153.1 mA | 1.4 s |\n| Waiting for the answer | 135.1 mA | 7.5 s |\n| Speaking | 301.7 mA | 2.2 s |\n\nThe speaker peaks at 797 mA when it is loud. It looks scary in the trace and it barely shows up in the energy budget.\n\n## The arithmetic\n\nAt 30 interactions a day, NEO is active for about 12 minutes. The other 23 h 48 min it sits at 118.9 mA, waiting for two words.\n\n- Listening: **14.15 Wh a day**.\n- Everything else combined (wake word, recording, network, waiting, speaking): **0.15 Wh**.\n- Listening is **99.0 %** of the budget.\n\nOne interaction costs about 4.9 mWh. To double the daily drain, you would have to talk to it around 2,900 times a day.\n\n## What that means for the battery\n\nThree 3 Ah cells give a 33.3 Wh pack. With the boost converter's losses, that is **about two days**.\n\nMove the slider in the [autonomy calculator](/lab/autonomy/) from 30 to 100 interactions and the day counter barely moves. That flat line is the result. Making inference faster, shortening answers or compressing the audio all optimise the 1 %.\n\n## What is measured and what is not\n\n- **Measured:** the currents and durations above, and the 5 V rail (5.009 V mean).\n- **Assumed:** the boost efficiency, **0.85**. The INA219 sits after the MT3608, so the converter's real losses are not in the data yet. The next measurement moves it to the battery side.\n- **Not done yet:** a full discharge. Two days is an estimate with a known assumption, not a promise.\n- **Not modelled:** cold, cell ageing and false wake words. A false activation costs the same as a real one.\n\n## Where the work actually is\n\nTo last a week, the idle current has to fall from 118.9 mA to about **34 mA**. That is not a tuning problem, it is an architecture one: Wi-Fi off between interactions, the CPU at 80 MHz, and a wake word that keeps working while everything else sleeps. NEO already drops Wi-Fi after 10 minutes idle. The rest is the roadmap.\n\nThe lesson I keep relearning: measure the boring state first. That is where the device spends its life.\n\nThe raw measurement report and the interaction trace are in the [NEO repository](https://github.com/techmiguel/neo-robot/tree/main/docs/metrics/consumo_20261024_preliminar), and the full project is on [its page](/projects/neo/).\n\n---\n\nBefore this: [a 200 W motor that asked for 1.2 kW](/blog/2026/the-board-came-back/) — another number that only showed up once it was measured.",
+    "path": "_posts/2026-12-12-battery-goes-to-listening.md",
+    "pr": "https://github.com/techmiguel/techmiguel.github.io/pull/1",
+    "repoNote": "neo-robot → docs/metrics/consumo_20261024_preliminar (verificado)",
+    "tags": [
+      "NEO",
+      "ESP32-S3",
+      "Power",
+      "Measurement"
+    ],
+    "title": "99 % of my voice assistant's battery goes to listening",
+    "url": "https://techmiguel.github.io/blog/2026/battery-goes-to-listening/"
   },
-  {
-   "n": 2,
-   "title": "99 % of my robot's battery goes to listening",
-   "hook": "con 30 interacciones al día, hablar y usar Wi-Fi es ruido; escuchar a 118.9 mA es todo el presupuesto.",
-   "material": "lab/autonomy.md, calculadora en /lab/autonomy/.",
-   "keyword": "ESP32-S3 power consumption wake word.",
-   "effort": "listo (mejor con una foto del INA219 en el banco)."
-  },
-  {
-   "n": 3,
-   "title": "810 decisions, zero differences: testing a JS port against the real C++",
-   "hook": "para que la demo de LoadPilot no mintiera, el script compila Rules.cpp con g++ y el JS tiene que coincidir en cada frontera (40 %, 60 %, 800 W).",
-   "material": "README.md sección LoadPilot, tools/export_loadpilot.py.",
-   "keyword": "firmware logic testing / parity test.",
-   "effort": "listo."
-  },
-  {
-   "n": 4,
-   "title": "I built a gesture demo and took it down",
-   "hook": "98.5 % de accuracy, y aun así no sirve si giras el sensor. El dataset tenía una sola orientación.",
-   "material": "README.md (\"Gesture demo\"), _projects/gesture-recognition.md.",
-   "keyword": "TinyML dataset bias IMU.",
-   "effort": "necesita a Miguel — ¿cuánto falla con otra orientación? Si no lo has medido, se dice así."
-  },
-  {
-   "n": 5,
-   "title": "\"0 DRC errors\" is not a verdict",
-   "hook": "una placa pasa DRC y ERC con un LED al revés; kicad-verify encontró justo eso en el relé.",
-   "material": "_drafts/kicad-verify.md.",
-   "keyword": "KiCad DRC verification.",
-   "effort": "listo, pero se solapa con el post del 11-dic; mejor en dos o tres semanas."
-  }
- ],
- "recommended": 1,
- "recommendedWhy": "Tiene la historia completa (error, número, lección) y todo el material ya existe en _drafts/tester18650.md. Además rompe la racha de SmartRele sin perder el hilo de \"medir antes de confiar\".",
- "choice": 2,
- "status": "pr",
- "draft": {
-  "title": "99 % of my voice assistant's battery goes to listening",
-  "description": "I measured every state of an ESP32-S3 voice assistant with an INA219. Answering questions barely matters: waiting for the wake word eats 99 % of the battery.",
-  "tags": [
-   "NEO",
-   "ESP32-S3",
-   "Power",
-   "Measurement"
+  "log": [
+    "12/12 17:05 · Aceptado el tema 2 (correo)",
+    "12/12 17:20 · Borrador listo",
+    "12/12 20:24 · Pedido publicar",
+    "12/12 20:30 · La tarea no pudo subir al repo (sin permiso de escritura)",
+    "12/12 20:45 · PR #1 abierto desde la sesión principal",
+    "12/12 20:50 · PR #1 fusionado: publicado en techmiguel.github.io/blog/2026/battery-goes-to-listening/",
+    "12/12 20:35 · Pedido regenerar temas",
+    "12/12 20:37 · Temas y noticias regenerados (5 temas, 3 noticias); sin subir al repo: esta tarea no tiene permiso de escritura",
+    "13/12 00:47 · Página v3: escribir y regenerar desde la página"
   ],
-  "markdown": "I assumed the expensive part of a voice assistant was talking: Wi-Fi up, audio streaming, a speaker pulling hundreds of milliamps. Then I measured NEO state by state, and the expensive part turned out to be doing nothing.\n\n## How I measured it\n\nAn INA219 at NEO's 5 V input, with the board powered the way the finished product will be: 3 × 18650 → TP4056 → MT3608 boost → 5 V pin, no USB. One full interaction, timed state by state, in the same session.\n\n| State | Current | Time per interaction |\n|---|---|---|\n| Listening for \"Hola NEO\" | 118.9 mA | the rest of the day |\n| Wake word + inference | 137.4 mA | 3.9 s |\n| Recording the question | 131.0 mA | 8.2 s |\n| Sending audio over Wi-Fi | 153.1 mA | 1.4 s |\n| Waiting for the answer | 135.1 mA | 7.5 s |\n| Speaking | 301.7 mA | 2.2 s |\n\nThe speaker peaks at 797 mA when it is loud. It looks scary in the trace and it barely shows up in the energy budget.\n\n## The arithmetic\n\nAt 30 interactions a day, NEO is active for about 12 minutes. The other 23 h 48 min it sits at 118.9 mA, waiting for two words.\n\n- Listening: **14.15 Wh a day**.\n- Everything else combined (wake word, recording, network, waiting, speaking): **0.15 Wh**.\n- Listening is **99.0 %** of the budget.\n\nOne interaction costs about 4.9 mWh. To double the daily drain, you would have to talk to it around 2,900 times a day.\n\n## What that means for the battery\n\nThree 3 Ah cells give a 33.3 Wh pack. With the boost converter's losses, that is **about two days**.\n\nMove the slider in the [autonomy calculator](/lab/autonomy/) from 30 to 100 interactions and the day counter barely moves. That flat line is the result. Making inference faster, shortening answers or compressing the audio all optimise the 1 %.\n\n## What is measured and what is not\n\n- **Measured:** the currents and durations above, and the 5 V rail (5.009 V mean).\n- **Assumed:** the boost efficiency, **0.85**. The INA219 sits after the MT3608, so the converter's real losses are not in the data yet. The next measurement moves it to the battery side.\n- **Not done yet:** a full discharge. Two days is an estimate with a known assumption, not a promise.\n- **Not modelled:** cold, cell ageing and false wake words. A false activation costs the same as a real one.\n\n## Where the work actually is\n\nTo last a week, the idle current has to fall from 118.9 mA to about **34 mA**. That is not a tuning problem, it is an architecture one: Wi-Fi off between interactions, the CPU at 80 MHz, and a wake word that keeps working while everything else sleeps. NEO already drops Wi-Fi after 10 minutes idle. The rest is the roadmap.\n\nThe lesson I keep relearning: measure the boring state first. That is where the device spends its life.\n\nThe raw measurement report and the interaction trace are in the [NEO repository](https://github.com/techmiguel/neo-robot/tree/main/docs/metrics/consumo_20261024_preliminar), and the full project is on [its page](/projects/neo/).\n\n---\n\nBefore this: [a 200 W motor that asked for 1.2 kW](/blog/2026/the-board-came-back/) — another number that only showed up once it was measured.",
-  "branch": "claude/clever-babbage-l5j0tg",
-  "path": "_posts/2026-12-12-battery-goes-to-listening.md",
-  "repoNote": "neo-robot → docs/metrics/consumo_20261024_preliminar (verificado)"
- },
- "log": [
-  "12/12 17:05 · Aceptado el tema 2 (correo)",
-  "12/12 17:20 · Borrador listo",
-  "12/12 17:40 · Página de revisión creada",
-  "12/12 20:45 · Post movido a _posts, PR abierto"
- ]
+  "news": [
+    {
+      "date": "8 dic 2026",
+      "reflection": "NEO pasa casi todo el día escuchando por I2S a 118.9 mA, así que una línea sobre escalado de frecuencia con I2S activo me interesa más que cualquier titular. Es una beta y las notas no dan cifras: hasta medirlo con el INA219, es una promesa. ¿Cuánto del consumo en escucha es CPU y cuánto es radio y micrófono?",
+      "repo": "neo-robot",
+      "source": "Espressif (GitHub releases)",
+      "summary": "Espressif publicó la primera beta de ESP-IDF v6.2. Entre los cambios: los buffers DMA de I2S pueden vivir en PSRAM y el escalado dinámico de frecuencia se aplica en más casos. Es una beta y las notas no traen cifras de consumo.",
+      "title": "ESP-IDF v6.2-beta1: I2S DMA buffers in PSRAM and frequency scaling in more cases",
+      "url": "https://github.com/espressif/esp-idf/releases/tag/v6.2-beta1"
+    },
+    {
+      "date": "4 dic 2026",
+      "reflection": "El lazo PI del tester18650 estaba bien; el fallo era que 4.54 V de puerta no encienden de verdad un IRF520. Un simulador que ejecuta el firmware contra el circuito quizá lo habría enseñado antes de soldar, si el modelo del MOSFET es fiel. Ojo: el código es un lenguaje tipo Arduino, no el firmware real, y la licencia está en duda. ¿Confiaría en una simulación para algo que solo vi en el banco?",
+      "repo": "tester18650",
+      "source": "CNX Software",
+      "summary": "BetterSPICE es un editor y simulador de circuitos de código abierto que ejecuta código de microcontrolador, escrito en un lenguaje tipo Arduino, contra los voltajes de los pines mientras simula, para ver firmware y circuito juntos antes de soldar.",
+      "title": "BetterSPICE: a circuit simulator that runs MCU code against live pin voltages",
+      "url": "https://www.cnx-software.com/2026/12/04/betterspice-an-open-source-circuit-editor-and-simulator-with-mcu-code-support/"
+    },
+    {
+      "date": "30 nov 2026",
+      "reflection": "Stillpoint decide una caída en el propio chip en unos 4 s, pero el aviso llega a casa a través de un hub que no controlo. Este parche recuerda que la latencia de extremo a extremo es del sistema, no solo del sensor. ¿Debería medir y publicar cuánto tarda la alerta en llegar, y no solo cuánto tarda en decidirse?",
+      "repo": "stillpoint",
+      "source": "SmartThings Community",
+      "summary": "El firmware 0.63.7 de los hubs SmartThings acelera los reportes de estado que llegan desde puentes Matter y añade reintentos cuando una actualización se queda atascada.",
+      "title": "SmartThings hub 0.63.7: faster state reports from Matter bridges, retries for stalled updates",
+      "url": "https://community.smartthings.com/t/hub-firmware-and-edge-driver-release-notes-0-63-7/314204"
+    }
+  ],
+  "recommended": 1,
+  "recommendedWhy": "Tiene el número incómodo (71–77 %), el material completo en lab/wakeword.md y sigue el hilo de NEO desde el post de la batería sin repetirlo: aquella vez era energía, esta vez precisión.",
+  "status": "proposed",
+  "topics": [
+    {
+      "effort": "listo.",
+      "hook": "entrenado con 2 voces y 302 clips; fuera de ese grupo el acierto cae al 71–77 %, y la demo del lab enseña el score en vez de una respuesta amable.",
+      "keyword": "custom wake word accuracy.",
+      "material": "lab/wakeword.md (umbral 0.7618, 7.0 k parámetros, 33 KB .tflite).",
+      "n": 1,
+      "title": "My wake word says no to most voices, and I show it"
+    },
+    {
+      "effort": "listo; toca de cerca el post del 11-dic, mejor con una semana de distancia.",
+      "hook": "NEO Lite está limpia (35 footprints, 180 pads); el carrier del hub tiene 38 errores DRC, 77 avisos y 145 ítems sin conectar, y la web no lo decía.",
+      "keyword": "KiCad DRC errors.",
+      "material": "_drafts/CORRECCIONES.md §2 (neo-hub.drc.json, 2026-10-10).",
+      "n": 2,
+      "title": "\"Ready for assembly\" was true for one of my two boards"
+    },
+    {
+      "effort": "necesita a Miguel: los ~0.15 dB son calculados, no medidos; si no hay medida, el post lo dice.",
+      "hook": "el fondo de la carcasa impresa mide 1.48 mm, media longitud de onda a 60 GHz dentro del PETG, para perder ~0.15 dB.",
+      "keyword": "60 GHz radar radome thickness.",
+      "material": "_projects/stillpoint.md, mechanical/cad/checks.json (Ø64.8 × 23.73 mm, radome 1.478 mm).",
+      "n": 3,
+      "title": "Half a wavelength of PETG: my radar's radome is the case"
+    },
+    {
+      "effort": "listo.",
+      "hook": "una malla WebGL parecía plástico; 96 fotogramas por cara del raytracer de KiCad, ~10 min por placa, VP9 con alfa y H.264 de respaldo.",
+      "keyword": "KiCad 3D render web.",
+      "material": "README.md sección \"3D: the boards spin\", tools/render_spin.py.",
+      "n": 4,
+      "title": "Why my boards spin as video, not WebGL"
+    },
+    {
+      "effort": "listo (mejor con una foto de la maqueta).",
+      "hook": "la tesis de 2022 funcionó 72 h sin fallos con $108 en piezas, pero ningún sensor se comparó con un instrumento de referencia.",
+      "keyword": "Arduino MQTT environmental monitoring.",
+      "material": "_projects/siac.md, artículo en Revista Cubana de Transformación Digital 3(3).",
+      "n": 5,
+      "title": "72 hours, 4,300 packets, and sensors I never calibrated"
+    }
+  ]
 }

@@ -81,3 +81,22 @@ https://claude.ai/artifact/8R8ot4fkrSfvzDpNK53k3W — `review/lite.html`, built 
 from `review/weeks/*.json`. No capabilities, so it opens on app versions that cannot run the db
 page (iOS 26.1). Its buttons prepare the reply email (open in Mail, or copy). The tasks rebuild and
 republish it after every change.
+
+## Review page v3 (current)
+
+Black and white, one column, three tabs: **Ideas · Noticias · Posts**, and **+** to write freely.
+Every entry carries a geometric glyph; every post gets its own cover (one idea, 1–5 shapes, no text).
+
+- Tap an idea or a news item → full reader (news: summary, reflection, link to the source).
+  One button: **Escribir post**. Claude writes it in the page (`sample`), streams it, draws the
+  cover and saves it to `posts/<id>`. No waiting on a scheduled task.
+- **Otras ideas** regenerates the ideas in the page from `corpus/main` (voice guide + repo
+  material + published posts, built by `build_corpus.py`).
+- **+** → write in any language → **Convertir en post**: translated to English, Miguel's ideas
+  kept, no facts added, SEO title/description/tags/slug.
+- A post: **Cambiar** (notes → rewrite in the page) or **Publicar** → fires the pickup task,
+  which writes `_posts/`, turns the SVG cover into `assets/img/posts/<slug>.png`, merges, checks
+  the URL and marks the post `published`.
+- **Buscar nuevas** (news) also goes through the pickup task, because it needs the web.
+
+db: `weeks/<YYYY-Www>` (topics, news with `summary`, log), `posts/<id>`, `corpus/main`.
