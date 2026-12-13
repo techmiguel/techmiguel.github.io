@@ -25,6 +25,18 @@ nav button{padding:10px 0 12px;font-weight:500;color:var(--mute);border-bottom:2
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 nav sup{font-size:11px;margin-left:3px}
 .list{list-style:none;margin:0;padding:0}
+.srch{display:none;gap:10px;margin:22px 0 0;align-items:stretch}.srch.on{display:flex}
+.srch input{flex:1;min-width:0;min-height:48px;border:0;border-bottom:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:17px;padding:0 2px;border-radius:0}
+.srch input::placeholder{color:var(--mute)}.srch input:focus{outline:none;border-bottom-width:2.5px}
+.srch button{min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);font-weight:600}
+.srch button:disabled{opacity:.35}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:34px 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.sec span{color:var(--mute);font-weight:500;letter-spacing:.02em;text-transform:none;font-size:13px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 2px;font-weight:600}
+.q small{color:var(--mute);font-weight:400;font-size:13px}
+.q button{color:var(--mute);min-height:36px;min-width:36px;font-size:18px;flex:none}
+.q button.re{font-size:13px;font-weight:600;color:var(--ink);min-width:0}
+.none{padding:12px 0 6px;color:var(--mute);font-size:14px}
 .item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
 .item:hover .ti{text-decoration:underline;text-underline-offset:3px}
 .th{width:64px;height:64px;border:1px solid var(--line);display:block;background:var(--bg)}
@@ -98,6 +110,7 @@ nav sup{font-size:11px;margin-left:3px}
     <button role="tab" data-tab="news" aria-selected="false">Noticias<sup id="n-news"></sup></button>
     <button role="tab" data-tab="posts" aria-selected="false">Posts<sup id="n-posts"></sup></button>
   </nav>
+  <form class="srch" id="srch" autocomplete="off"><input id="sq" type="search" placeholder="Buscar noticias sobre…" aria-label="Palabras clave" maxlength="120"><button id="sgo">Buscar</button></form>
   <ul class="list" id="list"><li class="empty">Cargando…</li></ul>
   <div class="foot" id="foot"></div>
 </div>
@@ -113,7 +126,7 @@ nav sup{font-size:11px;margin-left:3px}
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
 <script>
 {
-const TRIGGER = "trig_01HTEfduUfAHo2RJKbnALkYn", SERVER = "Claude Code Remote", PRE = "Desde la página de revisión del blog: ";
+const TRIGGER = "trig_01HTEfduUfAHo2RJKbnALkYn", NEWS_TRIGGER = "trig_01CQT7uCpcZk5nQZRvpGTuah", SERVER = "Claude Code Remote", PRE = "Desde la página de revisión del blog: ";
 const SITE = "https://techmiguel.github.io";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -185,11 +198,15 @@ function md(text, data) {
 const taken = () => new Set();
 const IDEAS = () => (week && week.topics) || [];
 const NEWS = () => (week && week.news) || [];
+let searches = [];
+const SEARCHES = () => searches.filter(x => !x.data.hidden);
+const stale = d => Date.now() - Date.parse(d.created || 0) > 6e5;
 const STATUS = {writing: "escribiendo…", draft: "borrador", publishing: "publicando…", published: "publicado", error: "revisar"};
 const usedBy = key => posts.find(p => p.data.sourceKey === key);
 
 function renderList() {
-  $("n-ideas").textContent = IDEAS().length || ""; $("n-news").textContent = NEWS().length || ""; $("n-posts").textContent = posts.length || "";
+  $("n-ideas").textContent = IDEAS().length || ""; $("n-news").textContent = (NEWS().length + SEARCHES().reduce((a, x) => a + ((x.data.results || []).length), 0)) || "";
+  $("srch").classList.toggle("on", tab === "news"); $("n-posts").textContent = posts.length || "";
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
   const L = $("list"), F = $("foot");
   const T = taken();
@@ -199,11 +216,26 @@ function renderList() {
       || '<li class="empty">Sin ideas todavía.</li>';
     F.innerHTML = `<span>${week && week.ideasNote ? esc(week.ideasNote) : "De tus repos, tus medidas y tus borradores."}</span><button id="more" ${sample && corpus && !busy ? "" : "disabled"}>${busy === "ideas" ? "Pensando…" : "Otras ideas"}</button>`;
   } else if (tab === "news") {
-    L.innerHTML = NEWS().map((n, i) => `<li><button class="item" data-open="news" data-i="${i}">
-      <span class="th">${glyph(n.title, false, T)}</span><span><span class="ti">${esc(n.title)}</span><span class="su">${esc(n.source)}${n.date ? " · " + esc(n.date) : ""}</span></span></button></li>`).join("")
-      || '<li class="empty">Las noticias llegan cada lunes.</li>';
+    const row = (n, attrs) => `<li><button class="item" data-open="news" ${attrs}>
+      <span class="th">${glyph(n.title, false, T)}</span><span><span class="ti">${esc(n.title)}</span><span class="su">${usedBy("news:" + n.title) ? "✓ escrito · " : ""}${esc(n.source || "")}${n.date ? " · " + esc(n.date) : ""}</span></span></button></li>`;
+    let h = "";
+    const S = SEARCHES();
+    if (S.length) {
+      h += `<li class="sec">Tus búsquedas<span>${S.length}</span></li>`;
+      for (const x of S) {
+        const d = x.data, r = d.results || [], wait = d.status === "searching";
+        const st = d.status === "error" ? `<button class="re" data-retry="${esc(x.id)}">Reintentar</button>` : wait ? (stale(d) ? `<button class="re" data-retry="${esc(x.id)}">Reintentar</button>` : "<small>buscando…</small>") : `<small>${r.length} ${r.length === 1 ? "resultado" : "resultados"}</small>`;
+        h += `<li class="q"><span>«${esc(d.query)}» ${st}</span><button data-hide="${esc(x.id)}" aria-label="Quitar búsqueda">×</button></li>`;
+        if (!wait && (d.note || !r.length)) h += `<li class="none">${esc(d.note || "Nada reciente y fiable sobre esto.")}</li>`;
+        h += r.map((n, i) => row(n, `data-s="${esc(x.id)}" data-i="${i}"`)).join("");
+        if (wait && !stale(d)) h += `<li class="none">Llegan en unos minutos.</li>`;
+      }
+    }
+    h += `<li class="sec">Elegidas por Claude<span>por su relación con tus repos</span></li>`;
+    h += NEWS().map((n, i) => row(n, `data-i="${i}"`)).join("") || '<li class="none">Las noticias llegan cada lunes.</li>';
+    L.innerHTML = h;
     const searching = week && week.newsState === "searching";
-    F.innerHTML = `<span>${searching ? "Buscando… llegan en unos minutos." : "Elegidas por su relación con tus repos."}</span><button id="fresh" ${searching ? "disabled" : ""}>Buscar nuevas</button>`;
+    F.innerHTML = `<span>${searching ? "Buscando… llegan en unos minutos." : "Cada lunes, o cuando quieras."}</span><button id="fresh" ${searching ? "disabled" : ""}>Buscar nuevas</button>`;
   } else {
     L.innerHTML = posts.map(p => { const d = p.data; return `<li><button class="item" data-open="post" data-id="${esc(p.id)}">
       <span class="th">${d.svg ? svgImg(d.svg) : glyph(d.title || p.id)}</span><span><span class="ti">${esc(d.title || "Sin título")}</span>
@@ -351,10 +383,10 @@ async function moreIdeas() {
   busy = false; renderList();
 }
 
-async function fire(text) {
+async function fire(text, trigger) {
   const mcp = await claude.use("mcp");
   if (!mcp) throw new Error("sin acceso a Claude Code");
-  await mcp.callTool(SERVER, "fire_trigger", {trigger_id: TRIGGER, text: PRE + text});
+  await mcp.callTool(SERVER, "fire_trigger", {trigger_id: trigger || TRIGGER, text: PRE + text});
 }
 async function publish(p) {
   try {
@@ -371,16 +403,38 @@ async function fetchNews() {
   try {
     const snap = await db.doc("weeks/" + week.id).get();
     await db.doc("weeks/" + week.id).set({...snap.data(), newsState: "searching"});
-    await fire(`[Blog semanal ${week.id}] Busca noticias nuevas (solo noticias; no toques las ideas).`);
+    await fire(`[Blog semanal ${week.id}] Busca noticias nuevas (solo noticias; no toques las ideas).`, NEWS_TRIGGER);
   } catch (e) { toast("No se pudo pedir noticias."); }
 }
 
+async function searchNews(q, existing) {
+  q = String(q || "").trim().slice(0, 120); if (!q || !db) return;
+  const id = existing || "s" + Date.now().toString(36);
+  const prev = (searches.find(x => x.id === id) || {data: {}}).data;
+  try {
+    await db.doc("searches/" + id).set({...prev, query: q, status: "searching", created: new Date().toISOString(), results: prev.results || []});
+    await fire(`Busca noticias sobre «${q}» (searches/${id}).`, NEWS_TRIGGER);
+    toast("Buscando. Aparecen en unos minutos.");
+  } catch (e) {
+    await db.doc("searches/" + id).set({...prev, query: q, status: "error", created: new Date().toISOString(), results: prev.results || [], note: "No se pudo enviar la búsqueda. Pulsa Reintentar."}).catch(() => {});
+    toast("No se pudo buscar.");
+  }
+}
+setInterval(() => { if (tab === "news" && !view && SEARCHES().some(x => x.data.status === "searching")) renderList(); }, 60000);
+$("srch").addEventListener("submit", e => { e.preventDefault(); const q = $("sq").value; if (!q.trim()) { $("sq").focus(); return; } $("sq").value = ""; searchNews(q); });
+
 /* ---------- events ---------- */
 document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; renderList(); } });
-$("list").addEventListener("click", e => {
+$("list").addEventListener("click", async e => {
+  const hd = e.target.closest("[data-hide]"), rt = e.target.closest("[data-retry]");
+  if (hd) { const x = searches.find(y => y.id === hd.dataset.hide); if (x) await db.doc("searches/" + x.id).set({...x.data, hidden: true}); return; }
+  if (rt) { const x = searches.find(y => y.id === rt.dataset.retry); if (x) searchNews(x.data.query, x.id); return; }
   const b = e.target.closest("[data-open]"); if (!b) return;
   if (b.dataset.open === "idea") showSource("idea", IDEAS()[+b.dataset.i]);
-  else if (b.dataset.open === "news") showSource("news", NEWS()[+b.dataset.i]);
+  else if (b.dataset.open === "news") {
+    const src = b.dataset.s ? ((searches.find(x => x.id === b.dataset.s) || {data: {}}).data.results || []) : NEWS();
+    const n = src[+b.dataset.i]; if (n) showSource("news", n);
+  }
   else { const p = posts.find(x => x.id === b.dataset.id); if (p) showPost(p, false); }
 });
 $("foot").addEventListener("click", e => { if (e.target.id === "more") moreIdeas(); if (e.target.id === "fresh") fetchNews(); });
@@ -422,6 +476,10 @@ $("actin").addEventListener("click", async e => {
     const ids = snap.docs.map(d => d.id).sort();
     const last = snap.docs.find(d => d.id === ids[ids.length - 1]);
     week = last ? {id: last.id, ...last.data()} : null;
+    renderList();
+  });
+  db.collection("searches").onSnapshot(snap => {
+    searches = snap.docs.map(d => ({id: d.id, data: d.data()})).sort((a, b) => (Date.parse(b.data.created) || 0) - (Date.parse(a.data.created) || 0));
     renderList();
   });
   db.collection("posts").onSnapshot(snap => {
