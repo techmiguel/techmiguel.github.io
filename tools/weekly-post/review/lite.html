@@ -5,119 +5,97 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blog semanal lite</title>
 <meta name="claude:search" content="Versión ligera del panel del blog semanal: temas propuestos, el borrador del post con medidores SEO y botones que preparan la respuesta por correo para aceptar un tema, publicar o pedir cambios. Funciona sin conexión a servicios.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c33);--card:light-dark(#f6f7f9,#171c22);--y:#ffd84a;--ok:light-dark(#0a7a4b,#3ccf8e);--warn:light-dark(#a05a00,#ffb44a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111417);--ink:light-dark(#111417,#eceef0);--mute:light-dark(#6b7280,#8b939c);--line:light-dark(#ececec,#23282d);--acc:#ffd84a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.wrap{max-width:1040px;margin:auto}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
-h2{font-size:22px;margin:0 0 14px;font-weight:800}
-p{margin:0 0 10px}
+main{max-width:680px;margin:auto;padding:40px max(20px,4vw) 120px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font-size:40px;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:14px;font-weight:600;color:var(--mute);margin:44px 0 6px;display:flex;justify-content:space-between;align-items:center}
+p{margin:0}
+a{color:inherit}
 .mute{color:var(--mute)}
-header{border-bottom:1px solid var(--line)}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-select,textarea,button{font:inherit}
-select{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
-.step{border-top:6px solid var(--line);padding-top:8px;font-weight:700;color:var(--mute)}
-.step.done{border-color:var(--ink);color:var(--ink)}
-.step.now{border-color:var(--y);color:var(--ink)}
-.step small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
-.topics{display:grid;gap:12px}
-.t{border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
-.t.reco{border-color:var(--ink)}
-.t.chosen{background:var(--y);border-color:var(--y);color:#101418}
-.t.chosen .mute{color:#3a3f46}
-.t h3{margin:0;font-size:18px;line-height:1.3}
-.t ul{margin:6px 0 0;padding-left:18px;font-size:15px;grid-column:1}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:20px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
-button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
-button.alt{background:transparent;color:var(--ink)}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.t.chosen button{border-color:#101418;background:#101418;color:#fff}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.t{grid-template-columns:minmax(0,1fr)}}
-aside{position:sticky;top:16px;display:grid;gap:14px}
-.box{background:var(--card);border-radius:10px;padding:16px}
-.meter{height:8px;background:var(--line);border-radius:4px;margin:4px 0 2px;position:relative}
-.meter i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ok)}
-.meter.bad i{background:var(--warn)}
-.lbl{display:flex;justify-content:space-between;font-size:14px}
-textarea{width:100%;font-size:16px;min-height:96px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.post{border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,32px);max-width:720px}
-.post h1{font-size:clamp(26px,4vw,36px)}
-.post table{border-collapse:collapse;font-size:15px;margin:10px 0}
-.post th,.post td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:left}
-.post .tw{overflow-x:auto}
-.post a{color:inherit}
-.post code{font-size:14px;background:var(--card);padding:1px 4px;border-radius:4px}
-.empty{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--mute)}
-#msg{min-height:24px;font-weight:600}
-#msg.err{color:var(--warn)}
-.log{font-size:14px;margin:0;padding-left:18px}
-code{overflow-wrap:anywhere}
+#status{margin-top:10px;font-size:17px}
+#status b{background:var(--acc);color:#111417;padding:0 4px}
+select{font:inherit;font-size:16px;border:0;background:none;color:var(--mute);cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+li .t{font-weight:600}
+li .s{font-size:14px;color:var(--mute);grid-column:1}
+li.on .t{background:linear-gradient(transparent 60%,var(--acc) 60%)}
+button{font:inherit;font-weight:600;border:0;background:none;color:var(--ink);cursor:pointer;min-height:44px;padding:0 4px}
+button:disabled{color:var(--mute);cursor:default}
+button.solid{background:var(--ink);color:var(--bg);border-radius:8px;padding:0 18px}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.link{font-size:14px;color:var(--mute);min-height:32px}
+.link:hover{color:var(--ink)}
+.empty{color:var(--mute);border-top:1px solid var(--line);padding:14px 0}
+#plus{position:fixed;right:max(20px,calc(50vw - 380px));bottom:28px;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:30px;font-weight:400;line-height:1;box-shadow:0 6px 20px rgb(0 0 0/.18)}
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.35);display:none;align-items:end;justify-content:center;z-index:9}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:24px max(20px,4vw) 28px}
+.panel header{margin-bottom:14px}
+.panel h3{margin:0;font-size:15px;color:var(--mute);font-weight:600}
+textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;border:0;resize:vertical;min-height:40vh;background:none;color:var(--ink);padding:0}
+textarea.small{min-height:90px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}
+.row{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.post h1{font-size:30px;margin:6px 0 14px}
+.post h2{display:block;font-size:20px;font-weight:800;color:var(--ink);margin:26px 0 8px}
+.post p{margin:0 0 12px}
+.post table{border-collapse:collapse;font-size:15px}
+.post th,.post td{border-bottom:1px solid var(--line);padding:4px 10px 4px 0;text-align:left}
+.tw{overflow-x:auto}
+.seo{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:20px}
+.seo span{margin-right:14px}
+.bad{color:#c2410c}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <p class="mute">techmiguel.github.io · blog</p>
-        <h1 id="h">Blog semanal</h1>
-      </div>
-      <label class="mute" for="wk">Semana <select id="wk"></select></label>
-    </div>
-    <div class="steps" id="steps"></div>
-  </div>
-</header>
-
 <main>
-  <section class="band" id="s-topics">
-    <div class="wrap">
-      <h2>Temas de la semana</h2>
-      <p class="mute" id="reco"></p>
-      <div class="topics" id="topics"><div class="empty">Cargando…</div></div>
-    </div>
-  </section>
+  <header><h1>Blog</h1><select id="wk" aria-label="Semana"></select></header>
+  <p id="status" class="mute">Cargando…</p>
 
-  <section class="band" id="s-draft" style="border-top:1px solid var(--line)">
-    <div class="wrap grid">
-      <div>
-        <h2>Borrador</h2>
-        <div id="draft"><div class="empty">Todavía no hay borrador. Acepta un tema y Claude lo escribe.</div></div>
-      </div>
-      <aside>
-        <div class="box" id="seo"></div>
-        <div class="box">
-          <h2 style="font-size:18px">Decidir</h2>
-          <div class="acts" style="margin-bottom:12px">
-            <button id="pub" disabled>Publicar</button>
-          </div>
-          <label for="notes" class="mute" style="font-size:14px">Cambios que quieres</label>
-          <textarea id="notes" placeholder="Ej.: acorta la intro, añade la foto del banco…"></textarea>
-          <div class="acts" style="margin-top:8px"><button class="alt" id="chg" disabled>Pedir cambios</button></div>
-          <p id="msg" aria-live="polite"></p><div id="reply" class="box" style="display:none;background:var(--bg);border:1px solid var(--line);margin-top:8px"></div>
-        </div>
-        <div class="box">
-          <h2 style="font-size:18px">Historial</h2>
-          <ul class="log" id="log"></ul>
-        </div>
-      </aside>
-    </div>
-  </section>
+  <h2>Temas de la semana <button class="link" id="regen">Regenerar</button></h2>
+  <ul id="topics"></ul>
+
+  <h2>Noticias, con calma</h2>
+  <ul id="news"></ul>
+
+  <h2>Tus entradas</h2>
+  <ul id="entries"></ul>
 </main>
+
+<button id="plus" aria-label="Nueva entrada">+</button>
+
+<div class="sheet" id="write"><div class="panel">
+  <header><h3>Escribe lo que piensas. En el idioma que quieras.</h3><button class="link" data-close>Cerrar</button></header>
+  <textarea id="txt" placeholder="Hoy medí…"></textarea>
+  <div class="row"><span class="mute" style="font-size:13px;margin-right:auto">Claude lo traduce, lo ordena con tu voz y lo optimiza para SEO.</span><button class="solid" id="save">Guardar</button></div>
+</div></div>
+
+<div class="sheet" id="read"><div class="panel">
+  <header><h3 id="rk"></h3><button class="link" data-close>Cerrar</button></header>
+  <div class="post" id="post"></div>
+  <div class="seo" id="seo"></div>
+  <div class="row"><button id="ask">Pedir cambios</button><button class="solid" id="pub">Publicar</button></div>
+  <div id="chgbox" style="display:none;margin-top:12px">
+    <textarea class="small" id="notes" placeholder="Qué cambiar…"></textarea>
+    <div class="row"><button class="solid" id="sendchg">Enviar cambios</button></div>
+  </div>
+</div></div>
+
+<div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
-<script id="data" type="application/json">{"2026-W50": {"topics": [{"n": 1, "title": "My PI loop was fine. The MOSFET never turned on", "hook": "el PI pedía 1 A, la PWM estaba clavada en 255 desde el primer segundo y la celda nunca pasó de 260 mA. No era inestable: estaba saturado.", "material": "_drafts/tester18650.md (log completo, 4.54 V de gate vs ~4.3 V de umbral del IRF520).", "keyword": "MOSFET gate drive / PI loop saturation.", "effort": "listo."}, {"n": 2, "title": "99 % of my robot's battery goes to listening", "hook": "con 30 interacciones al día, hablar y usar Wi-Fi es ruido; escuchar a 118.9 mA es todo el presupuesto.", "material": "lab/autonomy.md, calculadora en /lab/autonomy/.", "keyword": "ESP32-S3 power consumption wake word.", "effort": "listo (mejor con una foto del INA219 en el banco)."}, {"n": 3, "title": "810 decisions, zero differences: testing a JS port against the real C++", "hook": "para que la demo de LoadPilot no mintiera, el script compila Rules.cpp con g++ y el JS tiene que coincidir en cada frontera (40 %, 60 %, 800 W).", "material": "README.md sección LoadPilot, tools/export_loadpilot.py.", "keyword": "firmware logic testing / parity test.", "effort": "listo."}, {"n": 4, "title": "I built a gesture demo and took it down", "hook": "98.5 % de accuracy, y aun así no sirve si giras el sensor. El dataset tenía una sola orientación.", "material": "README.md (\"Gesture demo\"), _projects/gesture-recognition.md.", "keyword": "TinyML dataset bias IMU.", "effort": "necesita a Miguel — ¿cuánto falla con otra orientación? Si no lo has medido, se dice así."}, {"n": 5, "title": "\"0 DRC errors\" is not a verdict", "hook": "una placa pasa DRC y ERC con un LED al revés; kicad-verify encontró justo eso en el relé.", "material": "_drafts/kicad-verify.md.", "keyword": "KiCad DRC verification.", "effort": "listo, pero se solapa con el post del 11-dic; mejor en dos o tres semanas."}], "recommended": 1, "recommendedWhy": "Tiene la historia completa (error, número, lección) y todo el material ya existe en _drafts/tester18650.md. Además rompe la racha de SmartRele sin perder el hilo de \"medir antes de confiar\".", "choice": 2, "status": "published", "draft": {"title": "99 % of my voice assistant's battery goes to listening", "description": "I measured every state of an ESP32-S3 voice assistant with an INA219. Answering questions barely matters: waiting for the wake word eats 99 % of the battery.", "tags": ["NEO", "ESP32-S3", "Power", "Measurement"], "markdown": "I assumed the expensive part of a voice assistant was talking: Wi-Fi up, audio streaming, a speaker pulling hundreds of milliamps. Then I measured NEO state by state, and the expensive part turned out to be doing nothing.\n\n## How I measured it\n\nAn INA219 at NEO's 5 V input, with the board powered the way the finished product will be: 3 × 18650 → TP4056 → MT3608 boost → 5 V pin, no USB. One full interaction, timed state by state, in the same session.\n\n| State | Current | Time per interaction |\n|---|---|---|\n| Listening for \"Hola NEO\" | 118.9 mA | the rest of the day |\n| Wake word + inference | 137.4 mA | 3.9 s |\n| Recording the question | 131.0 mA | 8.2 s |\n| Sending audio over Wi-Fi | 153.1 mA | 1.4 s |\n| Waiting for the answer | 135.1 mA | 7.5 s |\n| Speaking | 301.7 mA | 2.2 s |\n\nThe speaker peaks at 797 mA when it is loud. It looks scary in the trace and it barely shows up in the energy budget.\n\n## The arithmetic\n\nAt 30 interactions a day, NEO is active for about 12 minutes. The other 23 h 48 min it sits at 118.9 mA, waiting for two words.\n\n- Listening: **14.15 Wh a day**.\n- Everything else combined (wake word, recording, network, waiting, speaking): **0.15 Wh**.\n- Listening is **99.0 %** of the budget.\n\nOne interaction costs about 4.9 mWh. To double the daily drain, you would have to talk to it around 2,900 times a day.\n\n## What that means for the battery\n\nThree 3 Ah cells give a 33.3 Wh pack. With the boost converter's losses, that is **about two days**.\n\nMove the slider in the [autonomy calculator](/lab/autonomy/) from 30 to 100 interactions and the day counter barely moves. That flat line is the result. Making inference faster, shortening answers or compressing the audio all optimise the 1 %.\n\n## What is measured and what is not\n\n- **Measured:** the currents and durations above, and the 5 V rail (5.009 V mean).\n- **Assumed:** the boost efficiency, **0.85**. The INA219 sits after the MT3608, so the converter's real losses are not in the data yet. The next measurement moves it to the battery side.\n- **Not done yet:** a full discharge. Two days is an estimate with a known assumption, not a promise.\n- **Not modelled:** cold, cell ageing and false wake words. A false activation costs the same as a real one.\n\n## Where the work actually is\n\nTo last a week, the idle current has to fall from 118.9 mA to about **34 mA**. That is not a tuning problem, it is an architecture one: Wi-Fi off between interactions, the CPU at 80 MHz, and a wake word that keeps working while everything else sleeps. NEO already drops Wi-Fi after 10 minutes idle. The rest is the roadmap.\n\nThe lesson I keep relearning: measure the boring state first. That is where the device spends its life.\n\nThe raw measurement report and the interaction trace are in the [NEO repository](https://github.com/techmiguel/neo-robot/tree/main/docs/metrics/consumo_20261024_preliminar), and the full project is on [its page](/projects/neo/).\n\n---\n\nBefore this: [a 200 W motor that asked for 1.2 kW](/blog/2026/the-board-came-back/) — another number that only showed up once it was measured.", "branch": "claude/clever-babbage-l5j0tg", "path": "_posts/2026-12-12-battery-goes-to-listening.md", "repoNote": "neo-robot → docs/metrics/consumo_20261024_preliminar (verificado)", "pr": "https://github.com/techmiguel/techmiguel.github.io/pull/1"}, "log": ["12/12 17:05 · Aceptado el tema 2 (correo)", "12/12 17:20 · Borrador listo", "12/12 17:40 · Página de revisión creada", "12/12 20:45 · Post movido a _posts, PR abierto", "12/12 20:50 · PR #1 fusionado: publicado en techmiguel.github.io/blog/2026/battery-goes-to-listening/"]}}</script>
+<script id="data" type="application/json">{"2026-W50": {"topics": [{"n": 1, "title": "My PI loop was fine. The MOSFET never turned on", "hook": "el PI pedía 1 A, la PWM estaba clavada en 255 desde el primer segundo y la celda nunca pasó de 260 mA. No era inestable: estaba saturado.", "material": "_drafts/tester18650.md (log completo, 4.54 V de gate vs ~4.3 V de umbral del IRF520).", "keyword": "MOSFET gate drive / PI loop saturation.", "effort": "listo."}, {"n": 2, "title": "99 % of my robot's battery goes to listening", "hook": "con 30 interacciones al día, hablar y usar Wi-Fi es ruido; escuchar a 118.9 mA es todo el presupuesto.", "material": "lab/autonomy.md, calculadora en /lab/autonomy/.", "keyword": "ESP32-S3 power consumption wake word.", "effort": "listo (mejor con una foto del INA219 en el banco)."}, {"n": 3, "title": "810 decisions, zero differences: testing a JS port against the real C++", "hook": "para que la demo de LoadPilot no mintiera, el script compila Rules.cpp con g++ y el JS tiene que coincidir en cada frontera (40 %, 60 %, 800 W).", "material": "README.md sección LoadPilot, tools/export_loadpilot.py.", "keyword": "firmware logic testing / parity test.", "effort": "listo."}, {"n": 4, "title": "I built a gesture demo and took it down", "hook": "98.5 % de accuracy, y aun así no sirve si giras el sensor. El dataset tenía una sola orientación.", "material": "README.md (\"Gesture demo\"), _projects/gesture-recognition.md.", "keyword": "TinyML dataset bias IMU.", "effort": "necesita a Miguel — ¿cuánto falla con otra orientación? Si no lo has medido, se dice así."}, {"n": 5, "title": "\"0 DRC errors\" is not a verdict", "hook": "una placa pasa DRC y ERC con un LED al revés; kicad-verify encontró justo eso en el relé.", "material": "_drafts/kicad-verify.md.", "keyword": "KiCad DRC verification.", "effort": "listo, pero se solapa con el post del 11-dic; mejor en dos o tres semanas."}], "recommended": 1, "recommendedWhy": "Tiene la historia completa (error, número, lección) y todo el material ya existe en _drafts/tester18650.md. Además rompe la racha de SmartRele sin perder el hilo de \"medir antes de confiar\".", "choice": 2, "status": "published", "draft": {"title": "99 % of my voice assistant's battery goes to listening", "description": "I measured every state of an ESP32-S3 voice assistant with an INA219. Answering questions barely matters: waiting for the wake word eats 99 % of the battery.", "tags": ["NEO", "ESP32-S3", "Power", "Measurement"], "markdown": "I assumed the expensive part of a voice assistant was talking: Wi-Fi up, audio streaming, a speaker pulling hundreds of milliamps. Then I measured NEO state by state, and the expensive part turned out to be doing nothing.\n\n## How I measured it\n\nAn INA219 at NEO's 5 V input, with the board powered the way the finished product will be: 3 × 18650 → TP4056 → MT3608 boost → 5 V pin, no USB. One full interaction, timed state by state, in the same session.\n\n| State | Current | Time per interaction |\n|---|---|---|\n| Listening for \"Hola NEO\" | 118.9 mA | the rest of the day |\n| Wake word + inference | 137.4 mA | 3.9 s |\n| Recording the question | 131.0 mA | 8.2 s |\n| Sending audio over Wi-Fi | 153.1 mA | 1.4 s |\n| Waiting for the answer | 135.1 mA | 7.5 s |\n| Speaking | 301.7 mA | 2.2 s |\n\nThe speaker peaks at 797 mA when it is loud. It looks scary in the trace and it barely shows up in the energy budget.\n\n## The arithmetic\n\nAt 30 interactions a day, NEO is active for about 12 minutes. The other 23 h 48 min it sits at 118.9 mA, waiting for two words.\n\n- Listening: **14.15 Wh a day**.\n- Everything else combined (wake word, recording, network, waiting, speaking): **0.15 Wh**.\n- Listening is **99.0 %** of the budget.\n\nOne interaction costs about 4.9 mWh. To double the daily drain, you would have to talk to it around 2,900 times a day.\n\n## What that means for the battery\n\nThree 3 Ah cells give a 33.3 Wh pack. With the boost converter's losses, that is **about two days**.\n\nMove the slider in the [autonomy calculator](/lab/autonomy/) from 30 to 100 interactions and the day counter barely moves. That flat line is the result. Making inference faster, shortening answers or compressing the audio all optimise the 1 %.\n\n## What is measured and what is not\n\n- **Measured:** the currents and durations above, and the 5 V rail (5.009 V mean).\n- **Assumed:** the boost efficiency, **0.85**. The INA219 sits after the MT3608, so the converter's real losses are not in the data yet. The next measurement moves it to the battery side.\n- **Not done yet:** a full discharge. Two days is an estimate with a known assumption, not a promise.\n- **Not modelled:** cold, cell ageing and false wake words. A false activation costs the same as a real one.\n\n## Where the work actually is\n\nTo last a week, the idle current has to fall from 118.9 mA to about **34 mA**. That is not a tuning problem, it is an architecture one: Wi-Fi off between interactions, the CPU at 80 MHz, and a wake word that keeps working while everything else sleeps. NEO already drops Wi-Fi after 10 minutes idle. The rest is the roadmap.\n\nThe lesson I keep relearning: measure the boring state first. That is where the device spends its life.\n\nThe raw measurement report and the interaction trace are in the [NEO repository](https://github.com/techmiguel/neo-robot/tree/main/docs/metrics/consumo_20261024_preliminar), and the full project is on [its page](/projects/neo/).\n\n---\n\nBefore this: [a 200 W motor that asked for 1.2 kW](/blog/2026/the-board-came-back/) — another number that only showed up once it was measured.", "branch": "claude/clever-babbage-l5j0tg", "path": "_posts/2026-12-12-battery-goes-to-listening.md", "repoNote": "neo-robot → docs/metrics/consumo_20261024_preliminar (verificado)", "pr": "https://github.com/techmiguel/techmiguel.github.io/pull/1", "url": "https://techmiguel.github.io/blog/2026/battery-goes-to-listening/"}, "log": ["12/12 17:05 · Aceptado el tema 2 (correo)", "12/12 17:20 · Borrador listo", "12/12 17:40 · Página de revisión creada", "12/12 20:45 · Post movido a _posts, PR abierto", "12/12 20:50 · PR #1 fusionado: publicado en techmiguel.github.io/blog/2026/battery-goes-to-listening/"], "news": [{"title": "Espressif boots Linux 6.18 on the ESP32-S31", "source": "Espressif Developer Portal", "date": "10 dic 2026", "repo": "neo-robot", "url": "https://developer.espressif.com/blog/2026/12/linux-on-esp32-s31/", "reflection": "Si un microcontrolador ya arranca Linux y Python, la frontera entre MCU y ordenador se mueve. NEO deja en el chip solo el wake word por una razón de energía, no de capacidad: ¿cambia esa decisión, o la refuerza? Ojo: es una preview y el S31 no es pin a pin con el S3."}, {"title": "KiCad 10.0.9: another round of bug fixes, including false library mismatches", "source": "KiCad blog", "date": "12 dic 2026", "repo": "kicad-verify", "url": "https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/", "reflection": "Una versión menor que corrige avisos falsos recuerda algo incómodo: el resultado de un check también depende de la versión de la herramienta. Si kicad-verify confía en la salida de KiCad, ¿debería registrar con qué versión se verificó cada placa?"}, {"title": "Tiered inference: a tiny model on the MCU wakes a bigger one only when needed", "source": "NashTech Blog", "date": "3 dic 2026", "repo": "neo-robot", "url": "https://blog.nashtechglobal.com/tinyml-hardware-how-edge-ai-microcontrollers-bring-ai-into-everyday-life/", "reflection": "Es justo la arquitectura de NEO: 15 KB en el chip deciden cuándo despertar al LLM. Lo que el artículo no dice, y tus medidas sí: el filtro pequeño se come el 99 % de la batería. El coste del portero importa más que su precisión."}]}}</script>
 <script>
 {
 const ADDR = "techmigue@gmail.com";

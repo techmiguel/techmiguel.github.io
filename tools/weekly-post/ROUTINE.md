@@ -81,3 +81,13 @@ https://claude.ai/artifact/8R8ot4fkrSfvzDpNK53k3W — `review/lite.html`, built 
 from `review/weeks/*.json`. No capabilities, so it opens on app versions that cannot run the db
 page (iOS 26.1). Its buttons prepare the reply email (open in Mail, or copy). The tasks rebuild and
 republish it after every change.
+
+## Review page v2 (minimal)
+
+- **Temas** with **Regenerar** (new topics + new news), **Elegir** per topic.
+- **Noticias, con calma**: 3 recent, real news items tied to the repos, each with a reflective
+  angle in Spanish and an open question; **Escribir** turns one into a reflective draft.
+- **+**: free writing in any language, saved to `entries/<id>`; Claude translates, shapes it in
+  Miguel's voice without adding facts, optimises SEO and leaves the draft in the entry.
+- Drafts open in a reading sheet with **Publicar** (PR + merge + check the URL answers 200) and
+  **Pedir cambios**.

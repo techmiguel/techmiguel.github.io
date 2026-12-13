@@ -58,7 +58,8 @@
   "branch": "claude/clever-babbage-l5j0tg",
   "path": "_posts/2026-12-12-battery-goes-to-listening.md",
   "repoNote": "neo-robot → docs/metrics/consumo_20261024_preliminar (verificado)",
-  "pr": "https://github.com/techmiguel/techmiguel.github.io/pull/1"
+  "pr": "https://github.com/techmiguel/techmiguel.github.io/pull/1",
+  "url": "https://techmiguel.github.io/blog/2026/battery-goes-to-listening/"
  },
  "log": [
   "12/12 17:05 · Aceptado el tema 2 (correo)",
@@ -66,5 +67,31 @@
   "12/12 17:40 · Página de revisión creada",
   "12/12 20:45 · Post movido a _posts, PR abierto",
   "12/12 20:50 · PR #1 fusionado: publicado en techmiguel.github.io/blog/2026/battery-goes-to-listening/"
+ ],
+ "news": [
+  {
+   "title": "Espressif boots Linux 6.18 on the ESP32-S31",
+   "source": "Espressif Developer Portal",
+   "date": "10 dic 2026",
+   "repo": "neo-robot",
+   "url": "https://developer.espressif.com/blog/2026/12/linux-on-esp32-s31/",
+   "reflection": "Si un microcontrolador ya arranca Linux y Python, la frontera entre MCU y ordenador se mueve. NEO deja en el chip solo el wake word por una razón de energía, no de capacidad: ¿cambia esa decisión, o la refuerza? Ojo: es una preview y el S31 no es pin a pin con el S3."
+  },
+  {
+   "title": "KiCad 10.0.9: another round of bug fixes, including false library mismatches",
+   "source": "KiCad blog",
+   "date": "12 dic 2026",
+   "repo": "kicad-verify",
+   "url": "https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/",
+   "reflection": "Una versión menor que corrige avisos falsos recuerda algo incómodo: el resultado de un check también depende de la versión de la herramienta. Si kicad-verify confía en la salida de KiCad, ¿debería registrar con qué versión se verificó cada placa?"
+  },
+  {
+   "title": "Tiered inference: a tiny model on the MCU wakes a bigger one only when needed",
+   "source": "NashTech Blog",
+   "date": "3 dic 2026",
+   "repo": "neo-robot",
+   "url": "https://blog.nashtechglobal.com/tinyml-hardware-how-edge-ai-microcontrollers-bring-ai-into-everyday-life/",
+   "reflection": "Es justo la arquitectura de NEO: 15 KB en el chip deciden cuándo despertar al LLM. Lo que el artículo no dice, y tus medidas sí: el filtro pequeño se come el 99 % de la batería. El coste del portero importa más que su precisión."
+  }
  ]
 }
