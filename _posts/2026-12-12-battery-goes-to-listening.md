@@ -1,7 +1,8 @@
 ---
-title: 99 % of my voice assistant's battery goes to listening
+title: "99 % of my voice assistant's battery goes to listening"
+date: 2026-12-12 20:00:00 -0400
 tags: [NEO, ESP32-S3, Power, Measurement]
-description: I measured every state of an ESP32-S3 voice assistant with an INA219. Answering questions barely matters: waiting for the wake word eats 99 % of the battery.
+description: "I measured every state of an ESP32-S3 voice assistant with an INA219. Answering questions barely matters: waiting for the wake word eats 99 % of the battery."
 ---
 
 I assumed the expensive part of a voice assistant was talking: Wi-Fi up, audio streaming, a speaker pulling hundreds of milliamps. Then I measured NEO state by state, and the expensive part turned out to be doing nothing.

@@ -39,6 +39,7 @@ Posts are in **English** (the site is `lang: en`). Conversation with Miguel abou
 
 - `title` ≤ 60 characters if possible; it keeps the human sentence but contains the main term (e.g. *MOSFET*, *ESP32*, *KiCad*, *wake word*).
 - `description` 140–160 characters: what happened + the result, with the main keyword in the first half.
+- Always wrap `title` and `description` in double quotes: a ": " inside an unquoted value breaks the YAML and Jekyll silently skips the post.
 - One primary keyword + 2–3 secondary ones; they appear naturally in the opening paragraph and in at least one `##` heading. Never stuffed.
 - `tags`: 3–5, reuse existing ones (`SmartRele, KiCad, Mains, Testing, Motors, Verification…`) before inventing new.
 - Slug (file name) short and descriptive: `YYYY-MM-DD-keyword-phrase.md`.
