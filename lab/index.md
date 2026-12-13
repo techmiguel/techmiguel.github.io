@@ -11,6 +11,11 @@ description: Small interactive experiments — the real model, the real measurem
 Interactive pieces built from the projects rather than about them: the same model, the same measurements, running in the browser.
 
 <div class="grid" style="margin-top:32px">
+  <a class="card" href="{{ '/lab/relay/' | relative_url }}">
+    <div class="card-head"><h3>What my mains relay measures</h3><span class="meta">2026</span></div>
+    <p>Start-up sequence and everyday readings of the current sensor and mains detector, with the design numbers.</p>
+    <p class="tags">ESP8266 · Mains · Sensors</p>
+  </a>
   <a class="card" href="{{ '/lab/wakeword/' | relative_url }}">
     <div class="card-head"><h3>Hola NEO, frame by frame</h3><span class="meta">2026</span></div>
     <p>NEO's wake word running in the page: MFCC, CNN and threshold, with a real clip or your own voice.</p>
