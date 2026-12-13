@@ -3,6 +3,21 @@ title: "99 % of my voice assistant's battery goes to listening"
 date: 2026-12-12 20:00:00 -0400
 tags: [NEO, ESP32-S3, Power, Measurement]
 description: "I measured every state of an ESP32-S3 voice assistant with an INA219. Answering questions barely matters: waiting for the wake word eats 99 % of the battery."
+sources:
+  - title: "Preliminary power measurement"
+    publisher: "neo-robot repository (docs/metrics)"
+    date: "2026-10-24"
+    url: "https://github.com/techmiguel/neo-robot/tree/main/docs/metrics/consumo_20261024_preliminar"
+charts:
+  - id: energy-per-day
+    title: "Energy per day at 30 interactions"
+    unit: "Wh"
+    label_header: "State"
+    source: 1
+    note: "INA219 at the 5 V input"
+    bars:
+      - { label: "Listening for the wake word", value: 14.15 }
+      - { label: "Everything else", value: 0.15 }
 ---
 
 I assumed the expensive part of a voice assistant was talking: Wi-Fi up, audio streaming, a speaker pulling hundreds of milliamps. Then I measured NEO state by state, and the expensive part turned out to be doing nothing.
@@ -29,6 +44,8 @@ At 30 interactions a day, NEO is active for about 12 minutes. The other 23 h 48 
 - Listening: **14.15 Wh a day**.
 - Everything else combined (wake word, recording, network, waiting, speaking): **0.15 Wh**.
 - Listening is **99.0 %** of the budget.
+
+{% include chart.html id="energy-per-day" %}
 
 One interaction costs about 4.9 mWh. To double the daily drain, you would have to talk to it around 2,900 times a day.
 

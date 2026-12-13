@@ -1,0 +1,44 @@
+{%- comment -%}
+Bar chart from the post's front matter, with its source.
+Usage in a post: {% include chart.html id="listening" %}
+Front matter:
+charts:
+  - id: listening
+    title: "Energy per day"
+    unit: "Wh"
+    source: 1            # number in `sources` (or source_text: "My measurement")
+    note: "30 interactions a day"
+    bars:
+      - { label: "Listening", value: 14.15 }
+      - { label: "Everything else", value: 0.15 }
+{%- endcomment -%}
+{%- assign c = page.charts | where: "id", include.id | first -%}
+{%- if c -%}
+{%- assign max = 0 -%}
+{%- for b in c.bars -%}{%- if b.value > max -%}{%- assign max = b.value -%}{%- endif -%}{%- endfor -%}
+<figure class="chart" role="group" aria-label="{{ c.title | escape }}">
+  <figcaption class="chart-title">{{ c.title }}{% if c.unit %} <span>({{ c.unit }})</span>{% endif %}</figcaption>
+  <div class="bars">
+  {%- for b in c.bars -%}
+    {%- assign w = b.value | times: 100.0 | divided_by: max -%}
+    <div class="bar" title="{{ b.label | escape }}: {{ b.value }}{% if c.unit %} {{ c.unit }}{% endif %}">
+      <span class="bar-label">{{ b.label }}</span>
+      <span class="bar-track"><span class="bar-fill" style="width:{{ w | at_least: 0.6 }}%"></span></span>
+      <span class="bar-value">{{ b.value }}</span>
+    </div>
+  {%- endfor -%}
+  </div>
+  <p class="chart-source">
+    {%- if c.note %}{{ c.note }} · {% endif -%}
+    Source:
+    {%- if c.source -%}
+      {%- assign si = c.source | minus: 1 -%}{%- assign s = page.sources[si] %} <a href="#src-{{ c.source }}">[{{ c.source }}]</a> {{ s.publisher | default: s.title }}
+    {%- else %} {{ c.source_text | default: "own measurement" }}{%- endif -%}
+  </p>
+  <details class="chart-data"><summary>Data</summary>
+    <table><thead><tr><th>{{ c.label_header | default: "Item" }}</th><th>{{ c.unit | default: "Value" }}</th></tr></thead><tbody>
+    {%- for b in c.bars %}<tr><td>{{ b.label }}</td><td>{{ b.value }}</td></tr>{% endfor -%}
+    </tbody></table>
+  </details>
+</figure>
+{%- endif -%}

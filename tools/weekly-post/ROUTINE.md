@@ -99,4 +99,8 @@ Every entry carries a geometric glyph; every post gets its own cover (one idea, 
   the URL and marks the post `published`.
 - **Buscar nuevas** (news) also goes through the pickup task, because it needs the web.
 
-db: `weeks/<YYYY-Www>` (topics, news with `summary`, log), `posts/<id>`, `corpus/main`.
+- Posts that use outside data carry inline citations, a **Sources** list and, when numbers are
+  compared, one bar chart with its source (`_includes/chart.html`, rules in STYLE.md). The page
+  previews both; publishing writes `sources:` and `charts:` into the front matter.
+
+db: `weeks/<YYYY-Www>` (topics, news with `summary`, log), `posts/<id>` (incl. `sources`, `charts`), `corpus/main`.

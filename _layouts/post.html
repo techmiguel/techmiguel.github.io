@@ -5,4 +5,14 @@ layout: default
   <p class="meta"><a href="{{ '/blog/' | relative_url }}">← blog</a> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>{% if page.tags.size > 0 %} · {{ page.tags | join: ' · ' }}{% endif %}</p>
   <h1>{{ page.title }}</h1>
   {{ content }}
+  {%- if page.sources.size > 0 %}
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ol>
+    {%- for s in page.sources %}
+      <li id="src-{{ forloop.index }}">{% if s.author %}{{ s.author }}. {% endif %}{% if s.url %}<a href="{{ s.url }}" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}{% if s.publisher %}. <i>{{ s.publisher }}</i>{% endif %}{% if s.date %}, {{ s.date }}{% endif %}.{% if s.note %} {{ s.note }}{% endif %}</li>
+    {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
 </article>
