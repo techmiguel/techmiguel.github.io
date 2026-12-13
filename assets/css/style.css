@@ -710,3 +710,9 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 /* línea de contratación al final de proyectos y posts */
 .hire { margin: 40px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 2px solid var(--accent); background: var(--surface); color: var(--muted); font-size: .92rem; }
 .hire a { color: var(--accent); }
+
+/* subtítulos dentro de about: dan contexto a las dos listas */
+.about-sub { margin: 2em 0 .6em; font-family: var(--mono); font-size: .78rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--text); }
+.about-sub span { color: var(--muted); text-transform: none; letter-spacing: 0; }
+.about-sub + .about-list { margin-top: 0; }
+.about-proof a { color: var(--accent); }
