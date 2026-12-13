@@ -17,3 +17,4 @@ Ideas waiting their turn. Add freely; Claude picks from here every Monday.
 | 2026-12-11 | I paid for a board before I could hold it | PCB verification before fabrication |
 | 2026-12-12 | The board came back, and a 200 W motor asked for 1.2 kW | motor inrush current relay |
 | 2026-12-12 | 99 % of my voice assistant's battery goes to listening | voice assistant battery life |
+| 2026-12-12 | The inverter said 100 % SOC at 26.2 V. It was 40 % | battery SOC estimator |
