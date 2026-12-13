@@ -13,7 +13,7 @@ Interactive pieces built from the projects rather than about them: the same mode
 <div class="grid" style="margin-top:32px">
   <a class="card" href="{{ '/lab/relay/' | relative_url }}">
     <div class="card-head"><h3>What my mains relay measures</h3><span class="meta">2026</span></div>
-    <p>Start-up sequence and everyday readings of the current sensor and mains detector, with the design numbers.</p>
+    <p>The relay's start-up sequence and what its current sensor and mains detector report. Design values from datasheets and firmware, not yet measurements.</p>
     <p class="tags">ESP8266 · Mains · Sensors</p>
   </a>
   <a class="card" href="{{ '/lab/wakeword/' | relative_url }}">

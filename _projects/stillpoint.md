@@ -4,14 +4,14 @@ repo: stillpoint
 order: 1
 related: neo
 year: 2026
-description: A privacy-first ceiling sensor that counts people, knows their posture and reports falls — with a 60 GHz radar instead of a camera.
+description: A privacy-first ceiling sensor, in development, that counts people, tracks their posture and reports falls with a 60 GHz radar instead of a camera.
 tags: [mmWave, Matter, KiCad, C]
 image: https://raw.githubusercontent.com/techmiguel/stillpoint/main/docs/img/exploded.png
 ---
 
 ## The problem
 
-Fall detection in a home usually means a camera on the ceiling or a pendant nobody wears. Commercial radar sensors avoid the camera but lose people who sit perfectly still, count ceiling fans as people and see ghosts in mirrors.
+Fall detection at home usually means a camera on the ceiling or a pendant nobody wears. Commercial radar sensors avoid the camera, but they lose people who sit perfectly still, count ceiling fans as people and see ghosts in mirrors.
 
 ## What it does
 
@@ -51,5 +51,9 @@ The classic failures are regression tests: a still person hidden behind someone 
 ![Occlusion scenario](https://raw.githubusercontent.com/techmiguel/stillpoint/main/docs/img/scenario_occlusion.png)
 
 The C firmware is checked frame by frame against the Python reference: same counts, ≥ 99.8 % identical quantized features.
+
+## Status
+
+Stillpoint has not yet been tested with people in a real room. What this page describes comes from the design, the simulator and the firmware-versus-reference checks, not from bench measurements, and the simulator is known to be optimistic.
 
 > Not a medical device. A fall alert is a notification, never the only safety measure.

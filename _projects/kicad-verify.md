@@ -4,17 +4,17 @@ repo: kicad-verify
 order: 3
 related: smartrele
 year: 2026
-description: A verification gate for KiCad boards, built for AI agents as well as CLI and CI. It says what is wrong, what it could not check, and why.
+description: A verification gate for KiCad boards, for AI agents as well as the CLI and CI. It reports what is wrong, what it could not check, and why.
 tags: [Python, KiCad, CI, AI agents]
 ---
 
 ## The problem
 
-DRC and ERC pass on boards with a reversed LED, a 1.8 V regulator on a 3.3 V rail or Gerbers exported before the last track moved. And an AI agent editing a board needs a verdict it can act on, not a log to interpret.
+DRC and ERC pass on boards with a reversed LED, a 1.8 V regulator on a 3.3 V rail, or Gerbers exported before the last track moved. And an AI agent editing a board needs a verdict it can act on, not a log to interpret.
 
 ## How it works
 
-Every requirement has a **source** (datasheet, fab capability, standard, design intent), a **verification method** and ends in one of four states:
+Every requirement has a **source** (datasheet, fab capability, standard or design intent) and a **verification method**, and ends in one of four states:
 
 | VERIFIED | FAILED | NOT_VERIFIABLE | NOT_RUN |
 |---|---|---|---|
