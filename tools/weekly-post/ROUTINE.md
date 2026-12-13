@@ -97,7 +97,10 @@ Every entry carries a geometric glyph; every post gets its own cover (one idea, 
 - A post: **Cambiar** (notes → rewrite in the page) or **Publicar** → fires the pickup task,
   which writes `_posts/`, turns the SVG cover into `assets/img/posts/<slug>.png`, merges, checks
   the URL and marks the post `published`.
-- **Buscar nuevas** (news) also goes through the pickup task, because it needs the web.
+- **Noticias** has a search box: Miguel types keywords, the page saves `searches/<id>` and fires
+  `Blog semanal: buscar noticias` (trig_01CQT7uCpcZk5nQZRvpGTuah), a task that starts a fresh
+  session, searches the web and writes up to 5 results back. His searches and Claude's picks are
+  shown in separate sections. **Buscar nuevas** (Claude's picks) uses the same task.
 
 - Posts that use outside data carry inline citations, a **Sources** list and, when numbers are
   compared, one bar chart with its source (`_includes/chart.html`, rules in STYLE.md). The page
