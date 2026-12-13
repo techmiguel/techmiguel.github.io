@@ -50,3 +50,5 @@ The board spins on its [project page](/projects/smartrele/) if you want to look 
 ---
 
 Before this: [what I checked before paying for the board](/blog/2026/first-board-before-fabrication/).
+
+Next: [99 % of my voice assistant's battery goes to listening](/blog/2026/battery-goes-to-listening/) — where an always-listening device actually spends its battery.
