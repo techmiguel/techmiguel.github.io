@@ -681,3 +681,25 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 .about-history strong { color: var(--text); font-weight: 600; }
 .about-aero { border-left: 2px solid rgba(0, 229, 255, .35); padding-left: 14px; }
 .about-aero b { color: var(--accent); font-weight: 400; }
+/* charts and sources */
+.post .chart { margin: 2em 0; padding: 18px 20px 14px; border: 1px solid var(--line); background: var(--surface); }
+.post .chart-title { font-weight: 600; margin-bottom: 14px; }
+.post .chart-title span { color: var(--muted); font-weight: 400; font-size: .9rem; }
+.post .bars { display: grid; gap: 8px; }
+.post .bar { display: grid; grid-template-columns: minmax(90px, 32%) 1fr auto; gap: 12px; align-items: center; font-size: .9rem; }
+.post .bar-label { color: var(--text); }
+.post .bar-track { height: 14px; }
+.post .bar-fill { display: block; height: 100%; background: #00a9c2; border-radius: 0 4px 4px 0; }
+.post .bar:hover .bar-fill { background: #00c6e3; }
+.post .bar-value { font-family: var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.post .chart-source { margin: 14px 0 0; color: var(--muted); font: .8rem/1.5 var(--mono); }
+.post .chart-data { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.post .chart-data summary { cursor: pointer; font-family: var(--mono); }
+.post .chart-data table { margin-top: 8px; }
+.post .sources { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--line); font-size: .9rem; }
+.post .sources h2 { margin-top: 0; font-size: 1.1rem; }
+.post .sources ol { padding-left: 1.4em; color: var(--muted); }
+.post .sources li { margin: .4em 0; }
+.post .sources li:target { color: var(--text); }
+.post a.cite, .post a[href^="#src-"] { border: 0; font-family: var(--mono); font-size: .8em; vertical-align: super; line-height: 0; }
+@media (max-width: 520px) { .post .bar { grid-template-columns: 1fr auto; } .post .bar-track { grid-column: 1 / -1; order: 3; } }
