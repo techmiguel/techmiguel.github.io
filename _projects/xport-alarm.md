@@ -10,7 +10,7 @@ tags: [8051, Ethernet, C, Python]
 
 ## What it is
 
-A complete security system: firmware on a Silicon Labs C8051F320 watches 8 alarm zones and 8 supervision lines that detect cut or disconnected sensor wires. A Lantronix XPort bridges its UART to Ethernet, and a desktop app monitors and controls several devices over the network.
+A complete security system. Firmware on a Silicon Labs C8051F320 watches 8 alarm zones and 8 supervision lines that detect cut or disconnected sensor wires. A Lantronix XPort bridges its UART to Ethernet, and a desktop app monitors and controls several devices over the network.
 
 ```
 P1[0..7]  ← alarm sensors (normally closed)

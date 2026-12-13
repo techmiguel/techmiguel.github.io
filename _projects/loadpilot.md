@@ -4,7 +4,7 @@ repo: LoadPilot
 order: 4
 related: smartrele
 year: 2026
-description: A load manager for hybrid solar inverters that stretches the battery through grid outages. Piloted at home, sold to a client.
+description: A load manager for hybrid solar inverters that stretches the battery through grid outages. Piloted at home, then sold to a client, where it is in service.
 tags: [ESP8266, Modbus, Solar, C++]
 quote: It manages the panels on its own, so the food stays good without anyone touching anything.
 quote_by: the client, after the first outage
@@ -12,7 +12,7 @@ quote_by: the client, after the first outage
 
 ## The problem
 
-During long grid outages a home on a solar inverter drains its battery on whatever happens to be plugged in. The inverter's SOC reading is useless without a communicating BMS: it says 100 % at 26.2 V, which is about 40 % real.
+During long grid outages, a home on a solar inverter drains its battery on whatever happens to be plugged in. Without a communicating BMS, the inverter's state-of-charge reading is useless: it shows 100 % at 26.2 V, which is about 40 % in reality.
 
 > “What I needed was for it to manage the panels by itself, so the food stays good through a long outage without anybody touching anything. That is what it does now.”
 >

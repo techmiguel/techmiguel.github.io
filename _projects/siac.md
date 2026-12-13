@@ -4,14 +4,14 @@ repo: siac-environmental-monitoring-system
 order: 8
 related: xport-alarm
 year: 2022
-description: An environmental information system for citizens built on open hardware. Undergraduate thesis at CUJAE, published in a peer-reviewed journal.
+description: An open-hardware environmental information system for citizens. My undergraduate thesis at CUJAE, published in a peer-reviewed journal.
 tags: [Arduino, Raspberry Pi, MQTT]
 image: https://raw.githubusercontent.com/techmiguel/siac-environmental-monitoring-system/main/docs/diagrams/hardware-block-diagram.png
 ---
 
 ## The problem
 
-Citizens lack real-time environmental information about their surroundings, and commercial weather stations are expensive and proprietary — especially under the resource constraints of Cuba in 2022.
+Citizens rarely have real-time environmental information about their surroundings, and commercial weather stations are expensive and proprietary, especially under the resource constraints of Cuba in 2022.
 
 ## The system
 
@@ -29,7 +29,7 @@ Every part was chosen against alternatives under real constraints: what was avai
 
 ## Honest limits
 
-The sensors were never calibrated against reference instruments, light is measured in 4 qualitative levels, and the rain gauge is a proof of concept. It's an educational prototype, not a weather station.
+The sensors were never calibrated against reference instruments, light is measured in four qualitative levels, and the rain gauge is a proof of concept. It is an educational prototype, not a weather station.
 
 ## Publication
 

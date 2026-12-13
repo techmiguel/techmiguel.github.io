@@ -1,6 +1,6 @@
-title: "Miguel — Embedded systems & edge AI engineer"
-tagline: Embedded systems · Edge AI · Open hardware
-description: Embedded systems engineer. Firmware, KiCad hardware and on-device AI — from sensor to inference, no cloud required.
+title: "migue — Embedded systems & edge AI engineer"
+tagline: Firmware · KiCad hardware · On-device AI
+description: "Embedded systems engineer. I write the firmware, design the board in KiCad and fit the model on the chip — then measure all three on the bench before calling them done."
 
 lang: en
 locale: en_US
@@ -11,7 +11,7 @@ email: techmigue@gmail.com
 image: /assets/img/og.png
 logo: /assets/img/og.png
 social:
-  name: Miguel
+  name: migue
   links:
     - https://github.com/techmiguel
     - https://www.linkedin.com/in/techmigue/
