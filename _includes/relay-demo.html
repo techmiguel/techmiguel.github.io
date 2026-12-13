@@ -1,0 +1,107 @@
+<style>
+.rd { margin: 1.5em 0 2.5em; padding: 18px; border: 1px solid var(--line); background: var(--surface); }
+.rd svg { display: block; width: 100%; height: auto; font: 12px var(--mono); }
+.rd input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.rd label { display: block; font: .85rem var(--mono); color: var(--muted); margin-top: 12px; }
+.rd dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0 0; }
+.rd dt { font: .75rem var(--mono); color: var(--muted); text-transform: uppercase; }
+.rd dd { margin: 0; font: 1.05rem var(--mono); }
+.rd .note { margin: 12px 0 0; font-size: .9rem; }
+</style>
+
+<h2>1. Power-on to running compressor</h2>
+<div class="rd">
+  <svg id="rd1" viewBox="0 0 600 220" role="img" aria-label="Timeline of mains, sensor pulses, relay and load current in six stages"></svg>
+  <label for="rd1s">Stage <span id="rd1n"></span></label>
+  <input id="rd1s" type="range" min="0" max="5" step="1" value="0">
+  <dl id="rd1d" aria-live="polite"></dl>
+  <p class="note" id="rd1t"></p>
+</div>
+
+<h2>2. Everyday use: what the two sensors see</h2>
+<div class="rd">
+  <svg id="rd2" viewBox="0 0 600 190" role="img" aria-label="Current sensor output at the ADC and optocoupler pulses over 100 milliseconds"></svg>
+  <label for="rd2i">Load current: <span id="rd2iv"></span></label>
+  <input id="rd2i" type="range" min="0" max="10" step="0.5" value="4.5">
+  <label for="rd2c">Cut the mains at: <span id="rd2cv"></span></label>
+  <input id="rd2c" type="range" min="10" max="100" step="1" value="100">
+  <dl id="rd2d" aria-live="polite"></dl>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const C = 'var(--accent)', P = 'var(--accent2)', M = 'var(--muted)', L = 'var(--line)';
+  const text = (x, y, s, f = M) => `<text x="${x}" y="${y}" fill="${f}">${s}</text>`;
+  const path = (d, s = C) => `<path d="${d}" fill="none" stroke="${s}" stroke-width="1.6"/>`;
+  const list = rows => rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+  // Stages are not to scale: milliseconds and minutes share the axis.
+  const stages = [
+    ['Mains applied', '0 ms', 'no pulses yet', 'open', '0 A', 'The isolated supply starts. A resistor on the transistor base keeps the relay open while nothing drives it.'],
+    ['ESP boots', '~1 ms RC delay', 'no pulses counted', 'open', '0 A', 'Reset rises in 0.22 ms, enable in 1.0 ms: the order the chip datasheet asks for.'],
+    ['Mains confirmed', '3 pulses, ~50 ms', '60 pulses/s', 'open', '0 A', 'The optocoupler shows the mains is really there.'],
+    ['Guard waits', '5 min', '60 pulses/s', 'open (deferred)', '0 A', 'A compressor restarted too soon stalls against pressure, so the close command waits.'],
+    ['Relay closes', '≤ 15 ms', '60 pulses/s', 'closed', '35–55 A start', 'The contact is rated for 100 A peak. The current sensor clips at 20 A, so the start peak is not measured.'],
+    ['Running', 'steady', '60 pulses/s', 'closed', '4–5 A', 'RMS current updates every 2.3 s. Above 14 A for 4 s (stall) or 12 A for 60 s (overload) the relay opens.'],
+  ];
+  function draw1() {
+    const k = +$('rd1s').value, x = i => 80 + i * 86;
+    let s = `<rect x="${x(k)}" y="8" width="86" height="200" fill="${L}"/>`;
+    ['Mains', 'Sensor', 'Relay', 'Current'].forEach((n, i) => s += text(0, 42 + i * 50, n));
+    let mains = `M80 37`;
+    for (let px = 80; px <= 596; px += 3) mains += `L${px} ${37 - 13 * Math.sin((px - 80) / 6)}`;
+    let gpio = `M80 74 H${x(2)}`;
+    for (let px = x(2); px < 590; px += 14) gpio += `V94 h6 V74 h8`;
+    s += path(mains) + path(gpio) + path(`M80 144 H${x(4)} V124 H596`);
+    s += path(`M80 194 H${x(4)} l6 -38 l10 30 l12 -22 l14 18 l16 -6 l28 8 H596`, P);
+    stages.forEach((_, i) => s += text(x(i) + 38, 216, i + 1));
+    $('rd1').innerHTML = s;
+    const [name, t, pulses, relay, amps, why] = stages[k];
+    $('rd1n').textContent = `${k + 1}/6: ${name}`;
+    $('rd1d').innerHTML = list([['Time', t], ['EL817 → GPIO14', pulses], ['Relay', relay], ['Load current', amps]]);
+    $('rd1t').textContent = why;
+  }
+
+  // 100 ms window at 60 Hz. ACS724: 100 mV/A around 2.5 V, divided by 5.7 into a 0-1 V, 10-bit ADC.
+  const T = 1000 / 60, ZERO = 2.5 / 5.7, PER_A = 0.1 / 5.7;
+  const LOW_FROM = 0.27, LOW_TO = T / 2 - 0.27;  // ms within a cycle where the opto output is low (estimate)
+  function draw2() {
+    const amps = +$('rd2i').value, cut = +$('rd2c').value, isCut = cut < 100;
+    let lastEdge = 0;
+    for (let e = LOW_FROM; e < cut; e += T) lastEdge = e;
+    const open = lastEdge + 45;  // firmware: 40 ms without an edge, checked every 10 ms
+    const x = t => 80 + t * 5.16;
+    let s = text(0, 45, 'ADC pin') + text(0, 120, 'GPIO14') + text(0, 160, 'Relay');
+    let adc = '', gpio = `M80 105`;
+    for (let t = 0; t <= 100; t += 0.5) {
+      const i = isCut && (t >= open || t >= cut) ? 0 : amps * Math.SQRT2 * Math.sin(2 * Math.PI * t / T);
+      adc += `${t ? 'L' : 'M'}${x(t).toFixed(1)} ${(90 - (ZERO + i * PER_A) * 95).toFixed(1)}`;
+    }
+    for (let c = 0; c * T + LOW_FROM < Math.min(cut, 100); c++) {
+      const a = c * T + LOW_FROM, b = Math.min(c * T + LOW_TO, cut, 100);
+      gpio += `H${x(a)} V130 H${x(b)} V105`;
+    }
+    s += path(adc) + path(gpio + 'H596') + path(isCut && open <= 100 ? `M80 150 H${x(open)} V170 H596` : 'M80 150 H596');
+    if (isCut) s += path(`M${x(cut)} 8 V176`, P) + text(x(cut) - 60, 186, 'mains cut', P);
+    s += text(80, 186, '0') + text(550, 186, '100 ms');
+    $('rd2').innerHTML = s;
+    const v = ZERO + amps * PER_A;
+    $('rd2iv').textContent = `${amps.toFixed(1)} A rms`;
+    $('rd2cv').textContent = isCut ? `${cut} ms` : 'not cut';
+    $('rd2d').innerHTML = list([
+      ['ACS724 output', `2.5 V ± ${(amps * Math.SQRT2 * 100).toFixed(0)} mV peak`],
+      ['ADC swing', `${(ZERO - (v - ZERO) * Math.SQRT2).toFixed(3)}–${(ZERO + (v - ZERO) * Math.SQRT2).toFixed(3)} V`],
+      ['Sensor loss', `${(amps * 0.85).toFixed(1)} mV, ${(amps * amps * 0.85).toFixed(0)} mW`],
+      ['Apparent power', `${(amps * 120).toFixed(0)} VA at 120 V`],
+      ['EL817', 'LED ≈ 1.8 mA peak, low ≈ 8 of 16.7 ms'],
+      ['Relay release order', isCut ? `${(open - cut).toFixed(0)} ms after the cut` : 'closed, mains present'],
+    ]);
+  }
+
+  $('rd1s').addEventListener('input', draw1);
+  $('rd2i').addEventListener('input', draw2);
+  $('rd2c').addEventListener('input', draw2);
+  draw1(); draw2();
+})();
+</script>
