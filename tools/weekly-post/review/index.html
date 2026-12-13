@@ -226,8 +226,8 @@ function renderList() {
         const d = x.data, r = d.results || [], wait = d.status === "searching";
         const st = d.status === "error" ? `<button class="re" data-retry="${esc(x.id)}">Reintentar</button>` : wait ? (stale(d) ? `<button class="re" data-retry="${esc(x.id)}">Reintentar</button>` : "<small>buscando…</small>") : `<small>${r.length} ${r.length === 1 ? "resultado" : "resultados"}</small>`;
         h += `<li class="q"><span>«${esc(d.query)}» ${st}</span><button data-hide="${esc(x.id)}" aria-label="Quitar búsqueda">×</button></li>`;
+        if (!wait && (d.note || !r.length)) h += `<li class="none">${esc(d.note || "Nada reciente y fiable sobre esto.")}</li>`;
         h += r.map((n, i) => row(n, `data-s="${esc(x.id)}" data-i="${i}"`)).join("");
-        if (!wait && !r.length) h += `<li class="none">${esc(d.note || "Nada reciente y fiable sobre esto.")}</li>`;
         if (wait && !stale(d)) h += `<li class="none">Llegan en unos minutos.</li>`;
       }
     }
