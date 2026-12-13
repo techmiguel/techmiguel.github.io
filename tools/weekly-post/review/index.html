@@ -4,93 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blog semanal</title>
-<meta name="claude:search" content="Panel minimalista para el blog: temas de la semana con opción de regenerarlos, noticias comentadas con un ángulo reflexivo, y un botón + para escribir ideas libres que se convierten en posts. Cada borrador se lee en la misma página y se publica o se piden cambios. Una sola columna en blanco, tipografía limpia. También: editorial calendar, writing inbox.">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Estudio de escritura minimalista en blanco y negro para un blog técnico: ideas de posts, noticias para leer y un botón para escribir el post al instante, cada uno con una ilustración geométrica minimalista. Los posts se leen, se ajustan y se publican desde la misma página. También: editorial desk, writing studio, content inbox.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111417);--ink:light-dark(#111417,#eceef0);--mute:light-dark(#6b7280,#8b939c);--line:light-dark(#ececec,#23282d);--acc:#ffd84a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mute:light-dark(#8a8a8a,#7a7a7a);--line:light-dark(#e8e8e8,#222)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-main{max-width:680px;margin:auto;padding:40px max(20px,4vw) 120px}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-h1{font-size:40px;line-height:1.05;margin:0;font-weight:800}
-h2{font-size:14px;font-weight:600;color:var(--mute);margin:44px 0 6px;display:flex;justify-content:space-between;align-items:center}
-p{margin:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 a{color:inherit}
-.mute{color:var(--mute)}
-#status{margin-top:10px;font-size:17px}
-#status b{background:var(--acc);color:#111417;padding:0 4px}
-select{font:inherit;font-size:16px;border:0;background:none;color:var(--mute);cursor:pointer}
-ul{list-style:none;margin:0;padding:0}
-li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
-li .t{font-weight:600}
-li .s{font-size:14px;color:var(--mute);grid-column:1}
-li.on .t{background:linear-gradient(transparent 60%,var(--acc) 60%)}
-button{font:inherit;font-weight:600;border:0;background:none;color:var(--ink);cursor:pointer;min-height:44px;padding:0 4px}
-button:disabled{color:var(--mute);cursor:default}
-button.solid{background:var(--ink);color:var(--bg);border-radius:8px;padding:0 18px}
-button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.link{font-size:14px;color:var(--mute);min-height:32px}
-.link:hover{color:var(--ink)}
-.empty{color:var(--mute);border-top:1px solid var(--line);padding:14px 0}
-#plus{position:fixed;right:max(20px,calc(50vw - 380px));bottom:28px;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:30px;font-weight:400;line-height:1;box-shadow:0 6px 20px rgb(0 0 0/.18)}
-.sheet{position:fixed;inset:0;background:rgb(0 0 0/.35);display:none;align-items:end;justify-content:center;z-index:9}
-.sheet.open{display:flex}
-.panel{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:24px max(20px,4vw) 28px}
-.panel header{margin-bottom:14px}
-.panel h3{margin:0;font-size:15px;color:var(--mute);font-weight:600}
-textarea{width:100%;font:inherit;font-size:17px;line-height:1.6;border:0;resize:vertical;min-height:40vh;background:none;color:var(--ink);padding:0}
-textarea.small{min-height:90px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}
-.row{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
-.post h1{font-size:30px;margin:6px 0 14px}
-.post h2{display:block;font-size:20px;font-weight:800;color:var(--ink);margin:26px 0 8px}
-.post p{margin:0 0 12px}
-.post table{border-collapse:collapse;font-size:15px}
-.post th,.post td{border-bottom:1px solid var(--line);padding:4px 10px 4px 0;text-align:left}
+.wrap{max-width:640px;margin:auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding-top:44px}
+.word{font:800 44px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.plus{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);font:400 28px/1 Inter,sans-serif;display:grid;place-items:center}
+.plus:hover{background:var(--ink);color:var(--bg)}
+nav{display:flex;gap:28px;margin:34px 0 8px;border-bottom:1px solid var(--line)}
+nav button{padding:10px 0 12px;font-weight:500;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+nav sup{font-size:11px;margin-left:3px}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.item:hover .ti{text-decoration:underline;text-underline-offset:3px}
+.th{width:64px;height:64px;border:1px solid var(--line);display:block;background:var(--bg)}
+.th svg,.th img{width:100%;height:100%;display:block}
+.ti{font-weight:600;line-height:1.35;display:block}
+.su{font-size:14px;color:var(--mute);margin-top:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 80px;color:var(--mute);font-size:14px}
+.foot button{font-weight:600;color:var(--ink);min-height:44px;flex:none}
+.foot button:disabled{color:var(--mute);cursor:default}
+.empty{padding:48px 0;color:var(--mute);text-align:center}
+.tag{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
+.tag.live{color:var(--ink)}
+.reader{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;display:none}
+.reader.open{display:block}
+.reader .bar{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 24px;z-index:2}
+.reader .bar button{min-height:44px;font-weight:500}
+.reader article{max-width:640px;margin:auto;padding:8px 24px 140px}
+.cover{width:100%;aspect-ratio:1200/630;border:1px solid var(--line);margin-bottom:32px;display:block;background:var(--bg)}
+.cover svg,.cover img{width:100%;height:100%;display:block}
+.cover img,.th img{background:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cover img,:root:not([data-theme=light]) .th img{filter:invert(1)}}
+:root[data-theme=dark] .cover img,:root[data-theme=dark] .th img{filter:invert(1)}
+:root[data-theme=light] .cover img,:root[data-theme=light] .th img{filter:none}
+.kicker{font-size:13px;color:var(--mute);margin-bottom:10px}
+.reader h1{font:800 clamp(30px,6vw,44px)/1.06 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lede{font-size:18px;color:var(--mute);margin:0 0 28px}
+.body{font-size:17px;line-height:1.7}
+.body h2{font:800 22px/1.2 "Inter Tight",Inter,sans-serif;margin:36px 0 10px}
+.body p{margin:0 0 16px}
+.body ul{padding-left:20px}
+.body table{border-collapse:collapse;font-size:15px;margin:8px 0 20px}
+.body th,.body td{border-bottom:1px solid var(--line);padding:6px 14px 6px 0;text-align:left}
+.body hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.body code{font-size:14px}
 .tw{overflow-x:auto}
-.seo{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:20px}
-.seo span{margin-right:14px}
-.bad{color:#c2410c}
-#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.quote{border-left:2px solid var(--ink);padding-left:16px;font-size:18px;margin:24px 0}
+.meta{font-size:13px;color:var(--mute);margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+.meta span{margin-right:16px;display:inline-block}
+.caret>:last-child::after{content:"▍";animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.caret>:last-child::after{animation:none}}
+.act{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:11;display:none}
+.act.open{display:block}
+.act .in{max-width:640px;margin:auto;padding:14px 24px calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center}
+.primary{flex:1;min-height:52px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px}
+.primary:disabled{opacity:.35;cursor:default}
+.second{min-height:52px;padding:0 18px;border:1.5px solid var(--ink);font-weight:600}
+.act textarea{flex:1;min-height:52px;max-height:30vh;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:12px;resize:none}
+.compose textarea{width:100%;min-height:55vh;border:0;background:none;color:var(--ink);font:inherit;font-size:20px;line-height:1.6;resize:none;padding:0}
+.compose textarea::placeholder{color:var(--mute)}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.show{opacity:1}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <header><h1>Blog</h1><select id="wk" aria-label="Semana"></select></header>
-  <p id="status" class="mute">Cargando…</p>
+<div class="wrap">
+  <header class="top">
+    <h1 class="word">Blog</h1>
+    <button class="plus" id="plus" aria-label="Escribir una idea propia">+</button>
+  </header>
+  <nav role="tablist">
+    <button role="tab" data-tab="ideas" aria-selected="true">Ideas<sup id="n-ideas"></sup></button>
+    <button role="tab" data-tab="news" aria-selected="false">Noticias<sup id="n-news"></sup></button>
+    <button role="tab" data-tab="posts" aria-selected="false">Posts<sup id="n-posts"></sup></button>
+  </nav>
+  <ul class="list" id="list"><li class="empty">Cargando…</li></ul>
+  <div class="foot" id="foot"></div>
+</div>
 
-  <h2>Temas de la semana <button class="link" id="regen">Regenerar</button></h2>
-  <ul id="topics"></ul>
-
-  <h2>Noticias, con calma</h2>
-  <ul id="news"></ul>
-
-  <h2>Tus entradas</h2>
-  <ul id="entries"></ul>
-</main>
-
-<button id="plus" aria-label="Nueva entrada">+</button>
-
-<div class="sheet" id="write"><div class="panel">
-  <header><h3>Escribe lo que piensas. En el idioma que quieras.</h3><button class="link" data-close>Cerrar</button></header>
-  <textarea id="txt" placeholder="Hoy medí…"></textarea>
-  <div class="row"><span class="mute" style="font-size:13px;margin-right:auto">Claude lo traduce, lo ordena con tu voz y lo optimiza para SEO.</span><button class="solid" id="save">Guardar</button></div>
-</div></div>
-
-<div class="sheet" id="read"><div class="panel">
-  <header><h3 id="rk"></h3><button class="link" data-close>Cerrar</button></header>
-  <div class="post" id="post"></div>
-  <div class="seo" id="seo"></div>
-  <div class="row"><button id="ask">Pedir cambios</button><button class="solid" id="pub">Publicar</button></div>
-  <div id="chgbox" style="display:none;margin-top:12px">
-    <textarea class="small" id="notes" placeholder="Qué cambiar…"></textarea>
-    <div class="row"><button class="solid" id="sendchg">Enviar cambios</button></div>
-  </div>
-</div></div>
-
+<div class="reader" id="reader" role="dialog" aria-modal="true">
+  <div class="bar"><button id="back">← Volver</button><span class="tag" id="rtag"></span></div>
+  <article id="art"></article>
+</div>
+<div class="act" id="act"><div class="in" id="actin"></div></div>
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -98,168 +106,299 @@ textarea.small{min-height:90px;border:1px solid var(--line);border-radius:8px;pa
 <script>
 {
 const TRIGGER = "trig_01HTEfduUfAHo2RJKbnALkYn", SERVER = "Claude Code Remote", PRE = "Desde la página de revisión del blog: ";
+const SITE = "https://techmiguel.github.io";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeUrl = u => /^https:\/\//.test(u || "") ? u : null;
-const WSTATE = {proposed:"elige un tema", regenerating:"regenerando temas…", drafting:"escribiendo el borrador…", review:"borrador listo", changes:"aplicando cambios…", publishing:"publicando…", pr:"PR abierto", published:"publicado"};
-const ESTATE = {new:"en cola", processing:"procesando…", review:"borrador listo", changes:"aplicando cambios…", publishing:"publicando…", published:"publicado"};
-let db = null, week = null, weekIds = [], entries = [], unsubW = null, open = null;
+const https = u => /^https:\/\//.test(u || "") ? u : null;
+let db = null, sample = null, corpus = null, week = null, posts = [], tab = "ideas", view = null, busy = false;
 
-const toast = t => { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 3500); };
-const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const toast = t => { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 3800); };
+const now = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* One geometric glyph per item: one idea, lots of air. */
+const motifOf = {};
+function glyph(key, wide, taken) {
+  const r = rng(hash(key)); let m = Math.floor(r() * 8);
+  if (taken) { for (let i = 0; i < 8 && taken.has(m); i++) m = (m + 1) % 8; taken.add(m); motifOf[key] = m; }
+  else if (motifOf[key] != null) m = motifOf[key];
+  const S = 'stroke="currentColor" stroke-width="3" fill="none"', F = 'fill="currentColor"';
+  const k = (a, b) => a + r() * (b - a);
+  let g = "";
+  switch (m) {
+    case 0: { const y = k(55, 70); g = `<line x1="10" y1="${y}" x2="90" y2="${y}" ${S}/><path d="M${50 - 20} ${y} A20 20 0 0 1 ${50 + 20} ${y}" ${S}/>`; break; }
+    case 1: { const f = Math.floor(r() * 9); for (let i = 0; i < 9; i++) { const x = 28 + (i % 3) * 22, y = 28 + Math.floor(i / 3) * 22; g += `<circle cx="${x}" cy="${y}" r="${i === f ? 7 : 2.5}" ${F}/>`; } break; }
+    case 2: { const n = 3 + Math.floor(r() * 3); for (let i = 1; i <= n; i++) g += `<circle cx="50" cy="50" r="${i * (34 / n)}" ${S}/>`; break; }
+    case 3: { g = `<rect x="24" y="24" width="52" height="52" ${S}/><line x1="24" y1="76" x2="76" y2="24" ${S}/>`; break; }
+    case 4: { const d = k(10, 18); g = `<circle cx="${50 - d}" cy="50" r="20" ${S}/><circle cx="${50 + d}" cy="50" r="20" ${F}/>`; break; }
+    case 5: { const n = 4 + Math.floor(r() * 3), w = 60 / n; let p = `M20 80`; for (let i = 0; i < n; i++) p += ` h${w} v-${60 / n}`; g = `<path d="${p}" ${S}/>`; break; }
+    case 6: { const a = k(0, 6.28); g = `<circle cx="50" cy="50" r="28" ${S}/><circle cx="${50 + 28 * Math.cos(a)}" cy="${50 + 28 * Math.sin(a)}" r="6" ${F}/>`; break; }
+    default: { for (let i = 0; i < 5; i++) { const h = i === 4 ? 56 : k(8, 26); g += `<rect x="${24 + i * 11}" y="${78 - h}" width="5" height="${h}" ${F}/>`; } }
+  }
+  return `<svg viewBox="${wide ? "-48 4 196 92" : "0 0 100 100"}" aria-hidden="true">${g}</svg>`;
+}
+const svgImg = svg => `<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
+function cleanSvg(text) {
+  const m = String(text || "").match(/<svg[\s\S]*<\/svg>/i); if (!m) return null;
+  const doc = new DOMParser().parseFromString(m[0], "image/svg+xml"), root = doc.documentElement;
+  if (root.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) return null;
+  root.querySelectorAll("script,foreignObject,image,a,use,style,animate,animateTransform,animateMotion,set,iframe,text").forEach(n => n.remove());
+  [root, ...root.querySelectorAll("*")].forEach(n => [...n.attributes].forEach(a => { if (/^on|href$/i.test(a.name)) n.removeAttribute(a.name); }));
+  root.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", "0 0 1200 630");
+  return new XMLSerializer().serializeToString(root);
+}
+function md(text) {
+  const src = String(text || "").replace(/\]\((\/[^)]*)\)/g, `](${SITE}$1)`);
+  const div = document.createElement("div"); div.className = "body";
+  if (window.marked && window.DOMPurify) {
+    div.innerHTML = DOMPurify.sanitize(marked.parse(src), {FORBID_TAGS: ["style", "form", "input", "button", "select", "textarea", "img"], FORBID_ATTR: ["style", "color", "bgcolor"]});
+    div.querySelectorAll("table").forEach(t => { const s = document.createElement("div"); s.className = "tw"; t.replaceWith(s); s.append(t); });
+    div.querySelectorAll("a").forEach(a => { if (!https(a.getAttribute("href"))) a.removeAttribute("href"); a.target = "_blank"; a.rel = "noopener"; });
+  } else div.textContent = src;
+  return div;
+}
+
+/* ---------- list ---------- */
+const taken = () => new Set();
+const IDEAS = () => (week && week.topics) || [];
+const NEWS = () => (week && week.news) || [];
+const STATUS = {writing: "escribiendo…", draft: "borrador", publishing: "publicando…", published: "publicado", error: "revisar"};
+const usedBy = key => posts.find(p => p.data.sourceKey === key);
+
+function renderList() {
+  $("n-ideas").textContent = IDEAS().length || ""; $("n-news").textContent = NEWS().length || ""; $("n-posts").textContent = posts.length || "";
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  const L = $("list"), F = $("foot");
+  const T = taken();
+  if (tab === "ideas") {
+    L.innerHTML = IDEAS().map((t, i) => { const u = usedBy("idea:" + t.title); return `<li><button class="item" data-open="idea" data-i="${i}">
+      <span class="th">${glyph(t.title, false, T)}</span><span><span class="ti">${esc(t.title)}</span><span class="su">${u ? (u.data.status === "published" ? "✓ publicado · " : "✓ escrito · ") : ""}${esc(t.hook)}</span></span></button></li>`; }).join("")
+      || '<li class="empty">Sin ideas todavía.</li>';
+    F.innerHTML = `<span>${week && week.ideasNote ? esc(week.ideasNote) : "De tus repos, tus medidas y tus borradores."}</span><button id="more" ${sample && corpus && !busy ? "" : "disabled"}>${busy === "ideas" ? "Pensando…" : "Otras ideas"}</button>`;
+  } else if (tab === "news") {
+    L.innerHTML = NEWS().map((n, i) => `<li><button class="item" data-open="news" data-i="${i}">
+      <span class="th">${glyph(n.title, false, T)}</span><span><span class="ti">${esc(n.title)}</span><span class="su">${esc(n.source)}${n.date ? " · " + esc(n.date) : ""}</span></span></button></li>`).join("")
+      || '<li class="empty">Las noticias llegan cada lunes.</li>';
+    const searching = week && week.newsState === "searching";
+    F.innerHTML = `<span>${searching ? "Buscando… llegan en unos minutos." : "Elegidas por su relación con tus repos."}</span><button id="fresh" ${searching ? "disabled" : ""}>Buscar nuevas</button>`;
+  } else {
+    L.innerHTML = posts.map(p => { const d = p.data; return `<li><button class="item" data-open="post" data-id="${esc(p.id)}">
+      <span class="th">${d.svg ? svgImg(d.svg) : glyph(d.title || p.id)}</span><span><span class="ti">${esc(d.title || "Sin título")}</span>
+      <span class="su"><span class="tag ${d.status === "published" ? "live" : ""}">${esc(STATUS[d.status] || "")}</span>${d.updated ? " · " + esc(String(d.updated).slice(5, 10)) : ""}</span></span></button></li>`; }).join("")
+      || '<li class="empty">Elige una idea o una noticia y pulsa Escribir.</li>';
+    F.innerHTML = "";
+  }
+}
+
+/* ---------- reader ---------- */
+function openReader() { $("reader").classList.add("open"); $("act").classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeReader() { $("reader").classList.remove("open"); $("act").classList.remove("open"); document.body.style.overflow = ""; view = null; renderList(); }
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function showSource(kind, item) {
+  view = {kind, item};
+  $("rtag").textContent = kind === "idea" ? "Idea" : "Noticia";
+  const A = $("art"); A.replaceChildren();
+  const cov = el("div", "cover"); cov.innerHTML = glyph(item.title, true); A.append(cov);
+  if (kind === "news") A.append(el("div", "kicker", [item.source, item.date, item.repo].filter(Boolean).join(" · ")));
+  A.append(el("h1", null, item.title));
+  if (kind === "news") {
+    if (item.summary) A.append(el("p", "body", item.summary));
+    A.append(el("p", "quote", item.reflection));
+    const u = https(item.url); if (u) { const a = el("a", null, "Leer la noticia completa ↗"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.style.fontWeight = 600; A.append(a); }
+  } else {
+    A.append(el("p", "lede", item.hook));
+    if (item.material) A.append(el("p", "meta", "Material: " + item.material + (item.keyword ? " · Palabra clave: " + item.keyword : "")));
+  }
+  const used = usedBy(kind + ":" + item.title);
+  $("actin").innerHTML = used
+    ? `<button class="second" id="see">Ver el post</button><button class="primary" id="write" ${sample && corpus ? "" : "disabled"}>Escribir otra versión</button>`
+    : `<button class="primary" id="write" ${sample && corpus ? "" : "disabled"}>${sample ? "Escribir post" : "Abre en claude.ai para escribir"}</button>`;
+  openReader(); $("reader").scrollTop = 0;
+}
+
+function showPost(p, live) {
+  view = {kind: "post", id: p.id};
+  const d = p.data;
+  $("rtag").textContent = live ? "escribiendo…" : (STATUS[d.status] || "");
+  const A = $("art"); A.replaceChildren();
+  const cov = el("div", "cover"); cov.innerHTML = d.svg ? svgImg(d.svg) : glyph(d.title || d.sourceKey || p.id, true); A.append(cov);
+  A.append(el("h1", null, d.title || "…"));
+  if (d.description) A.append(el("p", "lede", d.description));
+  const b = md(d.markdown); if (live) b.classList.add("caret"); A.append(b);
+  if (!live && d.markdown) {
+    const tl = (d.title || "").length, dl = (d.description || "").length, wc = (String(d.markdown).match(/\b\w+\b/g) || []).length;
+    const m = el("div", "meta");
+    m.innerHTML = `<span>Título ${tl}/60</span><span>Descripción ${dl}/160</span><span>${wc} palabras</span><span>${esc((d.tags || []).join(" · "))}</span>`;
+    A.append(m);
+  }
+  const url = https(d.url);
+  $("actin").innerHTML = live ? `<button class="primary" disabled>Escribiendo…</button>`
+    : d.status === "published" ? `<a class="primary" style="display:grid;place-items:center;text-decoration:none" href="${esc(url || SITE)}" target="_blank" rel="noopener">Ver en el blog ↗</a>`
+    : d.status === "publishing" ? `<button class="primary" disabled>Publicando… aparecerá en unos minutos</button>`
+    : `<button class="second" id="change">Cambiar</button><button class="primary" id="publish">Publicar</button>`;
+  if (!$("reader").classList.contains("open")) { openReader(); $("reader").scrollTop = 0; }
+}
+
+function showCompose() {
+  view = {kind: "compose"};
+  $("rtag").textContent = "Tu idea";
+  $("art").innerHTML = `<div class="compose"><textarea id="txt" placeholder="Escribe lo que piensas, como te salga. En español, en inglés, en notas sueltas."></textarea></div>`;
+  $("actin").innerHTML = `<button class="primary" id="write" ${sample && corpus ? "" : "disabled"}>${sample ? "Convertir en post" : "Abre en claude.ai para escribir"}</button>`;
+  openReader(); setTimeout(() => $("txt").focus(), 60);
+}
+
+/* ---------- Claude ---------- */
+function material() {
+  const src = corpus.sources.map(s => `### ${s.name}${s.path ? " (" + s.path + ")" : ""}${s.repo ? " — repo github.com/techmiguel/" + s.repo : ""}\n${s.text}`).join("\n\n");
+  const pub = corpus.published.map(p => `- ${p.date} "${p.title}" ${p.url} — ${p.description}`).join("\n");
+  return `<voice_guide>\n${corpus.voice}\n</voice_guide>\n\n<material>\n${src}\n</material>\n\n<published_posts>\n${pub}\n</published_posts>\n\nInternal paths that exist (link only to these): ${corpus.paths.join(", ")}`;
+}
+
+function postPrompt(kind, item, extra) {
+  const source = kind === "news"
+    ? `A news item to reflect on. Title: ${item.title}. Source: ${item.source}, ${item.date}, ${item.url}. Summary: ${item.summary || ""}. Suggested angle: ${item.reflection}. Related repo: ${item.repo || "-"}.\nWrite a reflective post: what the news is (one short paragraph, link the source once), then what it means from Miguel's bench, using only facts from the material, with opinion clearly framed as opinion, ending on an honest open question.`
+    : kind === "note"
+    ? `Miguel's own free writing (any language, possibly messy):\n"""${item.text}"""\nTurn it into a post in English in his voice. Keep his ideas, examples and order where it works. Do not add facts, numbers or claims that are not in his text or in the material. If he wrote in Spanish, translate naturally.`
+    : `A topic Miguel chose. Title idea: ${item.title}. Hook: ${item.hook}. Material: ${item.material || ""}. Keyword: ${item.keyword || ""}.`;
+  return `You write posts for Miguel's engineering blog (techmiguel.github.io).\n\n${material()}\n\n<task>\n${source}\n${extra || ""}\n\nRules: follow the voice guide exactly. English. 500–800 words. No H1. Open straight into the situation. Section headings (##) that say something. Every number with units and only from the material. Say what failed or what is untested; separate measured from assumed. At least one internal link from the list of existing paths. End with a line '---' and one related link. No marketing words, no emojis.\n\nOutput exactly this, nothing before it:\nTITLE: <≤60 chars, concrete, with the main keyword>\nDESCRIPTION: <140–160 chars, what happened + result, keyword in the first half>\nTAGS: <3–5 tags; reuse existing ones like SmartRele, KiCad, NEO, ESP32-S3, Power, Measurement, Testing>\nSLUG: <short-kebab-case>\n---\n<markdown body>\n</task>`;
+}
+
+function parse(text) {
+  const t = String(text || ""), i = t.search(/^---\s*$/m);
+  const head = i >= 0 ? t.slice(0, i) : t, body = i >= 0 ? t.slice(i).replace(/^---\s*\n?/, "") : "";
+  const g = k => ((head.match(new RegExp("^" + k + ":\\s*(.*)$", "mi")) || [])[1] || "").replace(/^"|"$/g, "").trim();
+  return {title: g("TITLE"), description: g("DESCRIPTION"), tags: g("TAGS").split(",").map(s => s.trim()).filter(Boolean),
+    slug: g("SLUG").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, ""), markdown: body.trim()};
+}
+
+async function cover(title, description) {
+  try {
+    const r = await sample(`Design a cover illustration as one SVG for a blog post.\nPost: "${title}" — ${description}\n\nStyle: minimalist conceptual editorial graphic. One visual metaphor for the core idea, built from 1–5 bold geometric primitives (circles, lines, rectangles, arcs, dots). Pure black (#000) on pure white (#fff), nothing else: no gradients, no shadows, no text, no letters or numbers. Thick strokes (8–16 px) or solid fills, very generous empty space, centred, calm and precise.\nTechnical: viewBox="0 0 1200 630", first element a white rect filling it. No scripts, no images, no external references, no style tags.\nReturn only the SVG markup.`, {modelTier: "default"});
+    return cleanSvg(r.text);
+  } catch (e) { return null; }
+}
+
+async function write(kind, item, extra, existingId) {
+  if (!sample || !corpus || busy) return;
+  busy = "post";
+  const id = existingId || "p" + Date.now().toString(36);
+  const prevData = existingId ? (posts.find(x => x.id === existingId) || {}).data || {} : {};
+  const draft = {id, data: {created: now(), ...prevData, sourceKey: kind + ":" + item.title,
+    source: {kind, title: item.title, text: item.text || item.hook || item.reflection || "", url: item.url || "", source: item.source || "", date: item.date || "", summary: item.summary || "", reflection: item.reflection || "", repo: item.repo || "", material: item.material || ""},
+    status: "writing", title: "", description: "", markdown: "", svg: prevData.svg || null}};
+  let last = 0;
+  showPost(draft, true);
+  try {
+    const r = await sample(postPrompt(kind, item, extra), {modelTier: "complex", onText: ({text}) => {
+      draft.data = {...draft.data, ...parse(text)};
+      if (Date.now() - last > 150) { last = Date.now(); showPost(draft, true); }
+    }});
+    const p = parse(r.text);
+    if (!p.markdown || !p.title) throw new Error("respuesta incompleta");
+    draft.data = {...draft.data, ...p, status: "draft", updated: now()};
+    showPost(draft, true);
+    if (!existingId || !draft.data.svg) { $("actin").innerHTML = `<button class="primary" disabled>Dibujando la imagen…</button>`; draft.data.svg = await cover(p.title, p.description) || null; }
+    await db.doc("posts/" + id).set(draft.data);
+    busy = false; showPost(draft, false); toast("Guardado en Posts.");
+  } catch (e) {
+    busy = false;
+    toast(e && e.code === "not_granted" ? "Sin permiso para usar Claude desde la página." : e && e.code === "rate_limited" ? "Demasiadas peticiones; prueba en un minuto." : "No se pudo escribir. Prueba otra vez.");
+    closeReader();
+  }
+}
+
+async function moreIdeas() {
+  if (!sample || !corpus || busy || !week) return;
+  busy = "ideas"; renderList();
+  try {
+    const current = IDEAS().map(t => "- " + t.title).join("\n");
+    const v = await sample.json(`${material()}\n\n<task>Propose 5 new blog post ideas for Miguel, each grounded in something real in the material (a measurement, a failure, a decision, a correction). They must differ from these current ideas:\n${current}\nand from the published posts. Return JSON: {"ideas":[{"title":"<English title as it would be published, ≤60 chars, concrete>","hook":"<one sentence in Spanish: the mistake, the number or the surprise>","material":"<which source in the material, in Spanish>","keyword":"<main SEO keyword in English>"}]}</task>`, {modelTier: "default"});
+    const ideas = ((v && v.ideas) || []).filter(x => x && x.title && x.hook).slice(0, 5).map((x, i) => ({n: i + 1, title: String(x.title), hook: String(x.hook), material: String(x.material || ""), keyword: String(x.keyword || "")}));
+    if (!ideas.length) throw new Error("sin ideas");
+    const snap = await db.doc("weeks/" + week.id).get();
+    await db.doc("weeks/" + week.id).set({...(snap.exists ? snap.data() : {}), topics: ideas, recommended: null, ideasNote: "Nuevas · " + now().slice(11)});
+  } catch (e) { toast(e && e.code === "rate_limited" ? "Demasiadas peticiones; prueba en un minuto." : "No se pudieron generar ideas."); }
+  busy = false; renderList();
+}
 
 async function fire(text) {
   const mcp = await claude.use("mcp");
   if (!mcp) throw new Error("sin acceso a Claude Code");
   await mcp.callTool(SERVER, "fire_trigger", {trigger_id: TRIGGER, text: PRE + text});
 }
-async function act(path, patch, text, note) {
+async function publish(p) {
   try {
-    await fire(text);
-    const snap = await db.doc(path).get();
-    const log = [...((snap.exists && snap.data().log) || []), `${stamp()} · ${note}`];
-    await db.doc(path).set({...(snap.exists ? snap.data() : {}), ...patch, log});
-    toast("Hecho. Claude ya está en ello.");
-    return true;
-  } catch (e) { toast("No se pudo: " + (e && e.message || "error")); return false; }
+    await db.doc("posts/" + p.id).set({...p.data, status: "publishing", updated: now()});
+    await fire(`Publica post ${p.id} (colección posts de la página).`);
+    toast("Publicando. Aparecerá en el blog en unos minutos.");
+  } catch (e) {
+    await db.doc("posts/" + p.id).set({...p.data, status: "draft"});
+    toast("No se pudo publicar: " + (e && e.message || "error"));
+  }
 }
-
-/* ---------- render ---------- */
-function renderWeek() {
-  const w = week;
-  if (!w) { $("status").textContent = "Sin semanas todavía."; $("topics").innerHTML = ""; $("news").innerHTML = ""; return; }
-  const st = WSTATE[w.status] || "";
-  const d = w.draft;
-  $("status").innerHTML = d && d.title
-    ? `Semana ${esc(w.id.split("-W")[1])} · <b>${esc(st)}</b> · <a href="#" id="openw">${esc(d.title)}</a>`
-    : `Semana ${esc(w.id.split("-W")[1])} · <b>${esc(st)}</b>`;
-  const ow = $("openw"); if (ow) ow.onclick = e => { e.preventDefault(); showDraft({kind: "week", id: w.id, data: w}); };
-  const locked = ["regenerating", "drafting", "changes", "publishing", "review", "pr"].includes(w.status);
-  $("regen").disabled = locked;
-  $("topics").innerHTML = (w.topics || []).map(t => `<li class="${w.choice === t.n ? "on" : ""}">
-      <span class="t">${esc(t.title)}${w.recommended === t.n ? ' <span class="mute" style="font-weight:400">· recomendado</span>' : ""}</span>
-      <button data-topic="${t.n}" ${locked ? "disabled" : ""}>${w.choice === t.n ? "Elegido" : "Elegir"}</button>
-      <span class="s">${esc(t.hook)}</span></li>`).join("") || '<li class="empty">Sin temas.</li>';
-  $("news").innerHTML = (w.news || []).map((n, i) => {
-    const u = safeUrl(n.url);
-    return `<li><span class="t">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}</span>
-      <button data-news="${i}" ${locked ? "disabled" : ""}>Escribir</button>
-      <span class="s">${esc(n.reflection)}<br>${esc(n.source)}${n.date ? " · " + esc(n.date) : ""}${n.repo ? " · " + esc(n.repo) : ""}</span></li>`;
-  }).join("") || '<li class="empty">Las noticias llegan el lunes con los temas.</li>';
-}
-
-function renderEntries() {
-  $("entries").innerHTML = entries.map(e => {
-    const d = e.data, first = String(d.text || "").trim().split("\n")[0].slice(0, 90);
-    return `<li><span class="t">${esc(d.draft && d.draft.title || first)}</span>
-      <button data-entry="${esc(e.id)}" ${d.draft && d.draft.markdown ? "" : "disabled"}>${d.draft && d.draft.markdown ? "Leer" : esc(ESTATE[d.status] || "")}</button>
-      <span class="s">${esc(d.created || "")}${d.draft && d.draft.markdown ? " · " + esc(ESTATE[d.status] || "") : ""}</span></li>`;
-  }).join("") || '<li class="empty">Pulsa + y escribe sin pensar en el formato.</li>';
-}
-
-function showDraft(ref) {
-  open = ref;
-  const d = ref.data.draft || {}, st = ref.data.status;
-  $("rk").textContent = ref.kind === "week" ? `Semana ${ref.id.split("-W")[1]}` : "Tu entrada";
-  const host = $("post"); host.replaceChildren();
-  const h = document.createElement("h1"); h.textContent = d.title || ""; host.append(h);
-  const body = document.createElement("div");
-  const md = String(d.markdown || "").replace(/\]\((\/[^)]*)\)/g, "](https://techmiguel.github.io$1)");
-  if (window.marked && window.DOMPurify) {
-    body.innerHTML = DOMPurify.sanitize(marked.parse(md), {FORBID_TAGS: ["style", "form", "input", "button", "select", "textarea"], FORBID_ATTR: ["style", "color", "bgcolor"]});
-    body.querySelectorAll("table").forEach(t => { const s = document.createElement("div"); s.className = "tw"; t.replaceWith(s); s.append(t); });
-    body.querySelectorAll("a").forEach(a => { if (!safeUrl(a.getAttribute("href"))) a.removeAttribute("href"); a.target = "_blank"; a.rel = "noopener"; });
-  } else body.textContent = md;
-  host.append(body);
-  const tl = (d.title || "").length, dl = (d.description || "").length, wc = (md.match(/\b\w+\b/g) || []).length;
-  const pr = safeUrl(d.pr), live = safeUrl(d.url);
-  $("seo").innerHTML = `<span class="${tl > 60 ? "bad" : ""}">título ${tl}/60</span><span class="${dl < 140 || dl > 160 ? "bad" : ""}">descripción ${dl}/140–160</span><span>${wc} palabras</span><span>${esc((d.tags || []).join(", "))}</span>${d.repoNote ? `<br>repo: ${esc(d.repoNote)}` : ""}${live ? `<br><a href="${esc(live)}" target="_blank" rel="noopener">Ver en la web</a>` : pr ? `<br><a href="${esc(pr)}" target="_blank" rel="noopener">Ver el PR</a>` : ""}`;
-  const can = st === "review";
-  $("pub").disabled = !can; $("ask").disabled = !can;
-  $("pub").textContent = st === "published" ? "Publicado" : "Publicar";
-  $("chgbox").style.display = "none"; $("notes").value = "";
-  $("read").classList.add("open");
+async function fetchNews() {
+  if (!week) return;
+  try {
+    const snap = await db.doc("weeks/" + week.id).get();
+    await db.doc("weeks/" + week.id).set({...snap.data(), newsState: "searching"});
+    await fire(`[Blog semanal ${week.id}] Busca noticias nuevas (solo noticias; no toques las ideas).`);
+  } catch (e) { toast("No se pudo pedir noticias."); }
 }
 
 /* ---------- events ---------- */
-document.addEventListener("click", e => {
-  if (e.target.matches("[data-close]") || e.target.classList.contains("sheet")) e.target.closest(".sheet").classList.remove("open");
+document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; renderList(); } });
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  if (b.dataset.open === "idea") showSource("idea", IDEAS()[+b.dataset.i]);
+  else if (b.dataset.open === "news") showSource("news", NEWS()[+b.dataset.i]);
+  else { const p = posts.find(x => x.id === b.dataset.id); if (p) showPost(p, false); }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".sheet.open").forEach(s => s.classList.remove("open")); });
-
-$("topics").addEventListener("click", e => {
-  const b = e.target.closest("[data-topic]"); if (!b || !week) return;
-  const t = week.topics.find(x => x.n === +b.dataset.topic);
-  b.disabled = true;
-  act("weeks/" + week.id, {choice: t.n, status: "drafting"}, `[Blog semanal ${week.id}] Elige tema ${t.n}: ${t.title}. Gancho: ${t.hook}. Material: ${t.material}.`, `Elegido: ${t.title}`);
+$("foot").addEventListener("click", e => { if (e.target.id === "more") moreIdeas(); if (e.target.id === "fresh") fetchNews(); });
+$("plus").addEventListener("click", showCompose);
+$("back").addEventListener("click", () => { if (busy === "post") { toast("Espera a que termine de escribir."); return; } closeReader(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && view && busy !== "post") closeReader(); });
+$("actin").addEventListener("click", async e => {
+  const id = e.target.id; if (!view) return;
+  if (id === "write") {
+    if (view.kind === "compose") { const t = $("txt").value.trim(); if (!t) { $("txt").focus(); return; } write("note", {title: t.split("\n")[0].slice(0, 80), text: t}); }
+    else write(view.kind, view.item);
+  } else if (id === "see") {
+    const p = usedBy(view.kind + ":" + view.item.title); if (p) showPost(p, false);
+  } else if (id === "publish") {
+    const p = posts.find(x => x.id === view.id); if (p) { e.target.disabled = true; await publish(p); }
+  } else if (id === "change") {
+    $("actin").innerHTML = `<textarea id="notes" rows="1" placeholder="Qué cambiarías…"></textarea><button class="primary" id="apply" style="flex:none;padding:0 22px">Aplicar</button>`;
+    $("notes").focus();
+  } else if (id === "apply") {
+    const n = $("notes").value.trim(), p = posts.find(x => x.id === view.id); if (!n || !p) return;
+    const s = p.data.source || {};
+    const prev = `Current draft to revise:\nTITLE: ${p.data.title}\nDESCRIPTION: ${p.data.description}\n---\n${p.data.markdown}\n\nRewrite it applying Miguel's notes: """${n}""". Keep everything he did not ask to change.`;
+    write(s.kind || "idea", {...s, hook: s.text}, prev, p.id);
+  }
 });
-$("news").addEventListener("click", e => {
-  const b = e.target.closest("[data-news]"); if (!b || !week) return;
-  const n = week.news[+b.dataset.news];
-  b.disabled = true;
-  act("weeks/" + week.id, {choice: "news", status: "drafting"}, `[Blog semanal ${week.id}] Escribe sobre la noticia: ${n.title} (${n.url}). Ángulo: ${n.reflection}. Repo: ${n.repo || "-"}.`, `Escribir sobre: ${n.title}`);
-});
-$("regen").addEventListener("click", () => {
-  if (!week) return; $("regen").disabled = true;
-  act("weeks/" + week.id, {status: "regenerating"}, `[Blog semanal ${week.id}] Regenera temas y noticias: propone otros distintos a los actuales.`, "Pedido regenerar temas");
-});
-$("plus").addEventListener("click", () => { $("write").classList.add("open"); setTimeout(() => $("txt").focus(), 50); });
-$("save").addEventListener("click", async () => {
-  const text = $("txt").value.trim(); if (!text || !db) return;
-  $("save").disabled = true;
-  const id = "e" + Date.now().toString(36);
-  try {
-    await db.doc("entries/" + id).set({text, created: stamp(), status: "new", log: [`${stamp()} · Escrita`]});
-    $("txt").value = ""; $("write").classList.remove("open");
-    await act("entries/" + id, {status: "processing"}, `Entrada ${id}: procésala (traducir al inglés si hace falta, ordenar con la voz de STYLE.md, SEO) y deja el borrador en la entrada.`, "Enviada a Claude");
-  } catch (e) { toast("No se pudo guardar"); }
-  $("save").disabled = false;
-});
-$("pub").addEventListener("click", async () => {
-  if (!open) return; $("pub").disabled = true;
-  const path = (open.kind === "week" ? "weeks/" : "entries/") + open.id;
-  const ref = open.kind === "week" ? `semana ${open.id}` : `entrada ${open.id}`;
-  if (await act(path, {status: "publishing"}, `Publica ${ref}. Archivo: ${(open.data.draft || {}).path || "-"}.`, "Pedido publicar")) $("read").classList.remove("open");
-});
-$("ask").addEventListener("click", () => { $("chgbox").style.display = "block"; $("notes").focus(); });
-$("sendchg").addEventListener("click", async () => {
-  const notes = $("notes").value.trim(); if (!notes || !open) return;
-  const path = (open.kind === "week" ? "weeks/" : "entries/") + open.id;
-  const ref = open.kind === "week" ? `semana ${open.id}` : `entrada ${open.id}`;
-  if (await act(path, {status: "changes"}, `Cambios en ${ref}: ${notes}`, "Pedidos cambios")) $("read").classList.remove("open");
-});
-$("entries").addEventListener("click", e => {
-  const b = e.target.closest("[data-entry]"); if (!b) return;
-  const en = entries.find(x => x.id === b.dataset.entry); if (en) showDraft({kind: "entry", id: en.id, data: en.data});
-});
-$("wk").addEventListener("change", e => watchWeek(e.target.value));
 
 /* ---------- data ---------- */
-function watchWeek(id) {
-  if (unsubW) unsubW();
-  unsubW = db.doc("weeks/" + id).onSnapshot(s => {
-    week = s.exists ? {id, ...s.data()} : null; renderWeek();
-    if (open && open.kind === "week" && week && $("read").classList.contains("open")) showDraft({kind: "week", id, data: week});
-  });
-}
 (async () => {
-  renderEntries();
-  const t = setTimeout(() => { if (!weekIds.length) $("status").textContent = "No pude cargar los datos. Recarga la página."; }, 10000);
+  renderList();
+  const t = setTimeout(() => { if (!week) $("list").innerHTML = '<li class="empty">No pude cargar los datos. Recarga la página.</li>'; }, 10000);
   db = await claude.use("db");
-  if (!db) { clearTimeout(t); $("status").textContent = "Inicia sesión en claude.ai para usar el panel."; $("plus").disabled = true; return; }
+  if (!db) { clearTimeout(t); $("list").innerHTML = '<li class="empty">Abre esta página en claude.ai, con tu sesión iniciada.</li>'; $("plus").disabled = true; return; }
+  claude.use("sample").then(s => { sample = s; renderList(); });
+  db.doc("corpus/main").onSnapshot(s => { corpus = s.exists ? s.data() : null; renderList(); });
   db.collection("weeks").onSnapshot(snap => {
     clearTimeout(t);
-    weekIds = snap.docs.map(d => d.id).sort().reverse();
-    if (!weekIds.length) { if (!snap.metadata || !snap.metadata.fromCache) { $("status").textContent = "Sin semanas todavía. El lunes llegan los temas."; } return; }
-    const sel = $("wk"), keep = sel.value;
-    sel.innerHTML = weekIds.map(w => `<option value="${esc(w)}">Semana ${esc(w.split("-W")[1])}</option>`).join("");
-    const pick = weekIds.includes(keep) ? keep : weekIds[0];
-    sel.value = pick;
-    if (!week || week.id !== pick) watchWeek(pick);
-  }, () => { clearTimeout(t); $("status").textContent = "No pude cargar los datos."; });
-  db.collection("entries").onSnapshot(snap => {
-    entries = snap.docs.map(d => ({id: d.id, data: d.data()})).sort((a, b) => b.id.localeCompare(a.id));
-    renderEntries();
+    const ids = snap.docs.map(d => d.id).sort();
+    const last = snap.docs.find(d => d.id === ids[ids.length - 1]);
+    week = last ? {id: last.id, ...last.data()} : null;
+    renderList();
+  });
+  db.collection("posts").onSnapshot(snap => {
+    posts = snap.docs.map(d => ({id: d.id, data: d.data()})).sort((a, b) => String(b.data.updated || "").localeCompare(String(a.data.updated || "")));
+    renderList();
+    if (view && view.kind === "post" && busy !== "post") { const p = posts.find(x => x.id === view.id); if (p) showPost(p, false); }
   });
 })();
 }
