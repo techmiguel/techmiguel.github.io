@@ -25,7 +25,7 @@ The relay switched it. The interesting result is the one that took 50 tries: **t
 
 Six times running current — and it is not a constant. It depends on the load, the supply impedance and how the motor is wound. A 10 A relay rated for resistive loads is not a 10 A relay for a compressor, and a freezer is exactly a compressor.
 
-That single measurement explains decisions that look arbitrary from outside: why [LoadPilot](/projects/loadpilot/) staggers the starts of its relays by ten seconds, why the v5 board reports peak current and I²t per start instead of just an on/off state, and why the compressor guard in the relay firmware refuses to restart a motor before its minimum off time.
+That single measurement explains decisions that look arbitrary from outside: why [LoadPilot](/projects/loadpilot/) staggers the starts of its relays by ten seconds, why the v3.2 board adds a Hall sensor to measure the load current instead of trusting an on/off state, and why the compressor guard in the relay firmware refuses to restart a motor before its minimum off time.
 
 ## What is still untested
 
