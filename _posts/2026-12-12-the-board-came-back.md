@@ -31,7 +31,7 @@ That single measurement explains decisions that look arbitrary from outside: why
 
 The honest list, because a test that is not run is not a pass:
 
-- **10 A sustained, with temperature.** The trace width came from IPC-2221 and a 2 oz copper budget; the number that matters is the temperature rise after an hour, and I have not measured it.
+- **10 A sustained, with temperature.** The trace width came from IPC-2221 and 1 oz (35 µm) copper; the number that matters is the temperature rise after an hour, and I have not measured it.
 - **Relay life with inductive loads.** Omron rates this relay for 6,000 operations at a 1/2 HP, 120 VAC motor load (UL), and 50,000 on a resistive one. The motor figure is the one that applies, and I have not tested it. *Corrected 2026-12-13: an earlier version called the 6,000 figure resistive.*
 - **No certification of any kind.** This is a prototype that switches mains, not a product.
 
