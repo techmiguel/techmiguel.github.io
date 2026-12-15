@@ -19,13 +19,13 @@ A 200 W single-phase motor. On paper the contact is rated for far more than that
 
 At the instant of start, the motor pulled **1.2 kW** — about six times its running power. That is not a fault, it is what an induction motor does: the rotor is stopped, there is no back-EMF, and the winding looks like a short until it spins up. Six times, for a fraction of a second, through the same two contacts.
 
-The relay switched it. The interesting result is the one that took 50 tries: **the ESP never reset**. Not once, across fifty consecutive starts with a metre of cable and a motor a few centimetres away. That is the difference between a relay that clicks and a product: the coil's collapse, the arc and the radio all share a board, and only repetition tells you whether that stays true.
+The relay switched it. The interesting result is the one that took repetition: **the ESP never reset**. Not once, start after start, with a metre of cable and a motor a few centimetres away. That is the difference between a relay that clicks and a product: the coil's collapse, the arc and the radio all share a board, and only repetition tells you whether that stays true.
 
 ## The number I will not forget
 
 Six times running current — and it is not a constant. It depends on the load, the supply impedance and how the motor is wound. A 10 A relay rated for resistive loads is not a 10 A relay for a compressor, and a freezer is exactly a compressor.
 
-That single measurement explains decisions that look arbitrary from outside: why [LoadPilot](/projects/loadpilot/) staggers the starts of its relays by ten seconds, why the v5 board reports peak current and I²t per start instead of just an on/off state, and why the compressor guard in the relay firmware refuses to restart a motor before its minimum off time.
+That single measurement explains decisions that look arbitrary from outside: why [LoadPilot](/projects/loadpilot/) staggers the starts of its relays by ten seconds, why the v3.2 board adds a Hall sensor to measure the load current instead of trusting an on/off state, and why the compressor guard in the relay firmware refuses to restart a motor before its minimum off time.
 
 ## What is still untested
 

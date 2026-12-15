@@ -70,16 +70,16 @@
   <div class="job-head"><b>Independent embedded engineer — freelance</b><span>2022 – present</span></div>
   <ul>
     <li><b>Delivered LoadPilot to a client's solar installation</b> (2026): four relay-controlled loads that ration themselves during a grid outage, cutting the daily load on a battery whose own gauge reads 100 % at 40 % real.</li>
-    <li><b>Designed three revisions of a mains relay</b> (2026), 110–120 VAC / 10 A; the first was built fully assembled at JLCPCB and passed 50 motor starts. The design was reviewed in public before the first order and two of the fourteen comments — a routed isolation slot and copper weight instead of solder reinforcement — changed the next revision.</li>
+    <li><b>Designed a mains relay</b> (2026), 110–120 VAC / 10 A; v3.1 was built fully assembled at JLCPCB and the boards came back correctly assembled; v3.2 adds current and mains sensing for a compressor. The design was reviewed in public before the first order and two of the fourteen comments — a routed isolation slot and copper weight instead of solder reinforcement — changed the next revision.</li>
     <li><b>Built an automatic transfer switch for a freezer bank</b> (2022–2023): 110 VAC, 240 s dead time, 25 A relay, bill of materials costed at $22.6 per unit.</li>
     <li><b>Produced the verification package before fabrication</b> on every board — DRC/ERC, clearances measured on the plot, power path sized with IPC-2221, reset behaviour.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-head"><b>University lecturer (Instructor) — CUJAE</b><span>2021 – 2026</span></div>
+  <div class="job-head"><b>University lecturer — CUJAE</b><span>2020 – 2026</span></div>
   <ul>
-    <li>Taught <b>Analog Electronics and Electric Circuits I &amp; II</b> for five academic years, to Telecommunications &amp; Electronics, Automation and Biomedical Engineering students.</li>
+    <li>Instructor (2025–26) and trainee lecturer (2022–25) in <b>Analog Electronics and Electric Circuits I &amp; II</b> for Telecom, Automation and Biomedical Engineering; student teaching assistant (2020–22) in Programming, Circuits, Analog Electronics and Physics III.</li>
   </ul>
 </div>
 
@@ -96,16 +96,16 @@
 <div class="item">
   <h3>Stillpoint <span>— 60 GHz radar that counts people and reports falls · 2026</span></h3>
   <ul>
-    <li>Detected people who are perfectly still by adding a 0.1–2 Hz micro-motion path next to the Doppler chain, at a cost of 0.4 M cycles and 48 KB of RAM per frame.</li>
-    <li>Fit the classifier into 15.6 KB int8 on a single EFR32MG26, by constraining the architecture until it ran without an NPU; Ø60 mm 4-layer board with the 0.5 mm BGA on the bottom face.</li>
+    <li>Designed a 0.1–0.6 Hz breathing path next to the Doppler chain so people who sit still are not lost, budgeted (estimated) at ~0.4 M cycles and 48 KB of RAM; not yet tested with people.</li>
+    <li>Fit the classifier into 15.6 KB int8 for a single EFR32MG26 without an NPU, with the C firmware matching the Python reference frame by frame; Ø60 mm 4-layer board with the 0.5 mm BGA on the bottom face.</li>
   </ul>
 </div>
 
 <div class="item">
   <h3>SmartRele <span>— mains relay, 110–120 VAC / 10 A, ESP-12F · 2026</span></h3>
   <ul>
-    <li>Survived <b>50 consecutive motor starts</b> without a single MCU reset, after measuring a 200 W motor drawing 1.2 kW at start — six times its running power.</li>
-    <li>Reduced the board by removing the isolated supply in favour of a buck, a trade-off documented in the changelog along with its cost: the whole board now sits at mains potential.</li>
+    <li>On the bench, started a 200 W motor that drew 1.2 kW at start, six times its running power, repeatedly and without an MCU reset.</li>
+    <li>Added compressor protection in v3.2: ACS724 Hall current sensor, EL817 mains-loss detection that drops the relay within 40 ms, RC snubber and routed isolation slots (3.0 mm creepage), all parts on one side.</li>
   </ul>
 </div>
 
@@ -113,14 +113,14 @@
   <h3>kicad-verify <span>— verification gate for KiCad boards · 2026</span></h3>
   <ul>
     <li>Caught <b>21 of 23 seeded defects</b> in a board that was actually fabricated, while the unmodified board passes — by giving every requirement a source, a method and one of four verdicts, including NOT_VERIFIABLE.</li>
-    <li>Ran a full check in about 4 seconds, by parsing the board files directly instead of waiting on kicad-cli.</li>
+    <li>Made the fast check run in about 4 seconds, by parsing the board files directly and leaving ERC/DRC to the full run.</li>
   </ul>
 </div>
 
 <div class="item">
   <h3>Gesture recognition <span>— IMU classifier on an ESP32-S3 · 2026</span></h3>
   <ul>
-    <li>Reached <b>98.5 %</b> on 201 held-out windows with two Conv1D blocks, and kept the float32 model at 437 KB with a 300 KB tensor arena in PSRAM.</li>
+    <li>Reached <b>98.5 %</b> on 201 held-out windows (fixed IMU mount) with two Conv1D blocks, and kept the float32 model at 437 KB with a 300 KB tensor arena in PSRAM.</li>
   </ul>
 </div>
 
@@ -139,7 +139,7 @@
 <p class="kv"><b>Practice</b> requirements with a source, verification before fabrication, regression tests on every change, measurement reports that separate measured from estimated</p>
 
 <h2>Education and publications</h2>
-<p><b>Ingeniero en Automática (Automation Engineering), CUJAE, 2021</b> — Digital Systems track; undergraduate thesis on an open-hardware environmental monitoring system.</p>
+<p><b>Ingeniero en Automática (Automation Engineering), CUJAE, 2022</b> — Digital Systems track; undergraduate thesis on an open-hardware environmental monitoring system.</p>
 <p>González Muñoz, M. Á. &amp; Cabrera Sarmiento, A. J. (2022). <i>Revista Cubana de Transformación Digital</i> 3(3), 4–17.</p>
 
 <h2>Languages</h2>
