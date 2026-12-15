@@ -25,7 +25,7 @@ The interesting part is not the parts. It is what happens when mains voltage and
 
 **Reset behaviour.** An RC delay on EN and RST, decoupling next to the module, and the relay held open while the chip boots. A relay that chatters on every reset is a relay that welds eventually.
 
-All of that was true, and the post got fourteen comments. Two of them mattered more than my own checklist.
+All of that was true, and [the post](https://www.linkedin.com/feed/update/urn:li:activity:7515525883332440065/) got fourteen comments. Two of them mattered more than my own checklist.
 
 ## What the comments caught
 
