@@ -17,7 +17,7 @@ The interesting part is not the parts. It is what happens when mains voltage and
 
 **DRC and ERC: 0 errors.** Necessary and close to meaningless. A board can pass both with a reversed LED or a regulator on the wrong rail.
 
-**Zoning between mains and low voltage.** The rule file demanded 4 mm; the measured minimum was 4.35 mm. On the next revision the requirement became 2.5 mm mains-to-mains and 1.2 mm mains-to-low-voltage, because the isolated supply gave way to a buck — a decision with its own price, written down in the changelog instead of hidden.
+**Zoning between mains and low voltage.** The rule file demanded 4 mm; the measured minimum was 4.35 mm. The next revision, v3.2, keeps the same rules and adds one: low-voltage copper pours stay 4.5 mm from mains copper, so etching tolerance cannot eat into the 4 mm.
 
 **The power path, twice.** Two layers carrying the same 10 A, 2.5 mm each, sized with IPC-2221 for a ~12 °C rise. If one layer is marginal, the other is not a spare — they are in parallel, and the current splits.
 
