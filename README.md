@@ -16,24 +16,6 @@ python -m PyInstaller --onefile --windowed --name BlogEditor --distpath dist --w
 
 First run asks for this folder (saved in `%APPDATA%\techmiguel-blog-editor.json`). *Publish* = save + `git commit` + `pull --rebase` + `push`, using your existing git credentials. Images are copied to `assets/img/posts/`.
 
-## Gesture demo (built, not published)
-
-A browser inference demo for `gesture-recognition` was built and pulled back off the site: the dataset was captured with the IMU in one fixed orientation, so the model does not generalise to another mount. Recover it from commit `5249b7e` if the data is ever re-collected with rotation coverage.
-
-What is left in the repo is the offline path, which stays excluded from the Jekyll build:
-
-| Piece | File |
-|---|---|
-| Exporter (weights + replay windows) | `tools/export_gesture_demo.py` |
-| JS/Keras parity test | `tools/test_gesture_demo.mjs` |
-
-```sh
-python tools/export_gesture_demo.py     # needs tensorflow + scikit-learn
-node tools/test_gesture_demo.mjs        # max |Δp| ~5e-7 against Keras
-```
-
-The exporter fails loudly if the numpy reference does not reproduce Keras, which is how a wrong label order gets caught: `LabelEncoder` sorts classes alphabetically (`abajo, arriba, derecha, izquierda, reposo`), and the firmware uses that same order.
-
 ## Lab
 
 Interactive experiments under `/lab/`, each one built on measured data rather than on a mock-up.
@@ -78,11 +60,11 @@ A simulated day in which LoadPilot's rule engine decides which loads stay on. Th
 | Parity test | `node tools/test_loadpilot_rules.mjs` |
 
 ```sh
-python tools/export_loadpilot.py    # needs g++ and the LoadPilot repo at B:/dev/InversorMaestro
+python tools/export_loadpilot.py    # needs g++ and a LoadPilot checkout (path set in the script)
 node tools/test_loadpilot_rules.mjs # 810/810 decisions identical to the compiled engine
 ```
 
-MinGW installed under a path with spaces makes `ld` fail on `default-manifest.o`; the exporter uses `B:\mingw64\bin\g++.exe` when it exists.
+On Windows, a MinGW installed under a path with spaces makes `ld` fail on `default-manifest.o`; install it under a path without spaces.
 
 ## Custom domain (later)
 

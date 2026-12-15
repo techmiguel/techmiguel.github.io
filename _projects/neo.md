@@ -32,9 +32,10 @@ Server:   Whisper → intent ─┬─ command → real APIs
 
 | Metric | Value |
 |---|---|
-| Wake word test accuracy (int8) | 95.7 % |
+| Wake word test accuracy (int8, two speakers) | 95.7 % (71–77 % true positives on other voices) |
 | Inference with ESP-NN kernels | 0.32–0.40 s (2.6 s without) |
-| End of "Hola NEO" → answer | **1.1 s** median |
+| End of "Hola NEO" → wake word confirmed | **1.1 s** median |
+| End of question → first audio of the answer | 5.1 s (cloud, commands) to 18 s (local LLM, long prompt) |
 | Word error rate (cloud / local) | 3.1 % / 5.1 % |
 | Idle power, listening | 0.60 W |
 
