@@ -3,7 +3,7 @@ title: XPort Alarm System
 repo: xport-alarm-system
 order: 7
 related: siac
-year: 2026
+year: 2025
 description: An 8-zone alarm system on a C8051F320 with Ethernet over a Lantronix XPort, plus a Python app for remote administration.
 tags: [8051, Ethernet, C, Python]
 ---
