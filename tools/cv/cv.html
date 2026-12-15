@@ -21,12 +21,12 @@
   h1 { margin: 0; font-size: 20pt; letter-spacing: -.01em; line-height: 1; }
   .role { margin: 3pt 0 0; font-size: 9.6pt; color: #0b5f6e; }
   .contact { margin: 4pt 0 0; font-size: 8.2pt; color: #3c424d; }
+  .contact a { color: inherit; }
   .avail { margin: 3pt 0 0; font-size: 8.2pt; color: #16181d; }
 
   h2 {
     margin: 5pt 0 1.5pt;
     font-size: 7.6pt;
-    letter-spacing: .14em;
     text-transform: uppercase;
     color: #0b5f6e;
     border-bottom: .5pt solid #d7dae0;
@@ -58,7 +58,7 @@
 <header>
   <h1>Miguel Angel González Muñoz</h1>
   <p class="role">Embedded systems &amp; edge AI engineer — firmware, hardware, on-device inference</p>
-  <p class="contact">techmigue@gmail.com &nbsp;|&nbsp; +53 5402 4691 &nbsp;|&nbsp; techmiguel.github.io &nbsp;|&nbsp; github.com/techmiguel &nbsp;|&nbsp; linkedin.com/in/techmigue</p>
+  <p class="contact"><a href="mailto:techmigue@gmail.com">techmigue@gmail.com</a> &nbsp;|&nbsp; <a href="tel:+5354024691">+53 5402 4691</a> &nbsp;|&nbsp; <a href="https://techmiguel.github.io">techmiguel.github.io</a> &nbsp;|&nbsp; <a href="https://github.com/techmiguel">github.com/techmiguel</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/techmigue">linkedin.com/in/techmigue</a></p>
   <p class="avail">Open to embedded systems roles — Sevilla from March 2027, remote in the EU. Spanish citizen: no visa, no sponsorship.</p>
 </header>
 
@@ -69,10 +69,10 @@
 <div class="job">
   <div class="job-head"><b>Independent embedded engineer — freelance</b><span>2022 – present</span></div>
   <ul>
-    <li><b>Delivered LoadPilot to a client's solar installation</b> (2026): four relay-controlled loads that ration themselves during a grid outage, cutting the daily load on a battery whose own gauge reads 100 % at 40 % real.</li>
+    <li><b>Delivered LoadPilot to a client's solar installation</b> (2026): four relay-controlled loads that ration themselves during a grid outage. Piloted first at home, where it estimates the battery's charge itself because the inverter reads 100 % at about 40 % real.</li>
     <li><b>Designed a mains relay</b> (2026), 110–120 VAC / 10 A; v3.1 was built fully assembled at JLCPCB and the boards came back correctly assembled; v3.2 adds current and mains sensing for a compressor. The design was reviewed in public before the first order and two of the fourteen comments — a routed isolation slot and copper weight instead of solder reinforcement — changed the next revision.</li>
     <li><b>Built an automatic transfer switch for a freezer bank</b> (2022–2023): 110 VAC, 240 s dead time, 25 A relay, bill of materials costed at $22.6 per unit.</li>
-    <li><b>Produced the verification package before fabrication</b> on every board — DRC/ERC, clearances measured on the plot, power path sized with IPC-2221, reset behaviour.</li>
+    <li><b>Produced the verification package before fabrication</b> on the relay board, my first assembled order — DRC/ERC, clearances measured on the plot, power path sized with IPC-2221, reset behaviour.</li>
   </ul>
 </div>
 
@@ -88,7 +88,7 @@
 <div class="item">
   <h3>NEO <span>— open-source ESP32-S3 voice assistant · 2026</span></h3>
   <ul>
-    <li>Reached <b>95.7 % wake-word accuracy</b> on 302 clips at 0.32–0.40 s inference, by training a 16 KB int8 CNN and switching to ESP-NN kernels; 1.1 s from end of phrase to spoken answer.</li>
+    <li>Reached <b>95.7 % wake-word accuracy</b> on 302 clips at 0.32–0.40 s inference, by training a 16 KB int8 CNN and switching to ESP-NN kernels; 1.1 s from end of phrase to wake-word confirmation (two speakers).</li>
     <li>Kept the whole assistant inside 8 MB of flash by moving transcription, the LLM and speech synthesis to a local server over WebSocket.</li>
   </ul>
 </div>
