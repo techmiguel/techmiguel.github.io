@@ -4,16 +4,27 @@ repo: smartRele
 order: 5
 related: loadpilot
 year: 2026
-description: A single-channel Wi-Fi relay for 110–120 VAC and 10 A loads, built around the ESP-12F. Open hardware, fabricated fully assembled at JLCPCB and tested through 50 motor starts without a reset.
+description: A single-channel Wi-Fi relay for 110–120 VAC and 10 A loads, built around the ESP-12F. Open hardware, fabricated fully assembled at JLCPCB; v3.2 adds current and mains sensing for a compressor.
 tags: [ESP8266, KiCad, Mains, Power]
 image: https://raw.githubusercontent.com/techmiguel/smartRele/main/docs/pcb_top.png
 ---
 
 ## What it is
 
-A 66.5 × 49 mm, two-layer board that switches a mains load from an ESP-12F: isolated HLK-PM01 supply, fuse and varistor protection, a 16 A Omron relay, and every part on the top side, so nothing is soldered by hand.
+The fabricated board, v3.1, is a 66.5 × 49 mm, two-layer board that switches a mains load from an ESP-12F: isolated HLK-PM01 supply, fuse and varistor protection, a 16 A Omron relay, and every part on the top side, so nothing is soldered by hand.
 
-That is **v3.1**, the revision that was fabricated and load-tested. The ones after it exist only as designs: **v3.2** adds current and mains sensing to protect a refrigerator compressor ([every decision, explained](/blog/2026/mains-relay-design-decisions/)); **v4.0** replaces the isolated supply with a non-isolated LNK3206D buck, so the whole board sits at mains potential; **v5.0** moves to an ESP32-C6 with BL0942 metering. None of the three has been manufactured.
+The boards came back correctly assembled, and on the bench it started a 200 W motor (1.2 kW at start) 50 times without a reset.
+
+**v3.2** is the next revision, designed for a refrigerator compressor and not manufactured yet ([every decision, explained](/blog/2026/mains-relay-design-decisions/), [branch `v3.2-fridge`](https://github.com/techmiguel/smartRele/tree/v3.2-fridge)):
+
+- **Load current:** an ACS724 Hall sensor (0.85 mΩ primary, 60 A continuous) in series with the line, read as RMS every 2.3 s.
+- **Mains loss:** an EL817 optocoupler pulses once per half-cycle; with no pulse for 40 ms the firmware drops the relay and restarts the 5 min start-up delay.
+- **RC snubber across the load** (100 Ω + 100 nF X2), so the compressor's inductive current does not arc the contact when it opens.
+- **Routed isolation slots** between relay input and output: 3.0 mm creepage, enforced by a DRC rule.
+- **One-sided assembly:** every part on the top side, on a 66.5 × 63.5 mm board. DRC 0 errors with schematic parity; low-voltage pours at least 4.50 mm from mains copper.
+- **Compressor guard in firmware:** 5 min minimum off time, at most 6 starts per hour; a start is delayed, never lost.
+
+![SmartRele v3.2, top side](/assets/img/posts/relay-v32/v32-pcb-top.png)
 
 ## Design highlights
 
@@ -30,8 +41,6 @@ A parametric FreeCAD enclosure, checked for zero interference against the assemb
 | Closed | Open |
 |---|---|
 | ![Enclosure closed](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_closed.png) | ![Enclosure open](https://raw.githubusercontent.com/techmiguel/smartRele/main/enclosure/img/enclosure_open_with_pcb.png) |
-
-{% include spin.html slug="smartrele" caption="SmartRele v5, designed but not yet built — click to pause, flip to see the solder side" alt="360 degree view of the SmartRele v5 board" %}
 
 ## Firmware
 
