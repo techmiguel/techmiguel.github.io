@@ -1,7 +1,7 @@
 ---
 title: SIAC
 repo: siac-environmental-monitoring-system
-order: 8
+order: 9
 related: xport-alarm
 year: 2022
 description: An open-hardware environmental information system for citizens. My undergraduate thesis at CUJAE, published in a peer-reviewed journal.
