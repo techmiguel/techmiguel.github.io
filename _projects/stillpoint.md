@@ -1,7 +1,7 @@
 ---
 title: Stillpoint
 repo: stillpoint
-order: 1
+order: 4
 related: neo
 year: 2026
 description: A privacy-first ceiling sensor, in development, designed to count people, track their posture and report falls with a 60 GHz radar instead of a camera.
