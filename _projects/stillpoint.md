@@ -4,7 +4,7 @@ repo: stillpoint
 order: 1
 related: neo
 year: 2026
-description: A privacy-first ceiling sensor, in development, that counts people, tracks their posture and reports falls with a 60 GHz radar instead of a camera.
+description: A privacy-first ceiling sensor, in development, designed to count people, track their posture and report falls with a 60 GHz radar instead of a camera.
 tags: [mmWave, Matter, KiCad, C]
 image: https://raw.githubusercontent.com/techmiguel/stillpoint/main/docs/img/exploded.png
 ---
@@ -13,12 +13,12 @@ image: https://raw.githubusercontent.com/techmiguel/stillpoint/main/docs/img/exp
 
 Fall detection at home usually means a camera on the ceiling or a pendant nobody wears. Commercial radar sensors avoid the camera, but they lose people who sit perfectly still, count ceiling fans as people and see ghosts in mirrors.
 
-## What it does
+## What it is designed to do
 
-- **Sees the room, never the person.** A 60 GHz FMCW radar (Infineon BGT60TR13C) measures where people are and how they move. No camera, no microphone.
-- **Finds people who are still** by the motion of their chest as they breathe.
-- **Counts, tracks posture and reports falls** from a single data stream.
-- **Runs entirely on the device** (EFR32MG26) and reports over **Matter on Thread**: no cloud, no account, works with Home Assistant.
+- **See the room, never the person.** A 60 GHz FMCW radar (Infineon BGT60TR13C) will measure where people are and how they move. No camera, no microphone.
+- **Find people who are still** by the motion of their chest as they breathe.
+- **Count people, track posture and report falls** from a single data stream.
+- **Run entirely on the device** (EFR32MG26) and report over **Matter on Thread**: no cloud, no account, meant to work with Home Assistant.
 
 ## The board
 

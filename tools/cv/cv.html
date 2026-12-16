@@ -63,7 +63,7 @@
 </header>
 
 <h2>Summary</h2>
-<p class="lead">Embedded systems engineer who takes a product from requirement to a board that ships: C/C++ firmware, KiCad hardware and neural networks small enough to run on the device. I work the way safety-critical teams do: requirements with a source, nothing verified by default, every change tested, measurements written down next to what is still unknown.</p>
+<p class="lead">Embedded systems engineer who takes a product from requirement to a board that ships: C/C++ firmware, KiCad hardware and neural networks small enough to run on the device. I work from requirements with a source: nothing is taken as verified by default, every change is tested, and measurements are written down next to what is still unknown.</p>
 
 <h2>Experience</h2>
 <div class="job">
@@ -88,13 +88,13 @@
 <div class="item">
   <h3>NEO <span>— open-source ESP32-S3 voice assistant · 2026</span></h3>
   <ul>
-    <li>Reached <b>95.7 % wake-word accuracy</b> on 302 clips at 0.32–0.40 s inference, by training a 16 KB int8 CNN and switching to ESP-NN kernels; 1.1 s from end of phrase to wake-word confirmation (two speakers).</li>
+    <li>Reached <b>95.7 % wake-word accuracy</b> on 302 clips from two speakers, at 0.32–0.40 s inference, by training a 16 KB int8 CNN and switching to ESP-NN kernels; 1.1 s from end of phrase to wake-word confirmation.</li>
     <li>Kept the whole assistant inside 8 MB of flash by moving transcription, the LLM and speech synthesis to a local server over WebSocket.</li>
   </ul>
 </div>
 
 <div class="item">
-  <h3>Stillpoint <span>— 60 GHz radar that counts people and reports falls · 2026</span></h3>
+  <h3>Stillpoint <span>— 60 GHz radar designed to count people and report falls, in development · 2026</span></h3>
   <ul>
     <li>Designed a 0.1–0.6 Hz breathing path next to the Doppler chain so people who sit still are not lost, budgeted (estimated) at ~0.4 M cycles and 48 KB of RAM; not yet tested with people.</li>
     <li>Fit the classifier into 16 KB int8 for a single EFR32MG26 without an NPU, with the C firmware matching the Python reference frame by frame; Ø60 mm 4-layer board with the 0.5 mm BGA on the bottom face.</li>
