@@ -13,7 +13,7 @@ image: https://raw.githubusercontent.com/techmiguel/smartRele/main/docs/pcb_top.
 
 The fabricated board, v3.1, is a 66.5 × 49 mm, two-layer board that switches a mains load from an ESP-12F: isolated HLK-PM01 supply, fuse and varistor protection, a 16 A Omron relay, and every part on the top side, so nothing is soldered by hand.
 
-The boards came back correctly assembled, and on the bench it started a 200 W motor (1.2 kW at start) again and again without a reset.
+The boards came back correctly assembled, and on the bench it started a 200 W motor (1.2 kW at start, read on the inverter feeding the bench; v3.2 will measure it on the board) again and again without a reset.
 
 **v3.2** is the next revision, designed for a refrigerator compressor and not manufactured yet ([every decision, explained](/blog/2026/mains-relay-design-decisions/), [branch `v3.2-fridge`](https://github.com/techmiguel/smartRele/tree/v3.2-fridge)):
 
