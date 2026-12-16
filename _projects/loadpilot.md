@@ -1,7 +1,7 @@
 ---
 title: LoadPilot
 repo: LoadPilot
-order: 4
+order: 1
 related: smartrele
 year: 2026
 description: A load manager for hybrid solar inverters that stretches the battery through grid outages. Piloted at home, then sold to a client, where it is in service.
