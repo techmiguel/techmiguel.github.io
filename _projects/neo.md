@@ -1,7 +1,7 @@
 ---
 title: NEO
 repo: neo-robot
-order: 2
+order: 3
 related: gesture-recognition
 year: 2026
 description: An open-source ESP32-S3 voice assistant. The wake word runs offline on the chip; Whisper, a local LLM and streamed speech run on a home server. Every number is measured on the real board.
