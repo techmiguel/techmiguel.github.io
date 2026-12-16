@@ -19,6 +19,8 @@ A 200 W single-phase motor. On paper the contact is rated for far more than that
 
 At the instant of start, the motor pulled **1.2 kW** — about six times its running power. That is not a fault, it is what an induction motor does: the rotor is stopped, there is no back-EMF, and the winding looks like a short until it spins up. Six times, for a fraction of a second, through the same two contacts.
 
+Where the number comes from: the power reading of the inverter feeding the bench. The v3.1 board has no current sensor, so the board itself could not see it. The v3.2 board adds one and will measure the start current directly.
+
 The relay switched it. The interesting result is the one that took repetition: **the ESP never reset**. Not once, start after start, with a metre of cable and a motor a few centimetres away. That is the difference between a relay that clicks and a product: the coil's collapse, the arc and the radio all share a board, and only repetition tells you whether that stays true.
 
 ## The number I will not forget
