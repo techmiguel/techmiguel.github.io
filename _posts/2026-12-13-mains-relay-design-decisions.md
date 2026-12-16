@@ -88,7 +88,7 @@ Two layers, 66.5 × 49 mm, 1.6 mm FR-4, 35 µm copper in the design files, every
 
 ### What the bench said
 
-It joined Wi-Fi and served its page, switched a 10 W lamp, and started a 200 W single-phase motor that pulled **1.2 kW** at start. Repeated starts, **no ESP reset**. Sustained 10 A with temperature is still not measured.
+It joined Wi-Fi and served its page, switched a 10 W lamp, and started a 200 W single-phase motor that pulled **1.2 kW** at start, read on the power display of the inverter feeding the bench (v3.1 cannot measure current; v3.2 will). Repeated starts, **no ESP reset**. Sustained 10 A with temperature is still not measured.
 
 ## v3.2: protections for a compressor
 
