@@ -41,4 +41,6 @@ Gate fab: BLOCKED by 4
 
 Defects seeded into a board that was actually fabricated ([SmartRele](/projects/smartrele/)): **21 of 23 block the fab gate**, and the unmodified board passes. The two that slip through are named in `docs/RESULTS.md`, and the built-in fab profiles still ship marked `confirmed: false`.
 
+On a new design, the [LoadPilot LP-H1](/projects/loadpilot/) board (not fabricated yet), the independent reviewer found **four real defects before ordering**: a back-feed path into the regulator, two missing TVS diodes and a missing 1 µF capacitor that the RS232 chip's ESD rating depends on. Without the parts' datasheets it could not confirm any of its six requirements. With 13 datasheets it passed four of them. Its evidence quotes were re-checked against the cited files, and the code discarded the ones it could not find. Figures and costs are in `docs/RESULTS.md`.
+
 > No tool can prove a board works. VERIFIED means "no defect of this kind, within this coverage".
