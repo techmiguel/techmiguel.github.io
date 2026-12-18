@@ -1,6 +1,6 @@
 ---
 title: "LoadPilot: from a freezer in a blackout to a board of its own"
-date: 2026-12-18 18:00:00 -0400
+date: 2026-12-18 12:00:00 -0400
 tags: [LoadPilot, Solar, Modbus, PCB, Hardware]
 description: "The story of LoadPilot so far: a home pilot on perfboard, a client with four freezers, a memory fight on an ESP8266, and LP-H1, a board meant to fit several inverters."
 image: /assets/img/loadpilot/lp-h1-hero.webp
