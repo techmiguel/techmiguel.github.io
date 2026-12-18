@@ -46,6 +46,26 @@ All of it fits an ESP8266: TLS for Telegram with ~12 KB of free heap, history in
 - Home pilot: ECO-LV 3.6 kW, 24 V LiFePO4.
 - Client: Bluesun SPI-10K-UP installation with four freezers.
 
+## The board: LP-H1
+
+The client's unit runs on a dev board soldered to perfboard. For everyone else there is **LP-H1**, one board meant to fit several inverter models:
+
+- ESP32-S3 module, 5 V from USB-C.
+- One RJ45 for RS232 or RS485. A matrix of solder jumpers maps each RJ45 contact to the signal your inverter uses; pin 4, which carries 12 V on some inverters, is never connected.
+- A USB-A host port for inverters with a USB-serial bridge.
+- Four status LEDs, a header for the first flash, and a 3D-printable enclosure.
+
+![LP-H1, top side](https://raw.githubusercontent.com/techmiguel/LoadPilot/main/hardware/loadpilot-board/docs/board_top.png)
+
+**Rev B, ready to order, not built yet.** Before ordering, it went through [kicad-verify](/projects/kicad-verify/): 35 of 43 requirements verified, 0 failed. Its independent review found four real defects that ERC and DRC had passed, and all four are fixed in rev B:
+
+- The flashing header could back-feed the 3.3 V regulator.
+- There was no TVS on the USB-C input.
+- There was no TVS on the RS485 lines.
+- The RS232 transceiver lacked the 1 µF capacitor its ESD rating requires.
+
+Still open: a 1:1 fit check with the real parts, the fab house's placement preview, and the prototype itself. Schematic, Gerbers, BOM and enclosure are in [`hardware/loadpilot-board`](https://github.com/techmiguel/LoadPilot/tree/main/hardware/loadpilot-board).
+
 ## Try the rules
 
 The rule engine from `lib/core/Rules.cpp` runs in the browser against a simulated day: [cut the grid and watch the freezer ration itself](/lab/loadpilot/). The page uses the compiled C++ as its reference — 810 states, zero disagreements.
