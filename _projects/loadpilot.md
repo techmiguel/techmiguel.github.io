@@ -46,9 +46,15 @@ All of it fits an ESP8266: TLS for Telegram with ~12 KB of free heap, history in
 - Home pilot: ECO-LV 3.6 kW, 24 V LiFePO4.
 - Client: Bluesun SPI-10K-UP installation with four freezers.
 
+Both masters in service are dev boards soldered to perfboard:
+
+| Home pilot: D1 Mini + MAX3232, running since 26 Nov 2026 | Client: ESP32-S3 dev board reading the inverter over USB |
+|---|---|
+| ![D1 Mini master on perfboard](/assets/img/loadpilot/home-d1mini-top.jpg) | ![ESP32-S3 master on perfboard](/assets/img/loadpilot/client-esp32s3-top.jpg) |
+
 ## The board: LP-H1
 
-The client's unit runs on a dev board soldered to perfboard. For everyone else there is **LP-H1**, one board meant to fit several inverter models:
+For everyone else there is **LP-H1**, one board meant to fit several inverter models:
 
 - ESP32-S3 module, 5 V from USB-C.
 - One RJ45 for RS232 or RS485. A matrix of solder jumpers maps each RJ45 contact to the signal your inverter uses; pin 4, which carries 12 V on some inverters, is never connected.
