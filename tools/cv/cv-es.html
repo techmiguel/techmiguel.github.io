@@ -69,9 +69,9 @@
 <div class="job">
   <div class="job-head"><b>Ingeniero de sistemas embebidos — autónomo</b><span>2022 – actualidad</span></div>
   <ul>
-    <li><b>Entregué LoadPilot en la instalación solar de un cliente</b> (2026): cuatro cargas controladas por relé que se racionan solas durante un corte de red. Probado antes en casa, donde estima la carga de la batería porque el inversor marca 100 % con un 40 % real.</li>
+    <li><b>Entregué LoadPilot en la instalación solar de un cliente</b> (2026): cuatro cargas controladas por relé que se racionan solas durante un corte de red. En casa estima la carga de la batería: el inversor marca 100 % con un 40 % real. Release v0.4.3; placa LP-H1 verificada con kicad-verify.</li>
     <li><b>Diseñé un relé de red</b> (2026), 110–120 VAC / 10 A; la v3.1 se fabricó con montaje completo en JLCPCB y las placas llegaron bien montadas; la v3.2 añade medida de corriente y de red para un compresor. Revisado en público antes del primer pedido: dos de los catorce comentarios (ranura de aislamiento fresada y más cobre en lugar de refuerzo con estaño) cambiaron la siguiente revisión.</li>
-    <li><b>Construí un conmutador de transferencia automática para un banco de congeladores</b> (2022–2023): 110 VAC, 240 s de tiempo muerto, relé de 25 A y lista de materiales de 22,6 $ por unidad.</li>
+    <li><b>Construí un conmutador de transferencia automática para un banco de congeladores</b> (2022–2023): 110 VAC, 240 s de tiempo muerto, relé de 25 A, materiales a 22,6 $ por unidad.</li>
     <li><b>Preparé el paquete de verificación antes de fabricar</b> la placa del relé, mi primer pedido con montaje: DRC/ERC, distancias de aislamiento medidas sobre el plot, ruta de potencia dimensionada con IPC-2221 y comportamiento del reset.</li>
   </ul>
 </div>
@@ -110,7 +110,7 @@
 </div>
 
 <div class="item">
-  <h3>kicad-verify <span>— filtro de verificación para placas KiCad · 2026</span></h3>
+  <h3>kicad-verify <span>— filtro de verificación para placas KiCad, publicado en PyPI · 2026</span></h3>
   <ul>
     <li>Detecta <b>21 de 23 defectos sembrados</b> en una placa que se fabricó de verdad, mientras la placa sin modificar pasa, porque cada requisito tiene fuente, método y uno de cuatro veredictos, incluido NOT_VERIFIABLE.</li>
     <li>Hice que la comprobación rápida tarde unos 4 segundos leyendo directamente los archivos de la placa y dejando ERC/DRC para la pasada completa.</li>
