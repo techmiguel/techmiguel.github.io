@@ -69,7 +69,7 @@
 <div class="job">
   <div class="job-head"><b>Independent embedded engineer — freelance</b><span>2022 – present</span></div>
   <ul>
-    <li><b>Delivered LoadPilot to a client's solar installation</b> (2026): four relay-controlled loads that ration themselves during a grid outage. Piloted first at home, where it estimates the battery's charge itself because the inverter reads 100 % at about 40 % real.</li>
+    <li><b>Delivered LoadPilot to a client's solar installation</b> (2026): four relay-controlled loads that ration themselves during a grid outage. Piloted at home, where it estimates the battery's charge because the inverter reads 100 % at ~40 % real. Release v0.4.3; LP-H1 board checked with kicad-verify.</li>
     <li><b>Designed a mains relay</b> (2026), 110–120 VAC / 10 A; v3.1 was built fully assembled at JLCPCB and the boards came back correctly assembled; v3.2 adds current and mains sensing for a compressor. The design was reviewed in public before the first order and two of the fourteen comments — a routed isolation slot and copper weight instead of solder reinforcement — changed the next revision.</li>
     <li><b>Built an automatic transfer switch for a freezer bank</b> (2022–2023): 110 VAC, 240 s dead time, 25 A relay, bill of materials costed at $22.6 per unit.</li>
     <li><b>Produced the verification package before fabrication</b> on the relay board, my first assembled order — DRC/ERC, clearances measured on the plot, power path sized with IPC-2221, reset behaviour.</li>
@@ -110,7 +110,7 @@
 </div>
 
 <div class="item">
-  <h3>kicad-verify <span>— verification gate for KiCad boards · 2026</span></h3>
+  <h3>kicad-verify <span>— verification gate for KiCad boards, published on PyPI · 2026</span></h3>
   <ul>
     <li>Caught <b>21 of 23 seeded defects</b> in a board that was actually fabricated, while the unmodified board passes — by giving every requirement a source, a method and one of four verdicts, including NOT_VERIFIABLE.</li>
     <li>Made the fast check run in about 4 seconds, by parsing the board files directly and leaving ERC/DRC to the full run.</li>
