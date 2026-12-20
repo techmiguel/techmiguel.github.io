@@ -4,7 +4,7 @@ repo: gesture-recognition
 order: 6
 related: neo
 year: 2026
-description: "End-to-end embedded AI: IMU gesture recognition on an ESP32-S3, from data capture and training to on-device inference. 98.5 % test accuracy with a fixed sensor mount."
+description: "End-to-end embedded AI: IMU gesture recognition on an ESP32-S3, from data capture and training to on-device inference. 98.0 % test accuracy on a time-block split with no shared samples, fixed sensor mount."
 tags: [TinyML, IMU, TFLite Micro, ESP32-S3]
 image: https://raw.githubusercontent.com/techmiguel/gesture-recognition/main/server_python_capture_data/training_results.png
 ---
@@ -31,6 +31,6 @@ Two Conv1D blocks (~110 K parameters) on 1-second windows of 6-axis data. Conv1D
 
 ## Results
 
-**98.5 %** on 201 held-out samples. All three errors are between *up* and *down*; left, right and rest are perfectly separated.
+**98.0 % ± 0.4 %** over 5 training seeds on a time-block test split: the last 20 % of each gesture's captures (198 windows), with every window that shares an IMU sample with training removed. The original random split gave 98.5 % (198/201), but there overlapping windows could land on both sides. Errors are between *up* and *down*, plus 4 of 990 predictions of *right*; left and rest are never confused.
 
 The model was trained and evaluated with the IMU in one fixed mount. Behaviour in other orientations has not been tested.
