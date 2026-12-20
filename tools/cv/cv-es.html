@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Miguel Angel González Muñoz — Ingeniero de sistemas embebidos e IA en el borde</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font: 8.3pt/1.31 "Calibri", "Segoe UI", Arial, sans-serif;
+    color: #16181d;
+    background: #fff;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+  }
+  a { color: #0b5f6e; text-decoration: none; }
+
+  header { border-bottom: 1.3pt solid #16181d; padding-bottom: 5pt; margin-bottom: 8pt; }
+  h1 { margin: 0; font-size: 20pt; letter-spacing: -.01em; line-height: 1; }
+  .role { margin: 3pt 0 0; font-size: 9.6pt; color: #0b5f6e; }
+  .contact { margin: 4pt 0 0; font-size: 8.2pt; color: #3c424d; }
+  .contact a { color: inherit; }
+  .avail { margin: 3pt 0 0; font-size: 8.2pt; color: #16181d; }
+
+  h2 {
+    margin: 5pt 0 1.5pt;
+    font-size: 7.6pt;
+    text-transform: uppercase;
+    color: #0b5f6e;
+    border-bottom: .5pt solid #d7dae0;
+    padding-bottom: 1.5pt;
+  }
+  p { margin: 0 0 3pt; }
+  .lead { font-size: 9pt; color: #2b303a; }
+
+  .job { margin: 0 0 4pt; page-break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; gap: 10pt; }
+  .job-head b { font-size: 9.2pt; }
+  .job-head span { color: #6a7180; font-size: 8.2pt; white-space: nowrap; }
+  .job-sub { color: #6a7180; font-size: 8.2pt; margin: 0 0 1pt; }
+  ul { margin: 1.5pt 0 0; padding-left: 10pt; }
+  li { margin-bottom: .5pt; }
+  li::marker { color: #0b5f6e; }
+
+  .item { margin-bottom: 3.5pt; page-break-inside: avoid; }
+  .item h3 { margin: 0; font-size: 9pt; }
+  .item h3 span { font-weight: 400; color: #6a7180; font-size: 8.2pt; }
+  .item p { margin: 1pt 0 0; }
+
+  .kv { margin: 0; }
+  .kv b { display: inline-block; min-width: 21mm; font-weight: 700; color: #16181d; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Miguel Angel González Muñoz</h1>
+  <p class="role">Ingeniero de sistemas embebidos e IA en el borde — firmware, hardware, inferencia en el dispositivo</p>
+  <p class="contact"><a href="mailto:techmigue@gmail.com">techmigue@gmail.com</a> &nbsp;|&nbsp; <a href="tel:+5354024691">+53 5402 4691</a> &nbsp;|&nbsp; <a href="https://techmiguel.github.io/es/">techmiguel.github.io</a> &nbsp;|&nbsp; <a href="https://github.com/techmiguel">github.com/techmiguel</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/techmigue">linkedin.com/in/techmigue</a></p>
+  <p class="avail">Disponible para puestos de sistemas embebidos — en Sevilla desde marzo de 2027, remoto en la UE. Ciudadano español: sin visado ni patrocinio.</p>
+</header>
+
+<h2>Perfil</h2>
+<p class="lead">Ingeniero de sistemas embebidos que lleva un producto desde el requisito hasta una placa que se entrega: firmware en C/C++ y Rust, hardware en KiCad y redes neuronales lo bastante pequeñas para ejecutarse en el dispositivo. Trabajo con requisitos que tienen fuente: nada se da por verificado sin más, cada cambio se prueba y las medidas se anotan junto a lo que aún no se sabe.</p>
+
+<h2>Experiencia</h2>
+<div class="job">
+  <div class="job-head"><b>Ingeniero de sistemas embebidos — autónomo</b><span>2022 – actualidad</span></div>
+  <ul>
+    <li><b>Entregué LoadPilot en la instalación solar de un cliente</b> (2026): cuatro cargas controladas por relé que se racionan solas durante un corte de red. Probado antes en casa, donde estima la carga de la batería porque el inversor marca 100 % con un 40 % real.</li>
+    <li><b>Diseñé un relé de red</b> (2026), 110–120 VAC / 10 A; la v3.1 se fabricó con montaje completo en JLCPCB y las placas llegaron bien montadas; la v3.2 añade medida de corriente y de red para un compresor. Revisado en público antes del primer pedido: dos de los catorce comentarios (ranura de aislamiento fresada y más cobre en lugar de refuerzo con estaño) cambiaron la siguiente revisión.</li>
+    <li><b>Construí un conmutador de transferencia automática para un banco de congeladores</b> (2022–2023): 110 VAC, 240 s de tiempo muerto, relé de 25 A y lista de materiales de 22,6 $ por unidad.</li>
+    <li><b>Preparé el paquete de verificación antes de fabricar</b> la placa del relé, mi primer pedido con montaje: DRC/ERC, distancias de aislamiento medidas sobre el plot, ruta de potencia dimensionada con IPC-2221 y comportamiento del reset.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><b>Profesor universitario — CUJAE</b><span>2020 – 2026</span></div>
+  <ul>
+    <li>Instructor (2025–26) y profesor en formación (2022–25) de <b>Electrónica Analógica y Circuitos Eléctricos I y II</b> en Telecomunicaciones, Automática y Biomédica; alumno ayudante (2020–22) en Programación, Circuitos, Electrónica Analógica y Física III.</li>
+  </ul>
+</div>
+
+<h2>Proyectos destacados</h2>
+
+<div class="item">
+  <h3>NEO <span>— asistente de voz de código abierto con ESP32-S3 · 2026</span></h3>
+  <ul>
+    <li>Alcancé un <b>95,7 % de acierto en la palabra de activación</b> sobre 302 clips de dos hablantes (71–77 % con otras voces), con 0,32–0,40 s de inferencia, entrenando una CNN int8 de 16 KB y pasando a los kernels ESP-NN; 1,1 s desde el final de la frase hasta la confirmación.</li>
+    <li>Todo el asistente cabe en 8 MB de flash: transcripción, LLM y síntesis de voz van a un servidor local por WebSocket.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>Stillpoint <span>— radar de 60 GHz para contar personas y avisar de caídas, en desarrollo · 2026</span></h3>
+  <ul>
+    <li>Diseñé una ruta de respiración de 0,1–0,6 Hz junto a la cadena Doppler para no perder a quien está quieto, con un presupuesto estimado de ~0,4 M ciclos y 48 KB de RAM; aún sin probar con personas.</li>
+    <li>Metí el clasificador en 16 KB int8 para un único EFR32MG26 sin NPU, con el firmware en C idéntico a la referencia en Python trama a trama; placa de 4 capas de Ø60 mm con el BGA de 0,5 mm en la cara inferior.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>SmartRele <span>— relé de red, 110–120 VAC / 10 A, ESP-12F · 2026</span></h3>
+  <ul>
+    <li>En el banco arrancó un motor de 200 W que pedía 1,2 kW en el arranque (lectura del inversor), seis veces su potencia de régimen, de forma repetida y sin un solo reset del microcontrolador.</li>
+    <li>Añadí protección de compresor en la v3.2: sensor de corriente Hall ACS724, detección de caída de red con EL817 que suelta el relé en menos de 40 ms, snubber RC y ranuras de aislamiento fresadas (3,0 mm de línea de fuga), todo en una cara.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>kicad-verify <span>— filtro de verificación para placas KiCad · 2026</span></h3>
+  <ul>
+    <li>Detecta <b>21 de 23 defectos sembrados</b> en una placa que se fabricó de verdad, mientras la placa sin modificar pasa, porque cada requisito tiene fuente, método y uno de cuatro veredictos, incluido NOT_VERIFIABLE.</li>
+    <li>Hice que la comprobación rápida tarde unos 4 segundos leyendo directamente los archivos de la placa y dejando ERC/DRC para la pasada completa.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>Reconocimiento de gestos <span>— clasificador IMU en un ESP32-S3 · 2026</span></h3>
+  <ul>
+    <li>Alcancé un <b>98,0 % ± 0,4 %</b> en una partición de prueba por bloques de tiempo sin muestras compartidas (IMU con montaje fijo) con dos bloques Conv1D, y mantuve el modelo float32 en 437 KB con un tensor arena de 300 KB en PSRAM.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <h3>SIAC <span>— sistema de monitorización ambiental · 2022</span></h3>
+  <ul>
+    <li>Construí un sistema de 108 $ desde el sensor hasta el panel que funcionó 72 horas y ~4.300 paquetes MQTT sin un fallo, y publiqué el resultado en una revista con revisión por pares.</li>
+  </ul>
+</div>
+
+<h2>Competencias técnicas</h2>
+<p class="kv"><b>Firmware</b> C, C++, Rust (no_std, esp-hal, Embassy), ESP-IDF, PlatformIO, Arduino, FreeRTOS, I2S, I2C, SPI, UART, OTA, bajo consumo</p>
+<p class="kv"><b>Hardware</b> esquema y PCB en KiCad, DRC y DFM, aislamiento de red y líneas de fuga, montaje en JLCPCB, carcasas en FreeCAD, medida con INA219 y analizador lógico</p>
+<p class="kv"><b>IA embebida</b> TensorFlow Lite y TFLite Micro, cuantización int8, kernels ESP-NN, extracción de MFCC, fusión de sensores</p>
+<p class="kv"><b>Software</b> Python, pytest, Git, CI, Modbus RTU, MQTT, WebSockets, JavaScript sin frameworks</p>
+<p class="kv"><b>Método</b> requisitos con fuente, verificación antes de fabricar, regresión en cada cambio, informes que separan lo medido de lo estimado</p>
+
+<h2>Formación y publicaciones</h2>
+<p><b>Ingeniero en Automática, CUJAE, 2022</b> — especialidad en Sistemas Digitales; TFG sobre monitorización ambiental con hardware abierto.</p>
+<p>González Muñoz, M. A. y Cabrera Sarmiento, A. J. (2022). <i>Revista Cubana de Transformación Digital</i> 3(3), 4–17.</p>
+
+<h2>Idiomas</h2>
+<p>Español — nativo &nbsp;|&nbsp; Inglés — competencia profesional</p>
+
+</body>
+</html>
