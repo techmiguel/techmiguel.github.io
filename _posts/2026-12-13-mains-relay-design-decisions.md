@@ -299,6 +299,6 @@ Bench plan before it gets near the food: scope the 3.3 V and 5 V rails, time a m
 
 ---
 
-The hardware is open (CERN-OHL-W v2), and I designed it with Claude Code, with independent review rounds that found real mistakes before I paid for them. If a distance, a calculation or an assumption here is wrong, tell me before I order v3.2.
+The hardware is open (CERN-OHL-W v2), and the design went through independent review rounds that found real mistakes before I paid for them. If a distance, a calculation or an assumption here is wrong, tell me before I order v3.2.
 
 Before this: [what happened when v3.1 came back](/blog/2026/the-board-came-back/).

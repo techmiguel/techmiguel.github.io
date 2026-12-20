@@ -1,0 +1,64 @@
+---
+layout: default
+lang: es
+locale: es_ES
+title: Sobre mí
+description: "Ingeniero de sistemas embebidos. Escribo el firmware, diseño la placa en KiCad y meto el modelo en el chip, y mido las tres cosas en el banco antes de darlas por terminadas."
+permalink: /es/
+---
+<section class="hero">
+  <p class="cv-row"><a class="cv-btn" href="{{ '/cv.pdf' | relative_url }}">Descargar CV <span>PDF · una página</span></a></p>
+  <p class="meta">// Firmware · Hardware en KiCad · IA en el dispositivo</p>
+  <h1>Hardware que piensa<br>en el borde<span class="accent">.</span></h1>
+  <p class="lead">{{ page.description }}</p>
+
+  <div class="status">
+    <span class="status-dot" aria-hidden="true"></span>
+    <div class="status-body">
+      <p class="status-main">Disponible para puestos de firmware y hardware embebido</p>
+      <p class="status-detail">En Sevilla desde marzo de 2027 <span class="sep">·</span> remoto en la UE <span class="sep">·</span> ciudadano español, sin visado ni patrocinio</p>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <h2 class="label">01 / sobre mí</h2>
+  <div class="about">
+    <div class="about-intro">
+      <img class="about-photo" src="{{ '/assets/img/miguel.jpg' | relative_url }}" alt="Miguel Angel González Muñoz en el banco de trabajo, con KiCad abierto en el portátil" width="180" height="180" loading="lazy">
+      <div class="about-text">
+        <p class="about-lead">Soy Migue (Miguel Angel González Muñoz), ingeniero de sistemas embebidos. Trabajo donde se juntan el hardware y los modelos: el firmware del chip, la placa en la que va montado y el modelo pequeño que tiene que caber en 8 MB de flash.</p>
+        <p>Me gradué en Ingeniería en Automática en la CUJAE y publiqué mi trabajo de fin de carrera, un sistema de monitorización ambiental con hardware abierto, en una revista con revisión por pares. Desde entonces he construido cosas que se instalan, no solo que se enseñan: un relé de red, un gestor de cargas solares que funciona en mi casa y en la instalación de un cliente, y un asistente de voz con ESP32 que escucha sin conexión. Lo siguiente en el banco, todavía en diseño: un radar de 60 GHz que vigila una habitación sin cámara.</p>
+      </div>
+    </div>
+    <p>La parte que más disfruto es la del medio, la que no luce: leer una hoja de datos hasta que el pinout tiene sentido, medir en lugar de suponer y dejar una prueba hecha para que el siguiente ingeniero no tenga que adivinar.</p>
+
+    <h3 class="about-sub">Cifras que puedes comprobar <span>— todas medidas y enlazadas a su origen</span></h3>
+    <ul class="about-list about-proof">
+      <li><strong>1,1 s</strong><span>desde que acaba «Hola NEO» hasta que la placa confirma la palabra de activación, mediana · <a href="{{ '/projects/neo/' | relative_url }}">NEO</a></span></li>
+      <li><strong>95,7 %</strong><span>de acierto de la palabra de activación en 302 clips reservados de dos hablantes (71–77 % con otras voces), modelo int8 de 16 KB · <a href="{{ '/projects/neo/' | relative_url }}">NEO</a></span></li>
+      <li><strong>21 / 23</strong><span>defectos sembrados en una PCB bloqueados antes de fabricar · <a href="{{ '/projects/kicad-verify/' | relative_url }}">kicad-verify</a></span></li>
+      <li><strong>810 / 810</strong><span>decisiones de reglas idénticas entre el firmware y su versión para navegador · <a href="{{ '/lab/loadpilot/' | relative_url }}">LoadPilot</a></span></li>
+    </ul>
+
+    <h3 class="about-sub">Con qué trabajo</h3>
+    <ul class="about-list">
+      <li><strong>Firmware</strong><span>ESP32-S3 · ESP8266 · AVR · C/C++ · Rust · FreeRTOS</span></li>
+      <li><strong>Hardware</strong><span>KiCad: esquema, PCB, DRC, montaje en JLCPCB</span></li>
+      <li><strong>IA en el dispositivo</strong><span>TinyML, palabras de activación, sensores con presupuesto de bytes</span></li>
+      <li><strong>Verificación</strong><span>Filtros de diseño, especificaciones medidas, registros de banco</span></li>
+    </ul>
+
+    <p class="about-history"><strong>2020 – 2026 · enseñar y construir.</strong> Empecé a dar clase en la CUJAE en 2020 como alumno ayudante (Programación, Circuitos Eléctricos, Electrónica Analógica y Física III). Al graduarme en 2022 me quedé como profesor en formación y en 2025 pasé a Instructor, impartiendo Electrónica Analógica y Circuitos Eléctricos a estudiantes de Telecomunicaciones, Automática y Biomédica. Explicar la teoría cada semana la mantenía fresca; el banco la mantenía honesta. Fuera de clase construí un conmutador de transferencia automática para un banco de congeladores, un relé de red diseñado, verificado y fabricado, LoadPilot, que hoy funciona en la instalación solar de un cliente, y un radar de 60 GHz que sigue en desarrollo. La primera placa que mandé a fabricar se revisó en público antes de pedirla: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7515525883332440065/">catorce comentarios</a>, dos de los cuales cambiaron la siguiente revisión.</p>
+
+    <p class="about-aero">Todavía no he escrito un artefacto DO-178C ni un registro de desviaciones MISRA, y no voy a decir lo contrario. Mi trabajo ya tiene esa forma: cada requisito lleva su fuente, nada se da por verificado sin más, cada cambio se prueba y cada medida se anota junto a lo que aún no se sabe. Los equipos de sistemas críticos llaman a esa disciplina <b>V&amp;V</b> (verificación y validación).</p>
+
+    <p class="about-contact">
+      ¿Buscas a alguien para firmware, hardware o IA embebida? Escríbeme a
+      <a class="about-mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      — respondo más rápido que una palabra de activación.
+    </p>
+
+    <p class="meta">// Los proyectos, el laboratorio y el blog están en inglés: <a href="{{ '/#projects' | relative_url }}">ver proyectos</a> · <a href="{{ '/blog/' | relative_url }}">blog</a></p>
+  </div>
+</section>
