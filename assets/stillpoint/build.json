@@ -1,0 +1,7 @@
+{
+  "stillpoint_commit": "5d2341d",
+  "firmware_dirty": false,
+  "sources": ["rf_fft.c", "dsp.c", "tracker.c", "nn.c", "decision.c", "features_pack.c", "app.c"],
+  "wasm_bytes": 77047,
+  "wasm_sha256": "ca5dc863781fc2a1b33d67b6b685d152c7dc6ef8a29f183ab5728488254b22eb"
+}
