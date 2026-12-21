@@ -3,7 +3,7 @@
 Personal portfolio and blog. Plain Jekyll on GitHub Pages: no local build needed.
 
 - **Posts:** `tools/dist/BlogEditor.exe`, or by hand in `_posts/YYYY-MM-DD-title.md`.
-- **Projects:** one file per project in `_projects/` (front matter: `title`, `repo`, `order`, `year`, `summary`, `tags`, optional `cover`). Page at `/projects/<file-name>/`.
+- **Projects:** one file per project in `_projects/` (front matter: `title`, `repo`, `order`, `year`, `description`, `tags`, optional `image`, `related`). `image` is the cover and the share image; `cover: false` keeps it as the share image only. Page at `/projects/<file-name>/`.
 - **Style:** `assets/css/style.css` (colors in `:root`).
 
 ## Blog editor
