@@ -4,7 +4,7 @@ repo: stillpoint
 order: 4
 related: kicad-verify
 year: 2026
-description: A 60 GHz radar ceiling sensor designed to count people, read their posture, find someone lying still by their breathing and report falls, with no camera and no cloud. Open-hardware design, complete but not yet built.
+description: A 60 GHz radar ceiling sensor designed to count people, read their posture, find someone lying still by their breathing and report falls, with no camera and no cloud. Open-hardware design, complete but not fabricated (yet).
 tags: [60 GHz radar, Matter, KiCad, C]
 image: /assets/img/stillpoint/og.jpg
 cover: false
@@ -12,7 +12,7 @@ cover: false
 
 <div class="sp-state">
   <span class="sp-state-dot" aria-hidden="true"></span>
-  <p><strong>Design complete, not built.</strong> The board, enclosure, firmware and model are finished and checked in CI. No board has been made and nothing has been measured with people, so every figure on this page comes from the design, the simulator or the linker. <a href="https://github.com/techmiguel/stillpoint/blob/main/docs/status.md">What is verified and what is not</a>.</p>
+  <p><strong>Design complete, not fabricated (yet).</strong> The board, enclosure, firmware and model are finished and checked in CI. No board has been fabricated yet and nothing has been measured with people, so every figure on this page comes from the design, the simulator or the linker. <a href="https://github.com/techmiguel/stillpoint/blob/main/docs/status.md">What is verified and what is not</a>.</p>
 </div>
 
 <p class="sp-claim">It sees the room.<br><span>It never sees you.</span></p>
@@ -268,7 +268,7 @@ Nothing on this page has met a real room yet. What has been checked is checked a
   <div class="sp-col is-no">
     <h3>Not tested yet</h3>
     <ul>
-      <li>No board built, no radar connected.</li>
+      <li>No board fabricated yet, no radar connected.</li>
       <li>No Matter build and no commissioning.</li>
       <li>No real radar data and no people, so no detection, posture or fall figure exists for the product.</li>
     </ul>
