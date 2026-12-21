@@ -146,6 +146,8 @@ Ten times a second the radar sends 32 short chirps from 60.0 to 61.25 GHz and li
 
 The whole chain is portable C. It is estimated at about 1.5 million cycles per frame, around 20 % of the microcontroller, a figure still to be measured on the chip.
 
+You can run it: [the Stillpoint lab](/lab/stillpoint/) compiles this firmware to WebAssembly and feeds it simulated rooms in your browser, where you can walk, sit or fall and see what it reports.
+
 ## The board
 
 <div class="sp-boards">
@@ -304,6 +306,7 @@ The order matters: the board is ordered only after the processing chain works on
 </ol>
 
 <div class="sp-links">
+  <a href="/lab/stillpoint/"><strong>Lab: the firmware in your browser</strong><span>The real chain on simulated rooms: walk, sit or fall and see what it reports</span></a>
   <a href="https://github.com/techmiguel/stillpoint/releases/tag/v1.0.0-design"><strong>Release v1.0.0-design</strong><span>Gerber, BOM, pick-and-place, schematic, STEP and print files</span></a>
   <a href="https://github.com/techmiguel/stillpoint/blob/main/docs/status.md"><strong>Status and risks</strong><span>What is verified, what is estimated, 12 open risks, the six steps</span></a>
   <a href="https://github.com/techmiguel/stillpoint#reproduce-the-results"><strong>Reproduce the results</strong><span>Every figure and file comes from a script in the repository</span></a>

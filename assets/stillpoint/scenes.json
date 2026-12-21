@@ -1,0 +1,554 @@
+{
+ "stillpoint_commit": "5d2341d",
+ "scenes": [
+  {
+   "name": "fall",
+   "source": "ml/eval_events.py: fall, test subject S10, test room R3",
+   "duration_s": 30.0,
+   "seed": 99,
+   "noise_std": 0.002,
+   "room": {
+    "mount_h": 2.8,
+    "x_min": -2.0,
+    "x_max": 2.0,
+    "y_min": -2.0,
+    "y_max": 2.0,
+    "exits": [
+     [
+      1.6,
+      2.0,
+      -0.5,
+      0.5
+     ]
+    ],
+    "exclusions": []
+   },
+   "people": [
+    {
+     "keys": [
+      [
+       0,
+       1.8,
+       0,
+       "standing"
+      ],
+      [
+       3,
+       0.4,
+       -0.4,
+       "standing"
+      ],
+      [
+       5,
+       0.4,
+       -0.4,
+       "standing"
+      ],
+      [
+       5.8,
+       0.4,
+       -0.4,
+       "lying",
+       0.8
+      ],
+      [
+       30,
+       0.4,
+       -0.4,
+       "lying"
+      ]
+     ],
+     "height": 1.64,
+     "breath_hz": 0.35,
+     "breath_amp": 0.003,
+     "rcs": 0.9,
+     "transition_s": 1.5,
+     "fall_times": [
+      5.0
+     ]
+    }
+   ],
+   "fans": [],
+   "clutter": [
+    [
+     1.5,
+     -1.5,
+     0.7,
+     4
+    ],
+    [
+     -1.5,
+     1.5,
+     0.4,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2
+    ]
+   ],
+   "mirror_wall_x": null
+  },
+  {
+   "name": "bed",
+   "source": "ml/eval_events.py: bed, test subject S10, test room R3",
+   "duration_s": 30.0,
+   "seed": 100,
+   "noise_std": 0.002,
+   "room": {
+    "mount_h": 2.8,
+    "x_min": -2.0,
+    "x_max": 2.0,
+    "y_min": -2.0,
+    "y_max": 2.0,
+    "exits": [
+     [
+      1.6,
+      2.0,
+      -0.5,
+      0.5
+     ]
+    ],
+    "exclusions": []
+   },
+   "people": [
+    {
+     "keys": [
+      [
+       0,
+       1.8,
+       0,
+       "standing"
+      ],
+      [
+       3,
+       0.4,
+       -0.4,
+       "standing"
+      ],
+      [
+       5,
+       0.4,
+       -0.4,
+       "standing"
+      ],
+      [
+       7,
+       0.4,
+       -0.4,
+       "sitting",
+       1.5
+      ],
+      [
+       9.5,
+       0.4,
+       -0.4,
+       "lying_bed",
+       2.0
+      ],
+      [
+       30,
+       0.4,
+       -0.4,
+       "lying_bed"
+      ]
+     ],
+     "height": 1.64,
+     "breath_hz": 0.35,
+     "breath_amp": 0.003,
+     "rcs": 0.9,
+     "transition_s": 1.5,
+     "fall_times": []
+    }
+   ],
+   "fans": [],
+   "clutter": [
+    [
+     1.5,
+     -1.5,
+     0.7,
+     4
+    ],
+    [
+     -1.5,
+     1.5,
+     0.4,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2
+    ]
+   ],
+   "mirror_wall_x": null
+  },
+  {
+   "name": "crouch",
+   "source": "ml/eval_events.py: crouch, test subject S10, test room R3",
+   "duration_s": 30.0,
+   "seed": 101,
+   "noise_std": 0.002,
+   "room": {
+    "mount_h": 2.8,
+    "x_min": -2.0,
+    "x_max": 2.0,
+    "y_min": -2.0,
+    "y_max": 2.0,
+    "exits": [
+     [
+      1.6,
+      2.0,
+      -0.5,
+      0.5
+     ]
+    ],
+    "exclusions": []
+   },
+   "people": [
+    {
+     "keys": [
+      [
+       0,
+       1.8,
+       0,
+       "standing"
+      ],
+      [
+       3,
+       0.4,
+       -0.4,
+       "standing"
+      ],
+      [
+       5,
+       0.4,
+       -0.4,
+       "standing"
+      ],
+      [
+       5.8,
+       0.4,
+       -0.4,
+       "sitting",
+       0.8
+      ],
+      [
+       7,
+       0.4,
+       -0.4,
+       "sitting"
+      ],
+      [
+       7.8,
+       0.4,
+       -0.4,
+       "standing",
+       0.8
+      ],
+      [
+       12,
+       -1.0,
+       1.0,
+       "standing"
+      ],
+      [
+       30,
+       -1.0,
+       1.0,
+       "standing"
+      ]
+     ],
+     "height": 1.64,
+     "breath_hz": 0.35,
+     "breath_amp": 0.003,
+     "rcs": 0.9,
+     "transition_s": 1.5,
+     "fall_times": []
+    }
+   ],
+   "fans": [],
+   "clutter": [
+    [
+     1.5,
+     -1.5,
+     0.7,
+     4
+    ],
+    [
+     -1.5,
+     1.5,
+     0.4,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2
+    ]
+   ],
+   "mirror_wall_x": null
+  },
+  {
+   "name": "occlusion",
+   "source": "ml/radarref/scenarios.py: occlusion()",
+   "duration_s": 70.0,
+   "seed": 1,
+   "noise_std": 0.002,
+   "room": {
+    "mount_h": 2.6,
+    "x_min": -2.0,
+    "x_max": 2.0,
+    "y_min": -2.0,
+    "y_max": 2.0,
+    "exits": [
+     [
+      1.6,
+      2.0,
+      -0.5,
+      0.5
+     ]
+    ],
+    "exclusions": []
+   },
+   "people": [
+    {
+     "keys": [
+      [
+       0,
+       0.7,
+       0.0,
+       "sitting"
+      ],
+      [
+       90,
+       0.7,
+       0.0,
+       "sitting"
+      ]
+     ],
+     "height": 1.75,
+     "breath_hz": 0.22,
+     "breath_amp": 0.003,
+     "rcs": 1.0,
+     "transition_s": 1.5,
+     "fall_times": []
+    },
+    {
+     "keys": [
+      [
+       0,
+       3.5,
+       0,
+       "standing"
+      ],
+      [
+       20,
+       3.5,
+       0,
+       "standing"
+      ],
+      [
+       21,
+       1.9,
+       0,
+       "standing"
+      ],
+      [
+       24,
+       0.35,
+       0,
+       "standing"
+      ],
+      [
+       36,
+       0.35,
+       0,
+       "standing"
+      ],
+      [
+       39,
+       1.9,
+       0,
+       "standing"
+      ],
+      [
+       40,
+       3.5,
+       0,
+       "standing"
+      ],
+      [
+       90,
+       3.5,
+       0,
+       "standing"
+      ]
+     ],
+     "height": 1.75,
+     "breath_hz": 0.3,
+     "breath_amp": 0.003,
+     "rcs": 1.0,
+     "transition_s": 1.5,
+     "fall_times": []
+    }
+   ],
+   "fans": [],
+   "clutter": [
+    [
+     -1.5,
+     1.2,
+     0.75,
+     4.0
+    ],
+    [
+     1.2,
+     -1.4,
+     0.45,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     2.0
+    ]
+   ],
+   "mirror_wall_x": null
+  },
+  {
+   "name": "fan_empty",
+   "source": "ml/radarref/scenarios.py: fan_empty()",
+   "duration_s": 40.0,
+   "seed": 2,
+   "noise_std": 0.002,
+   "room": {
+    "mount_h": 2.6,
+    "x_min": -2.0,
+    "x_max": 2.0,
+    "y_min": -2.0,
+    "y_max": 2.0,
+    "exits": [
+     [
+      1.6,
+      2.0,
+      -0.5,
+      0.5
+     ]
+    ],
+    "exclusions": []
+   },
+   "people": [],
+   "fans": [
+    {
+     "x": -1.2,
+     "y": 0.8,
+     "z": 1.1,
+     "radius": 0.18,
+     "rps": 4.0,
+     "rcs": 0.6
+    }
+   ],
+   "clutter": [
+    [
+     -1.5,
+     1.2,
+     0.75,
+     4.0
+    ],
+    [
+     1.2,
+     -1.4,
+     0.45,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     2.0
+    ]
+   ],
+   "mirror_wall_x": null
+  },
+  {
+   "name": "mirror",
+   "source": "ml/radarref/scenarios.py: mirror()",
+   "duration_s": 16.0,
+   "seed": 3,
+   "noise_std": 0.002,
+   "room": {
+    "mount_h": 2.6,
+    "x_min": -2.0,
+    "x_max": 2.0,
+    "y_min": -2.0,
+    "y_max": 2.0,
+    "exits": [
+     [
+      1.6,
+      2.0,
+      -0.5,
+      0.5
+     ]
+    ],
+    "exclusions": []
+   },
+   "people": [
+    {
+     "keys": [
+      [
+       0,
+       -1.5,
+       -1.0,
+       "standing"
+      ],
+      [
+       8,
+       1.4,
+       -1.0,
+       "standing"
+      ],
+      [
+       16,
+       -1.5,
+       1.0,
+       "standing"
+      ]
+     ],
+     "height": 1.75,
+     "breath_hz": 0.25,
+     "breath_amp": 0.003,
+     "rcs": 1.0,
+     "transition_s": 1.5,
+     "fall_times": []
+    }
+   ],
+   "fans": [],
+   "clutter": [
+    [
+     -1.5,
+     1.2,
+     0.75,
+     4.0
+    ],
+    [
+     1.2,
+     -1.4,
+     0.45,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     2.0
+    ]
+   ],
+   "mirror_wall_x": 2.0
+  }
+ ]
+}

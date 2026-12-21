@@ -11,6 +11,11 @@ description: Small interactive experiments — the real model, the real measurem
 Interactive pieces built from the projects rather than about them: the same model, the same measurements, running in the browser.
 
 <div class="grid" style="margin-top:32px">
+  <a class="card" href="{{ '/lab/stillpoint/' | relative_url }}">
+    <div class="card-head"><h3>A fall, in radio echoes</h3><span class="meta">2026</span></div>
+    <p>Stillpoint's firmware compiled to WebAssembly and fed by its own radar simulator. Walk, sit or fall in a room and see what it reports. Simulated radar: the board is not fabricated (yet).</p>
+    <p class="tags">60 GHz radar · WebAssembly · TinyML</p>
+  </a>
   <a class="card" href="{{ '/lab/relay/' | relative_url }}">
     <div class="card-head"><h3>What my mains relay measures</h3><span class="meta">2026</span></div>
     <p>The relay's start-up sequence and what its current sensor and mains detector report. Design values from datasheets and firmware, not yet measurements.</p>

@@ -1,0 +1,83 @@
+{%- assign v = site.time | date: '%s' -%}
+<figure class="ww sl" id="stillpoint-lab"
+  data-worker="{{ '/assets/js/stillpoint-worker.js' | relative_url }}?v={{ v }}"
+  data-sim="{{ '/assets/js/stillpoint-sim.js' | relative_url }}?v={{ v }}"
+  data-chain="{{ '/assets/js/stillpoint-chain.js' | relative_url }}?v={{ v }}"
+  data-wasm="{{ '/assets/stillpoint/chain.wasm' | relative_url }}?v={{ v }}"
+  data-scenes="{{ '/assets/stillpoint/scenes.json' | relative_url }}?v={{ v }}"
+  data-build="{{ '/assets/stillpoint/build.json' | relative_url }}?v={{ v }}">
+  <div class="ww-head">
+    <p class="ww-title">// stillpoint · the firmware, in this tab</p>
+    <p class="ww-status is-loading js-sl-status" role="status"><span class="dot"></span><span class="js-sl-status-text">loading the firmware</span></p>
+  </div>
+
+  <div class="sl-scenes js-sl-scenes" role="group" aria-label="Scene"></div>
+  <p class="sl-brief js-sl-brief">&nbsp;</p>
+
+  <div class="sl-main">
+    <div class="sl-roomwrap">
+      <canvas class="sl-room js-sl-room" tabindex="0" role="img" aria-label="The room seen from the ceiling sensor: the simulated people in grey, the radar detections as dots and the firmware's tracks as rings"></canvas>
+      <div class="sl-live js-sl-live" hidden>
+        <div class="sl-who js-sl-who" role="group" aria-label="Person to control"></div>
+        <div class="sl-acts">
+          <button type="button" class="ww-btn" data-act="sit">sit</button>
+          <button type="button" class="ww-btn" data-act="lie">lie down</button>
+          <button type="button" class="ww-btn sl-btn-fall" data-act="fall">fall</button>
+          <button type="button" class="ww-btn" data-act="stand">stand up</button>
+          <button type="button" class="ww-btn" data-act="leave">leave</button>
+        </div>
+        <div class="sl-acts">
+          <button type="button" class="ww-btn" data-act="add">+ person</button>
+          <button type="button" class="ww-btn" data-act="fan" aria-pressed="false">fan</button>
+          <button type="button" class="ww-btn" data-act="mirror" aria-pressed="false">mirror</button>
+        </div>
+        <p class="sl-hint">Tap the floor to walk there. With the room focused, the arrow keys move the person.</p>
+      </div>
+    </div>
+
+    <div class="sl-side">
+      <div class="sl-matter">
+        <p class="sl-k">What a Matter controller would read</p>
+        <dl class="js-sl-matter">
+          <dt>Occupancy</dt><dd data-m="occ">—</dd>
+          <dt>People</dt><dd data-m="count">—</dd>
+          <dt>Fall alert</dt><dd data-m="alarm">—</dd>
+          <dt>Uncertain</dt><dd data-m="unc">—</dd>
+          <dt>Fall state</dt><dd data-m="fall">—</dd>
+        </dl>
+      </div>
+      <ul class="sl-people js-sl-people" aria-label="People the firmware reports"></ul>
+    </div>
+  </div>
+
+  <div class="sl-transport">
+    <button type="button" class="ww-btn ww-btn-main js-sl-play" disabled>▶ play</button>
+    <button type="button" class="ww-btn js-sl-restart" disabled>↺ restart</button>
+    <button type="button" class="ww-btn js-sl-speed" disabled title="Playback speed">speed 1×</button>
+    <span class="sl-clock js-sl-clock">0.0 s</span>
+  </div>
+  <div class="sl-tl">
+    <canvas class="sl-timeline js-sl-timeline" role="img" aria-label="Timeline of the scene: people in the room and people reported, fall state and posture"></canvas>
+    <input class="sl-scrub js-sl-scrub" type="range" min="0" max="0" value="0" step="1" aria-label="Time in the scene">
+  </div>
+  <ol class="sl-log js-sl-log" aria-label="What the firmware reported, in order"></ol>
+
+  <div class="sl-lower">
+    <div class="sl-rdwrap">
+      <p class="sl-k">Range–Doppler map, this frame</p>
+      <canvas class="sl-rd js-sl-rd" role="img" aria-label="Range-Doppler map computed by the firmware for the current frame, with its detections"></canvas>
+      <p class="sl-cap">Distance across, radial speed up and down. The middle row is everything that does not move: it is left out of detection and feeds the breathing path instead.</p>
+    </div>
+    <div class="sl-recwrap">
+      <p class="sl-k">The 66-byte record, <span class="js-sl-recwho">—</span></p>
+      <div class="sl-rec js-sl-rec" role="group" aria-label="Bytes of the contract record"></div>
+      <p class="sl-reckey"><span class="sl-b-h">header</span> <span class="sl-b-t">frame, time</span> <span class="sl-b-f">24 fields</span> <span class="sl-b-c">CRC</span></p>
+      <dl class="sl-recfields js-sl-recfields"></dl>
+    </div>
+  </div>
+
+  <p class="ww-stats js-sl-stats">&nbsp;</p>
+  <noscript><p class="sl-cap">This lab runs the firmware in your browser and needs JavaScript and WebAssembly.</p></noscript>
+</figure>
+
+<script src="{{ '/assets/js/stillpoint-lab.js' | relative_url }}?v={{ v }}" defer></script>
