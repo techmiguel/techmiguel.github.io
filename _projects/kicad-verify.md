@@ -41,6 +41,15 @@ Gate fab: BLOCKED by 4
 
 Defects seeded into a board that was actually fabricated ([SmartRele](/projects/smartrele/)): **21 of 23 block the fab gate**, and the unmodified board passes. The two that slip through are named in `docs/RESULTS.md`, and the built-in fab profiles still ship marked `confirmed: false`.
 
-On a new design, the [LoadPilot LP-H1](/projects/loadpilot/) board (not fabricated yet), the independent reviewer found **four real defects before ordering**: a back-feed path into the regulator, two missing TVS diodes and a missing 1 µF capacitor that the RS232 chip's ESD rating depends on. Without the parts' datasheets it could not confirm any of its six requirements. With 13 datasheets it passed four of them. Its evidence quotes were re-checked against the cited files, and the code discarded the ones it could not find. Figures and costs are in `docs/RESULTS.md`.
+On a new design, the [LoadPilot LP-H1](/projects/loadpilot/) board, not fabricated (yet), the independent reviewer found **four real defects before ordering**: a back-feed path into the regulator, two missing TVS diodes and a missing 1 µF capacitor that the RS232 chip's ESD rating depends on. Without the parts' datasheets it could not confirm any of its six requirements. With 13 datasheets it passed four of them. Its evidence quotes were re-checked against the cited files, and the code discarded the ones it could not find. Figures and costs are in `docs/RESULTS.md`.
+
+It has since run on four more boards that are not fabricated (yet): [NEO](/projects/neo/) Lite and Compact, [barnowl](/projects/barnowl/)'s low-power board and a machine-monitoring sensor module. Each run is in `docs/RESULTS.md`, with which findings were real defects on the board and which were false positives or gaps in the tool.
+
+## Version 0.9.0
+
+- **`diff REV_A REV_B`** reports what a change introduced, resolved or moved, finding by finding.
+- **`agent-review`** has an agent classify every finding as a real defect, noise, intended design or one for a human, each backed by quotes the code re-checks. With `--fix` it applies the proven fixes to a copy, re-runs the full verifier on it, and discards the copy if anything new appears.
+- **`bench`** runs a folder of boards against hand-confirmed verdicts and reports recall, known noise and unlabelled findings, so every change to the tool is judged against them.
+- New checks: controlled impedance from the board's own stackup, silkscreen left on pads, and an audit of the project's own ERC and DRC settings.
 
 > No tool can prove a board works. VERIFIED means "no defect of this kind, within this coverage".

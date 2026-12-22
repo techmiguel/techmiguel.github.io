@@ -15,20 +15,29 @@ The fabricated board, v3.1, is a 66.5 × 49 mm, two-layer board that switches a 
 
 The boards came back correctly assembled, and on the bench it started a 200 W motor (1.2 kW at start, read on the inverter feeding the bench; v3.2 will measure it on the board) again and again without a reset.
 
-**v3.2** is the next revision, designed for a refrigerator compressor and not manufactured yet ([every decision, explained](/blog/2026/mains-relay-design-decisions/), [branch `v3.2-fridge`](https://github.com/techmiguel/smartRele/tree/v3.2-fridge)):
+**v3.2** is the next revision, designed for a refrigerator compressor. It is now the design on the repository's `main` branch, verified in KiCad and not fabricated (yet) ([every decision, explained](/blog/2026/mains-relay-design-decisions/), [repository](https://github.com/techmiguel/smartRele)):
 
 - **Load current:** an ACS724 Hall sensor (0.85 mΩ primary, 60 A continuous) in series with the line, read as RMS every 2.3 s.
-- **Mains loss:** an EL817 optocoupler pulses once per half-cycle; with no pulse for 40 ms the firmware drops the relay and restarts the 5 min start-up delay.
+- **Mains loss:** an EL817 optocoupler pulses once per half-cycle; after 40 ms without a pulse, checked every 10 ms, the firmware opens the relay within 50 ms and restarts the 5 min start-up delay.
 - **RC snubber across the load** (100 Ω + 100 nF X2), so the compressor's inductive current does not arc the contact when it opens.
 - **Routed isolation slots** between relay input and output: 3.0 mm creepage, enforced by a DRC rule.
-- **One-sided assembly:** every part on the top side, on a 66.5 × 63.5 mm board. DRC 0 errors with schematic parity; low-voltage pours at least 4.50 mm from mains copper.
+- **One-sided assembly:** every part on the top side, on a 66.5 × 63.5 mm board. DRC 0 errors with schematic parity; mains copper at least 4.50 mm from low-voltage pours and 5.77 mm from low-voltage pads and tracks.
 - **Compressor guard in firmware:** 5 min minimum off time, at most 6 starts per hour; a start is delayed, never lost.
 
 ![SmartRele v3.2, top side](/assets/img/posts/relay-v32/v32-pcb-top.png)
 
+## 230 VAC versions
+
+Two 230 VAC 50 Hz variants of v3.2 live in the repository as separate KiCad projects. Both are design only: not fabricated (yet), not tested and not certified.
+
+- **[`eu-230v/`](https://github.com/techmiguel/smartRele/tree/main/eu-230v):** a 300 VAC varistor, three 47 kΩ resistors in series to feed the mains sensor, 5 mm clearance and creepage between mains and low voltage, and 2.5 mm between line and neutral. It keeps the HLK-PM01, which is specified for only 2500 VAC input to output, so this one is not ready to order.
+- **[`eu-230v-irm03/`](https://github.com/techmiguel/smartRele/tree/main/eu-230v-irm03):** the same board with a Mean Well IRM-03-5 supply, type-approved by TÜV Rheinland to EN 62368-1, with 4.2 kVAC input to output. Fabrication files are ready; a question to Mean Well on one pin, the fab's placement preview and a bench check of the output capacitor are still open.
+
+Both pass ERC, DRC and the [kicad-verify](/projects/kicad-verify/) fab gate. A CE marking checklist, with the conflicts it found, is in [`eu-230v/COMPLIANCE.md`](https://github.com/techmiguel/smartRele/blob/main/eu-230v/COMPLIANCE.md).
+
 ## Design highlights
 
-- **Strict mains / low-voltage zoning**, enforced by custom design rules: 4 mm between zones, 2 mm between mains nets. Measured minimum: 4.35 mm.
+- **Strict mains / low-voltage zoning**, enforced by custom design rules: 4 mm between zones, 2 mm between mains nets.
 - **Antenna keep-out that means it:** the ESP-12F antenna overhangs a cut-out, with no copper and no FR-4 below it.
 - **Duplicated power path** on both copper layers, sized for 10 A with ~12 °C rise (IPC-2221).
 - **Robust start-up:** RC delay on EN/RST and the relay held open during reset.
@@ -45,6 +54,8 @@ A parametric FreeCAD enclosure, checked for zero interference against the assemb
 ## Firmware
 
 A web page and a JSON REST API: manual control, timers, on/off cycles and up to 16 weekly schedules synchronised over NTP, with OTA updates. Tasmota and ESPHome also run on it.
+
+The firmware on `main` is 1.6.4. On a v3.2 board it also runs the mains-loss cut-off, the compressor guard and the load-current reading, with apparent power at a nominal 120 V or 230 V chosen on the settings page (no voltage is measured). It has not been tested on a board yet.
 
 ## Verification
 

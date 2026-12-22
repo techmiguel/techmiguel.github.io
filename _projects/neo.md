@@ -49,6 +49,6 @@ Every error message is prerecorded in the firmware, so NEO can tell you the serv
 
 ## The board
 
-NEO Lite is a 31 × 43 mm custom PCB, designed in KiCad and ready for assembly.
+NEO Lite is a 31 × 43 mm custom PCB with USB-C, designed in KiCad for assembly at JLCPCB and not fabricated (yet). NEO Compact, a 30 × 51 mm four-layer demonstration design with a battery charger and fuel gauge, has its fabrication files ready and is not fabricated (yet) either.
 
 {% include spin.html slug="neo-lite" caption="NEO Lite, 31 × 43 mm — click to pause, flip to see the back" alt="360 degree view of the NEO Lite board" %}

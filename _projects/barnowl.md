@@ -22,8 +22,17 @@ Four alerts are decided on the chip, each with a condition you can audit:
 
 - **Bare-metal Rust** (`no_std`, no operating system) with esp-hal 0.23 and Embassy. The board is an ESP32 rev 1.0, which esp-hal 1.x no longer supports, so the firmware stays on the last line that runs on this silicon.
 - **History survives a reboot:** every sample goes to a CRC-protected flash journal, and configuration and clock state are recovered on boot. When the network comes back, old samples are served marked `"stale": true`.
-- **Pure logic in its own crate** (`barnowl-core`), with 58 host tests run in CI: CRC and sample packing, the history ring, trends, the Li-ion curve, alert thresholds with hysteresis, and the BME280 and AHT20 maths against their datasheets.
+- **Pure logic in its own crate** (`barnowl-core`: `no_std`, no dependencies, no `unsafe`), with 82 unit tests, 18 property tests and a replayed synthetic day run on the host in CI: CRC and sample packing, the history ring, trends, the Li-ion curve, power modes and alert thresholds with hysteresis, and the BME280 and AHT20 maths against their datasheets.
+- **Releases built by CI from the tag:** a merged image, the ELF and SHA-256 sums. The current firmware is [v0.4.1](https://github.com/techmiguel/barnowl/blob/main/CHANGELOG.md).
+
+## Where it stands on the bench
+
+Tested on the devkit, without the sensor or a cell: boot, OLED, the provisioning access point and DHCP, the API, persisted configuration, deep sleep and the flash journal. Not tested on the board yet: the real AHT20 and BMP280, the cell and its divider, SNTP, autonomy, and every change in 0.4.0 and 0.4.1. The bench test that covers them started on the v0.4.0 image and continues on v0.4.1.
 
 ## What is not measured yet
 
-The battery life is a declared model, not a measurement. With this devkit's 20 mA sleep current the cell lasts about four days, so the README says plainly that three weeks cannot be promised on this board.
+The battery life is a declared model, not a measurement. With this devkit's sleep current, estimated at about 20 mA (its regulator and USB bridge never sleep), the cell lasts about four days, so the README says plainly that three weeks cannot be promised on this board.
+
+## A low-power board
+
+[barnowl-lp](https://github.com/techmiguel/barnowl/tree/main/hardware) is a 60 × 42 mm, two-layer board for the station: ESP32-WROOM-32E, USB-C with LiPo charging, a 2 µA regulator, and the sensors on a corner cut off by slots so the board's heat does not reach them. Its sleep current is estimated from datasheets at 15–17 µA, about three months on the same cell, and the [kicad-verify](/projects/kicad-verify/) fab gate passes. It is a demonstration design, not fabricated (yet): the station is being built on the devkit first, and nothing on this board has been measured.

@@ -25,6 +25,7 @@ A master node reads the inverter over Modbus, estimates the real state of charge
 - **Reads the inverter, never writes to it.** Only Modbus functions `0x03`/`0x04` can be built; anything else is rejected, and a self-test checks it on every boot.
 - **Own SOC estimator:** coulomb counting from the inverter current, corrected with resting voltage, reset at full charge.
 - **Rule engine per relay:** essential loads with rationing, duty cycles, SOC thresholds with hysteresis, critical cut-off, total power limit with staggered switching.
+- **Talks to the relays over ESP-NOW,** with or without a router, every packet authenticated with the relay password; the SmartRele REST API stays as a fallback, and the master can update the relays' firmware over ESP-NOW. After a restart it asks each relay what it is doing first, so a running duty cycle carries on instead of starting over.
 - **Grid-return guarantee:** grid presence confirmed from two independent signals; loads always come back with the grid.
 - **Works without internet.** Local web UI with 7-day history; internet only adds NTP and a Telegram bot.
 
@@ -33,10 +34,11 @@ A master node reads the inverter over Modbus, estimates the real state of charge
 The control core is portable C++ behind swappable interfaces, so the same logic runs against the real inverter, a simulator and host unit tests.
 
 ```
-lib/core/      config, SOC estimator, rules, safety, history (no Arduino)
+lib/core/      config, SOC estimator, rules, safety, history,
+               ESP-NOW relay protocol (no Arduino)
 lib/sim/       simulated inverter and relays
-lib/inverter/  read-only Modbus RTU driver
-lib/relay/     SmartRele HTTP client
+lib/inverter/  read-only Modbus RTU drivers (Sumry, SRNE)
+lib/relay/     SmartRele HTTP client (fallback)
 ```
 
 All of it fits an ESP8266: TLS for Telegram with ~12 KB of free heap, history in flash blocks, boot guard and safe mode.
@@ -93,7 +95,7 @@ Where a second jack would really pay off is RS485 pass-through, so LoadPilot can
 
 ### Verification
 
-**Rev B, ready to order, not built yet.** Before ordering, it went through [kicad-verify](/projects/kicad-verify/): 35 of 43 requirements verified, 0 failed. Its independent review found four real defects that ERC and DRC had passed, and all four are fixed in rev B:
+**Rev B, ready to order, not fabricated (yet).** Before ordering, it went through [kicad-verify](/projects/kicad-verify/): 35 of 43 requirements verified, 0 failed. Its independent review found four real defects that ERC and DRC had passed, and all four are fixed in rev B:
 
 - The flashing header could back-feed the 3.3 V regulator.
 - There was no TVS on the USB-C input.
@@ -108,6 +110,8 @@ LP-H1 is the board for everyone else. The two masters in service today are dev b
 
 - **Home pilot:** a Sumry ECO-LV 3.6 kW on a 24 V LiFePO4 pack. D1 Mini with a MAX3232 on the inverter's RJ45 RS232 port, running since 26 Nov 2026.
 - **Client:** a Bluesun SPI-10K-UP installation with four freezers. ESP32-S3 dev board acting as USB host for the inverter's CH340 bridge.
+
+The latest release, v0.4.3, is for the D1 Mini master; the ESP32-S3 master runs the 0.5.0 code, not released yet.
 
 | | Home pilot: D1 Mini + MAX3232 | Client: ESP32-S3 dev board |
 |---|---|---|
