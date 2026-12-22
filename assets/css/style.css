@@ -1061,3 +1061,28 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   .hero-photo { width: 76px; height: 76px; }
 }
 .about-contact a { color: var(--accent); }
+
+/* dirección visible junto a los botones y aviso al copiarla */
+.cta-addr { font-family: var(--mono); font-size: .78rem; color: #aeb7c4; user-select: all; }
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  transform: translate(-50%, 12px);
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: .82rem;
+  color: var(--bg);
+  background: var(--accent);
+  box-shadow: 0 0 22px rgba(0, 229, 255, .25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.copy-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .copy-toast { transition: none; } }
+
+/* portada: menos aire sobre el nombre para que asome el primer proyecto */
+.hero { padding: 3vh 0 0; margin-bottom: 64px; }
+.hero-sub { margin-top: -4px; }
