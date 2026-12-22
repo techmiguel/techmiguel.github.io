@@ -24,9 +24,10 @@ layout: default
 
   <p class="cta-row">
     <a class="cv-btn" href="{{ '/cv.pdf' | relative_url }}">Download CV <span>PDF · one page</span></a>
-    <a class="cta" href="mailto:{{ site.email }}">Email</a>
+    <a class="cta" href="mailto:{{ site.email }}" title="Opens your mail app and copies the address">Email</a>
     <a class="cta" href="https://www.linkedin.com/in/techmigue/">LinkedIn</a>
     <a class="cta" href="https://github.com/{{ site.github_user }}">GitHub</a>
+    <span class="cta-addr">{{ site.email }}</span>
   </p>
 </section>
 
