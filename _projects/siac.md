@@ -7,6 +7,10 @@ year: 2022
 description: An open-hardware environmental information system for citizens. My undergraduate thesis at CUJAE, published in a peer-reviewed journal.
 tags: [Arduino, Raspberry Pi, MQTT]
 image: https://raw.githubusercontent.com/techmiguel/siac-environmental-monitoring-system/main/docs/diagrams/hardware-block-diagram.png
+status: "published"
+status_es: "publicado"
+status_kind: "ok"
+description_es: "Un sistema de información ambiental con hardware abierto para la ciudadanía. Mi trabajo de fin de carrera en la CUJAE, publicado en una revista con revisión por pares."
 ---
 
 ## The problem

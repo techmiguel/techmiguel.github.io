@@ -1,0 +1,52 @@
+{%- comment -%}
+  Project cards for the home pages. include.lang: "en" (default) or "es".
+  include.set: "featured" (large cards with image) or "rest" (compact grid).
+{%- endcomment -%}
+{%- assign es = false -%}{%- if include.lang == "es" -%}{%- assign es = true -%}{%- endif -%}
+{%- assign projects = site.projects | sort: 'order' -%}
+{%- if include.set == "featured" -%}
+<div class="featured">
+  {%- for p in projects -%}{%- if p.featured -%}
+  <article class="card card-feat">
+    {%- if p.thumb %}
+    <img class="card-img" src="{{ p.thumb | relative_url }}" alt="{% if es and p.thumb_alt_es %}{{ p.thumb_alt_es }}{% else %}{{ p.thumb_alt }}{% endif %}" loading="lazy">
+    {%- endif %}
+    <div class="card-body">
+      <div class="card-head">
+        <h3><a class="card-link" href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+        {%- if p.status %}<span class="badge badge-{{ p.status_kind | default: 'design' }}">{% if es %}{{ p.status_es }}{% else %}{{ p.status }}{% endif %}</span>{% endif %}
+      </div>
+      <p>{% if es %}{{ p.description_es }}{% else %}{{ p.description }}{% endif %}</p>
+      {%- if p.proof %}<p class="card-proof">{% if es %}{{ p.proof_es }}{% else %}{{ p.proof }}{% endif %}</p>{% endif %}
+      {%- if p.quote and es == false %}<p class="card-quote">“{{ p.quote }}”</p>{% endif %}
+      <p class="card-links">
+        <a href="{{ p.url | relative_url }}">{% if es %}detalles{% else %}details{% endif %} →</a>
+        <a href="https://github.com/{{ site.github_user }}/{{ p.repo }}">{% if es %}código{% else %}code{% endif %} →</a>
+        {%- if p.lab %}
+        <a href="{{ p.lab | relative_url }}">{% if es %}pruébalo en el navegador{% else %}try it in the browser{% endif %} →</a>
+        {%- endif %}
+      </p>
+      <p class="tags">{{ p.tags | join: ' · ' }}</p>
+    </div>
+  </article>
+  {%- endif -%}{%- endfor %}
+</div>
+{%- else -%}
+<div class="grid">
+  {%- for p in projects -%}{%- unless p.featured -%}
+  <article class="card">
+    <div class="card-head">
+      <h3><a class="card-link" href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+      <span class="meta">{{ p.year }}</span>
+    </div>
+    {%- if p.status %}<p class="card-status"><span class="badge badge-{{ p.status_kind | default: 'design' }}">{% if es %}{{ p.status_es }}{% else %}{{ p.status }}{% endif %}</span></p>{% endif %}
+    <p>{% if es %}{{ p.description_es }}{% else %}{{ p.description }}{% endif %}</p>
+    <p class="card-links">
+      <a href="{{ p.url | relative_url }}">{% if es %}detalles{% else %}details{% endif %} →</a>
+      <a href="https://github.com/{{ site.github_user }}/{{ p.repo }}">{% if es %}código{% else %}code{% endif %} →</a>
+    </p>
+    <p class="tags">{{ p.tags | join: ' · ' }}</p>
+  </article>
+  {%- endunless -%}{%- endfor %}
+</div>
+{%- endif -%}

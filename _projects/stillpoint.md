@@ -1,13 +1,17 @@
 ---
 title: Stillpoint
 repo: stillpoint
-order: 4
+order: 5
 related: kicad-verify
 year: 2026
 description: A 60 GHz radar ceiling sensor designed to count people, read their posture, find someone lying still by their breathing and report falls, with no camera and no cloud. Open-hardware design, complete but not fabricated (yet).
 tags: [60 GHz radar, Matter, KiCad, C]
 image: /assets/img/stillpoint/og.jpg
 cover: false
+status: "not fabricated (yet)"
+status_es: "sin fabricar (todavía)"
+status_kind: "design"
+description_es: "Un sensor de techo con radar de 60 GHz diseñado para contar personas, leer su postura, encontrar a alguien inmóvil por su respiración y avisar de caídas, sin cámara y sin nube. Diseño de hardware abierto completo, sin fabricar (todavía)."
 ---
 
 <div class="sp-state">

@@ -5,6 +5,12 @@ order: 7
 year: 2026
 description: A battery-powered environmental station in bare-metal Rust on a classic ESP32. It measures, decides four alerts on the chip and keeps measuring when the network is gone.
 tags: [Rust, no_std, ESP32, Embassy]
+status: "on the bench"
+status_es: "en el banco"
+status_kind: "design"
+image: "/assets/img/og.png"
+cover: false
+description_es: "Una estación ambiental a batería en Rust bare-metal sobre un ESP32 clásico. Mide, decide cuatro alertas en el chip y sigue midiendo cuando se cae la red."
 ---
 
 ## What it does

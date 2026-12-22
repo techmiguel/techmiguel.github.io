@@ -1001,3 +1001,51 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   .sl-rec { font-size: .6rem; }
 }
 .sl-reckey { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 0; font-size: .6rem; }
+
+/* ── portada: nombre, llamadas a la acción y proyectos destacados ───────── */
+.hero-sub { margin: -8px 0 18px; font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 600; letter-spacing: -.01em; color: var(--text); }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 28px 0 0; }
+.cta {
+  display: inline-block;
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--accent);
+  border: 1px solid rgba(0, 229, 255, .45);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+.cta:hover { background: rgba(0, 229, 255, .08); text-shadow: none; }
+
+.featured { display: grid; gap: 16px; }
+.card-feat { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 22px; align-items: start; }
+.card-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #fff; border: 1px solid var(--line); }
+.card-body { min-width: 0; }
+.card-feat h3 { font-size: 1.2rem; }
+
+/* toda la tarjeta enlaza a la página; los enlaces secundarios quedan por encima */
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px !important; font-family: var(--mono); font-size: .78rem !important; }
+.card-links a { color: var(--accent); }
+.card-proof { margin-top: 10px !important; color: var(--text) !important; font-size: .9rem !important; }
+.card-status { margin: 0 0 8px !important; }
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.7;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  border: 1px solid currentColor;
+}
+.card-feat .card-head { gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.card-feat .card-head h3 { margin: 0; }
+.badge-ok { color: #7ee0a1; }
+.badge-design { color: #e0c27e; }
+.lab-note { margin-top: 22px; }
+
+@media (max-width: 640px) {
+  .card-feat { grid-template-columns: 1fr; gap: 16px; }
+}
+.card:hover .card-link { color: var(--accent); text-shadow: none; }

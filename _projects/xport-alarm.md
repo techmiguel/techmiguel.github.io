@@ -6,6 +6,9 @@ related: siac
 year: 2025
 description: An 8-zone alarm system on a C8051F320 with Ethernet over a Lantronix XPort, plus a Python app for remote administration.
 tags: [8051, Ethernet, C, Python]
+image: "/assets/img/og.png"
+cover: false
+description_es: "Un sistema de alarma de 8 zonas sobre un C8051F320 con Ethernet mediante un Lantronix XPort, más una aplicación en Python para administrarlo en remoto."
 ---
 
 ## What it is

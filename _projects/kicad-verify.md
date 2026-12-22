@@ -1,11 +1,17 @@
 ---
 title: kicad-verify
 repo: kicad-verify
-order: 2
+order: 4
 related: smartrele
 year: 2026
 description: A verification gate for KiCad boards, for AI agents as well as the CLI and CI. It reports what is wrong, what it could not check, and why.
 tags: [Python, KiCad, CI, AI agents]
+status: "on PyPI"
+status_es: "en PyPI"
+status_kind: "ok"
+image: "/assets/img/og.png"
+cover: false
+description_es: "Un filtro de verificación para placas KiCad, para agentes de IA además de la línea de comandos y la CI. Dice qué está mal, qué no pudo comprobar y por qué."
 ---
 
 ## The problem

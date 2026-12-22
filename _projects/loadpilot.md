@@ -8,6 +8,19 @@ description: A load manager for hybrid solar inverters that stretches the batter
 tags: [ESP8266, Modbus, Solar, C++]
 quote: It manages the panels on its own, so the food stays good without anyone touching anything.
 quote_by: the client, after the first outage
+featured: true
+status: "in service"
+status_es: "en servicio"
+status_kind: "ok"
+proof: "Running at a client's solar installation with four freezers, and at home since 26 Nov 2026."
+proof_es: "Funciona en la instalación solar de un cliente con cuatro congeladores, y en casa desde el 26 de noviembre de 2026."
+thumb: "/assets/img/loadpilot/client-esp32s3-top.jpg"
+thumb_alt: "The client's ESP32-S3 master, on perfboard"
+thumb_alt_es: "El maestro con ESP32-S3 del cliente, en placa perforada"
+lab: "/lab/loadpilot/"
+image: "/assets/img/loadpilot/client-esp32s3-top.jpg"
+cover: false
+description_es: "Un gestor de cargas para inversores solares híbridos que estira la batería durante los apagones. Probado en casa y vendido después a un cliente, donde está en servicio."
 ---
 
 ## The problem
