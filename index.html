@@ -1,84 +1,85 @@
 ---
 layout: default
 ---
+{% include person-ld.html %}
 <section class="hero">
-  <p class="cv-row"><a class="cv-btn" href="{{ '/cv.pdf' | relative_url }}">Download CV <span>PDF · one page</span></a></p>
-  <p class="meta">// {{ site.tagline }}</p>
-  <h1>Hardware that thinks<br>at the edge<span class="accent">.</span></h1>
+  <div class="hero-head">
+    <img class="hero-photo" src="{{ '/assets/img/miguel.jpg' | relative_url }}" alt="Miguel Angel González Muñoz at the bench, KiCad open on the laptop" width="112" height="112">
+    <div>
+      <p class="meta">// Embedded systems &amp; edge AI engineer</p>
+      <h1>Miguel Angel<br>González Muñoz</h1>
+    </div>
+  </div>
+  <p class="hero-sub">Hardware that thinks at the edge<span class="accent">.</span></p>
   <p class="lead">{{ site.description }}</p>
 
   <div class="status">
     <span class="status-dot" aria-hidden="true"></span>
     <div class="status-body">
       <p class="status-main">Open to embedded firmware and hardware roles</p>
-      <p class="status-detail">Sevilla from March 2027 <span class="sep">·</span> remote in the EU <span class="sep">·</span> Spanish citizen, no visa or sponsorship</p>
+      <p class="status-detail">Sevilla from March 2027 <span class="sep">·</span> remote in the EU <span class="sep">·</span> remote interviews now</p>
+      <p class="status-detail">Spanish citizen, no visa or sponsorship <span class="sep">·</span> degree recognised as a Spanish Grado <span class="sep">·</span> Spanish native, professional English</p>
     </div>
   </div>
+
+  <p class="cta-row">
+    <a class="cv-btn" href="{{ '/cv.pdf' | relative_url }}">Download CV <span>PDF · one page</span></a>
+    <a class="cta" href="mailto:{{ site.email }}">Email</a>
+    <a class="cta" href="https://www.linkedin.com/in/techmigue/">LinkedIn</a>
+    <a class="cta" href="https://github.com/{{ site.github_user }}">GitHub</a>
+  </p>
+</section>
+
+<section id="projects">
+  <h2 class="label">01 / selected work</h2>
+  {% include project-cards.html set="featured" %}
+</section>
+
+<section id="experience">
+  <h2 class="label">02 / experience &amp; education</h2>
+  <ul class="about-list timeline">
+    <li><strong>2020 – 2026</strong><span><b>University lecturer, CUJAE.</b> Instructor (2025–26) and trainee lecturer (2022–25) in Analog Electronics and Electric Circuits I &amp; II for Telecom, Automation and Biomedical Engineering; student teaching assistant (2020–22) in Programming, Circuits, Analog Electronics and Physics III.</span></li>
+    <li><strong>2022</strong><span><b>Ingeniero en Automática (Automation Engineering), CUJAE.</b> Recognised in Spain as equivalent to a Grado by the Ministry of Universities (2026). Thesis on open-hardware environmental monitoring, published in a peer-reviewed journal: <i>Revista Cubana de Transformación Digital</i> 3(3), 4–17 · <a href="{{ '/projects/siac/' | relative_url }}">SIAC</a></span></li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2 class="label">03 / skills</h2>
+  <ul class="about-list">
+    <li><strong>Languages</strong><span>C · C++ · Rust (no_std) · Python</span></li>
+    <li><strong>Firmware</strong><span>ESP-IDF · FreeRTOS · Embassy · PlatformIO · OTA · low-power and sleep design</span></li>
+    <li><strong>Interfaces</strong><span>I2C · SPI · UART · I2S · Modbus RTU · MQTT · WebSockets · ESP-NOW</span></li>
+    <li><strong>Hardware</strong><span>KiCad schematic and PCB · DRC and DFM · mains isolation and creepage · JLCPCB assembly · INA219 and logic analysers</span></li>
+    <li><strong>On-device ML</strong><span>TensorFlow Lite Micro · int8 quantisation · ESP-NN kernels · MFCC features</span></li>
+    <li><strong>Tooling</strong><span>Git · CI · pytest</span></li>
+  </ul>
+</section>
+
+<section id="more-projects">
+  <h2 class="label">04 / more projects</h2>
+  {% include project-cards.html set="rest" %}
+  <p class="lab-note"><a class="more" href="{{ '/lab/' | relative_url }}">lab →</a> <span class="meta">the real firmware and models running in your browser: a wake word, a rule engine, a radar.</span></p>
 </section>
 
 <section id="about">
-  <h2 class="label">01 / about</h2>
+  <h2 class="label">05 / about</h2>
   <div class="about">
-    <div class="about-intro">
-      <img class="about-photo" src="{{ '/assets/img/miguel.jpg' | relative_url }}" alt="Miguel Angel González Muñoz at the bench, KiCad open on the laptop" width="180" height="180" loading="lazy">
-      <div class="about-text">
-        <p class="about-lead">I'm Migue (Miguel Angel González Muñoz), an embedded systems engineer. I work where hardware and models meet: the firmware on the chip, the board it sits on, and the small model that has to fit in 8 MB of flash.</p>
-        <p>I graduated in automation engineering from CUJAE (recognised in Spain as equivalent to a Grado) and published my thesis on an open-hardware environmental monitoring system in a peer-reviewed journal. Since then I have built things that get installed, not just demoed: a mains relay, a solar load manager in service at home and at a client's site, and an ESP32 voice assistant that listens offline. The latest is a complete design, not fabricated (yet): a 60 GHz radar that watches a room without a camera.</p>
-      </div>
-    </div>
     <p>The part I enjoy is the unglamorous middle: reading a datasheet until the pinout makes sense, measuring instead of assuming, and leaving a test behind so the next engineer does not have to guess.</p>
-
-    <h3 class="about-sub">Numbers you can check <span>— each one measured, each one linked to where it comes from</span></h3>
-    <ul class="about-list about-proof">
-      <li><strong>1.1 s</strong><span>from the end of “Hola NEO” to the wake word confirmed on the board, median · <a href="{{ '/projects/neo/' | relative_url }}">NEO</a></span></li>
-      <li><strong>95.7 %</strong><span>wake-word accuracy on 302 held-out clips from two speakers, int8 model of 16 KB · <a href="{{ '/projects/neo/' | relative_url }}">NEO</a></span></li>
-      <li><strong>21 / 23</strong><span>seeded PCB defects blocked before fabrication · <a href="{{ '/projects/kicad-verify/' | relative_url }}">kicad-verify</a></span></li>
-      <li><strong>810 / 810</strong><span>rule decisions identical between the firmware and its browser port · <a href="{{ '/lab/loadpilot/' | relative_url }}">LoadPilot</a></span></li>
-    </ul>
-
-    <h3 class="about-sub">What I work with</h3>
-    <ul class="about-list">
-      <li><strong>Firmware</strong><span>ESP32-S3 · ESP8266 · AVR · C/C++ · FreeRTOS</span></li>
-      <li><strong>Hardware</strong><span>KiCad: schematic, PCB, DRC, JLCPCB assembly</span></li>
-      <li><strong>On-device AI</strong><span>TinyML, wake words, sensors under a byte budget</span></li>
-      <li><strong>Verification</strong><span>Design gates, measured specs, bench logs</span></li>
-    </ul>
-
-    <p class="about-history"><strong>2020 – 2026 · teaching and building.</strong> I started teaching at CUJAE in 2020 as a student teaching assistant (Programming, Electric Circuits, Analog Electronics and Physics III). After graduating in 2022 I stayed as a trainee lecturer, and in 2025 became an Instructor, teaching Analog Electronics and Electric Circuits to telecommunications, automation and biomedical engineering students. Explaining the theory every week kept it sharp; the bench kept it honest. Outside class I built an automatic transfer switch for a freezer bank, a mains relay that was designed, verified and fabricated, LoadPilot, now running in a client's solar installation, and a 60 GHz radar whose design is complete but not fabricated (yet). The first board I sent out was reviewed in public before fabrication: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7515525883332440065/">fourteen comments</a>, two of which changed the next revision.</p>
-
-    <p class="about-aero">I have not yet written a DO-178C artefact or a MISRA deviation record, and I will not claim otherwise. My work already has the same shape: every requirement carries its source, nothing is verified by default, every change is tested, and each measurement is recorded next to what is still unknown. Safety-critical teams call that discipline <b>V&amp;V</b>.</p>
+    <p>The first board I sent out was reviewed in public before fabrication: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7515525883332440065/">fourteen comments</a>, two of which changed the next revision.</p>
 
     <p class="about-contact">
-      Hiring for embedded firmware, hardware or edge AI? Write to me at
-      <a class="about-mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      — I answer faster than a wake word.
+      Hiring for embedded firmware or hardware? Email me at
+      <a class="about-mail" href="mailto:{{ site.email }}">{{ site.email }}</a>,
+      or download the CV in <a href="{{ '/cv.pdf' | relative_url }}">English</a> or <a href="{{ '/cv-es.pdf' | relative_url }}" hreflang="es">Spanish</a>.
     </p>
   </div>
 </section>
 
-<section id="projects">
-  <h2 class="label">02 / projects</h2>
-  <div class="grid">
-    {% assign projects = site.projects | sort: 'order' %}
-    {% for p in projects %}
-    <a class="card" href="{{ p.url | relative_url }}">
-      <div class="card-head">
-        <h3>{{ p.title }}</h3>
-        <span class="meta">{{ p.year }}</span>
-      </div>
-      <p>{{ p.description }}</p>
-      {% if p.quote %}<p class="card-quote">“{{ p.quote }}”</p>{% endif %}
-      <p class="tags">{{ p.tags | join: ' · ' }}</p>
-    </a>
-    {% endfor %}
-  </div>
-</section>
-
 <section>
-  <h2 class="label">03 / writing</h2>
+  <h2 class="label">06 / writing</h2>
   {% if site.posts.size > 0 %}
   <ul class="posts">
-    {% for post in site.posts limit: 5 %}
+    {% for post in site.posts limit: 3 %}
     <li><time>{{ post.date | date: '%Y-%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
     {% endfor %}
   </ul>

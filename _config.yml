@@ -32,7 +32,9 @@ defaults:
   - scope: {path: "", type: projects}
     values: {layout: project}
   - scope: {path: "", type: posts}
-    values: {layout: post}
+    values: {layout: post, image: /assets/img/og.png}
+  - scope: {path: "", type: pages}
+    values: {image: /assets/img/og.png}
 
 plugins:
   - jekyll-seo-tag

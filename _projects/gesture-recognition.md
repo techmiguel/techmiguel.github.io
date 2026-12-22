@@ -7,6 +7,10 @@ year: 2026
 description: "End-to-end embedded AI: IMU gesture recognition on an ESP32-S3, from data capture and training to on-device inference. 98.0 % test accuracy on a time-block split with no shared samples, fixed sensor mount."
 tags: [TinyML, IMU, TFLite Micro, ESP32-S3]
 image: https://raw.githubusercontent.com/techmiguel/gesture-recognition/main/server_python_capture_data/training_results.png
+status: "evaluated offline"
+status_es: "evaluado fuera de la placa"
+status_kind: "design"
+description_es: "IA embebida de principio a fin: reconocimiento de gestos con un IMU en un ESP32-S3, desde la captura de datos y el entrenamiento hasta la inferencia en el dispositivo. 98,0 % de acierto en una partición por bloques de tiempo sin muestras compartidas, con el sensor en un montaje fijo."
 ---
 
 ## What it is

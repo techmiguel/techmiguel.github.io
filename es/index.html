@@ -2,63 +2,83 @@
 layout: default
 lang: es
 locale: es_ES
-title: Sobre mí
+title: "Miguel Angel González Muñoz — Ingeniero de sistemas embebidos e IA en el borde"
+seo_title: "Miguel Angel González Muñoz — Ingeniero de sistemas embebidos e IA en el borde"
 description: "Ingeniero de sistemas embebidos. Escribo el firmware, diseño la placa en KiCad y meto el modelo en el chip, y mido las tres cosas en el banco antes de darlas por terminadas."
 permalink: /es/
 ---
+{% include person-ld.html %}
 <section class="hero">
-  <p class="cv-row"><a class="cv-btn" href="{{ '/cv-es.pdf' | relative_url }}">Descargar CV <span>PDF · una página</span></a> <a class="more" href="{{ '/cv.pdf' | relative_url }}">English CV</a></p>
-  <p class="meta">// Firmware · Hardware en KiCad · IA en el dispositivo</p>
-  <h1>Hardware que piensa<br>en el borde<span class="accent">.</span></h1>
+  <div class="hero-head">
+    <img class="hero-photo" src="{{ '/assets/img/miguel.jpg' | relative_url }}" alt="Miguel Angel González Muñoz en el banco de trabajo, con KiCad abierto en el portátil" width="112" height="112">
+    <div>
+      <p class="meta">// Ingeniero de sistemas embebidos e IA en el borde</p>
+      <h1>Miguel Angel<br>González Muñoz</h1>
+    </div>
+  </div>
+  <p class="hero-sub">Hardware que piensa en el borde<span class="accent">.</span></p>
   <p class="lead">{{ page.description }}</p>
 
   <div class="status">
     <span class="status-dot" aria-hidden="true"></span>
     <div class="status-body">
       <p class="status-main">Disponible para puestos de firmware y hardware embebido</p>
-      <p class="status-detail">En Sevilla desde marzo de 2027 <span class="sep">·</span> remoto en la UE <span class="sep">·</span> ciudadano español, sin visado ni patrocinio</p>
+      <p class="status-detail">En Sevilla desde marzo de 2027 <span class="sep">·</span> remoto en la UE <span class="sep">·</span> entrevistas en remoto desde ya</p>
+      <p class="status-detail">Ciudadano español, sin visado ni patrocinio <span class="sep">·</span> título con equivalencia a Grado <span class="sep">·</span> español nativo, inglés profesional</p>
     </div>
   </div>
+
+  <p class="cta-row">
+    <a class="cv-btn" href="{{ '/cv-es.pdf' | relative_url }}">Descargar CV <span>PDF · una página</span></a>
+    <a class="cta" href="mailto:{{ site.email }}">Correo</a>
+    <a class="cta" href="https://www.linkedin.com/in/techmigue/">LinkedIn</a>
+    <a class="cta" href="https://github.com/{{ site.github_user }}">GitHub</a>
+    <a class="more" href="{{ '/cv.pdf' | relative_url }}" hreflang="en">English CV</a>
+  </p>
+</section>
+
+<section id="proyectos">
+  <h2 class="label">01 / trabajo destacado</h2>
+  {% include project-cards.html set="featured" lang="es" %}
+</section>
+
+<section id="experiencia">
+  <h2 class="label">02 / experiencia y formación</h2>
+  <ul class="about-list timeline">
+    <li><strong>2020 – 2026</strong><span><b>Profesor universitario, CUJAE.</b> Instructor (2025–26) y profesor en formación (2022–25) de Electrónica Analógica y Circuitos Eléctricos I y II en Telecomunicaciones, Automática y Biomédica; alumno ayudante (2020–22) en Programación, Circuitos, Electrónica Analógica y Física III.</span></li>
+    <li><strong>2022</strong><span><b>Ingeniero en Automática, CUJAE.</b> Título con equivalencia a Grado en España (Ministerio de Universidades, 2026). Trabajo de fin de carrera sobre monitorización ambiental con hardware abierto, publicado en una revista con revisión por pares: <i>Revista Cubana de Transformación Digital</i> 3(3), 4–17 · <a href="{{ '/projects/siac/' | relative_url }}">SIAC</a></span></li>
+  </ul>
+</section>
+
+<section id="competencias">
+  <h2 class="label">03 / competencias</h2>
+  <ul class="about-list">
+    <li><strong>Lenguajes</strong><span>C · C++ · Rust (no_std) · Python</span></li>
+    <li><strong>Firmware</strong><span>ESP-IDF · FreeRTOS · Embassy · PlatformIO · OTA · diseño de bajo consumo y sueño</span></li>
+    <li><strong>Interfaces</strong><span>I2C · SPI · UART · I2S · Modbus RTU · MQTT · WebSockets · ESP-NOW</span></li>
+    <li><strong>Hardware</strong><span>Esquema y PCB en KiCad · DRC y DFM · aislamiento de red y líneas de fuga · montaje en JLCPCB · INA219 y analizador lógico</span></li>
+    <li><strong>IA embebida</strong><span>TensorFlow Lite Micro · cuantización int8 · kernels ESP-NN · características MFCC</span></li>
+    <li><strong>Herramientas</strong><span>Git · CI · pytest</span></li>
+  </ul>
+</section>
+
+<section id="mas-proyectos">
+  <h2 class="label">04 / más proyectos</h2>
+  {% include project-cards.html set="rest" lang="es" %}
+  <p class="lab-note"><a class="more" href="{{ '/lab/' | relative_url }}">laboratorio →</a> <span class="meta">el firmware y los modelos reales funcionando en tu navegador: una palabra de activación, un motor de reglas, un radar.</span></p>
+  <p class="meta">// Las páginas de cada proyecto, el laboratorio y el blog están en inglés.</p>
 </section>
 
 <section id="sobre-mi">
-  <h2 class="label">01 / sobre mí</h2>
+  <h2 class="label">05 / sobre mí</h2>
   <div class="about">
-    <div class="about-intro">
-      <img class="about-photo" src="{{ '/assets/img/miguel.jpg' | relative_url }}" alt="Miguel Angel González Muñoz en el banco de trabajo, con KiCad abierto en el portátil" width="180" height="180" loading="lazy">
-      <div class="about-text">
-        <p class="about-lead">Soy Migue (Miguel Angel González Muñoz), ingeniero de sistemas embebidos. Trabajo donde se juntan el hardware y los modelos: el firmware del chip, la placa en la que va montado y el modelo pequeño que tiene que caber en 8 MB de flash.</p>
-        <p>Me gradué en Ingeniería en Automática en la CUJAE (título con equivalencia a Grado en España) y publiqué mi trabajo de fin de carrera, un sistema de monitorización ambiental con hardware abierto, en una revista con revisión por pares. Desde entonces he construido cosas que se instalan, no solo que se enseñan: un relé de red, un gestor de cargas solares que funciona en mi casa y en la instalación de un cliente, y un asistente de voz con ESP32 que escucha sin conexión. Lo último es un diseño completo, sin fabricar (todavía): un radar de 60 GHz que vigila una habitación sin cámara.</p>
-      </div>
-    </div>
     <p>La parte que más disfruto es la del medio, la que no luce: leer una hoja de datos hasta que el pinout tiene sentido, medir en lugar de suponer y dejar una prueba hecha para que el siguiente ingeniero no tenga que adivinar.</p>
-
-    <h3 class="about-sub">Cifras que puedes comprobar <span>— todas medidas y enlazadas a su origen</span></h3>
-    <ul class="about-list about-proof">
-      <li><strong>1,1 s</strong><span>desde que acaba «Hola NEO» hasta que la placa confirma la palabra de activación, mediana · <a href="{{ '/projects/neo/' | relative_url }}">NEO</a></span></li>
-      <li><strong>95,7 %</strong><span>de acierto de la palabra de activación en 302 clips reservados de dos hablantes (71–77 % con otras voces), modelo int8 de 16 KB · <a href="{{ '/projects/neo/' | relative_url }}">NEO</a></span></li>
-      <li><strong>21 / 23</strong><span>defectos sembrados en una PCB bloqueados antes de fabricar · <a href="{{ '/projects/kicad-verify/' | relative_url }}">kicad-verify</a></span></li>
-      <li><strong>810 / 810</strong><span>decisiones de reglas idénticas entre el firmware y su versión para navegador · <a href="{{ '/lab/loadpilot/' | relative_url }}">LoadPilot</a></span></li>
-    </ul>
-
-    <h3 class="about-sub">Con qué trabajo</h3>
-    <ul class="about-list">
-      <li><strong>Firmware</strong><span>ESP32-S3 · ESP8266 · AVR · C/C++ · Rust · FreeRTOS</span></li>
-      <li><strong>Hardware</strong><span>KiCad: esquema, PCB, DRC, montaje en JLCPCB</span></li>
-      <li><strong>IA en el dispositivo</strong><span>TinyML, palabras de activación, sensores con presupuesto de bytes</span></li>
-      <li><strong>Verificación</strong><span>Filtros de diseño, especificaciones medidas, registros de banco</span></li>
-    </ul>
-
-    <p class="about-history"><strong>2020 – 2026 · enseñar y construir.</strong> Empecé a dar clase en la CUJAE en 2020 como alumno ayudante (Programación, Circuitos Eléctricos, Electrónica Analógica y Física III). Al graduarme en 2022 me quedé como profesor en formación y en 2025 pasé a Instructor, impartiendo Electrónica Analógica y Circuitos Eléctricos a estudiantes de Telecomunicaciones, Automática y Biomédica. Explicar la teoría cada semana la mantenía fresca; el banco la mantenía honesta. Fuera de clase construí un conmutador de transferencia automática para un banco de congeladores, un relé de red diseñado, verificado y fabricado, LoadPilot, que hoy funciona en la instalación solar de un cliente, y un radar de 60 GHz con el diseño completo, sin fabricar (todavía). La primera placa que mandé a fabricar se revisó en público antes de pedirla: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7515525883332440065/">catorce comentarios</a>, dos de los cuales cambiaron la siguiente revisión.</p>
-
-    <p class="about-aero">Todavía no he escrito un artefacto DO-178C ni un registro de desviaciones MISRA, y no voy a decir lo contrario. Mi trabajo ya tiene esa forma: cada requisito lleva su fuente, nada se da por verificado sin más, cada cambio se prueba y cada medida se anota junto a lo que aún no se sabe. Los equipos de sistemas críticos llaman a esa disciplina <b>V&amp;V</b> (verificación y validación).</p>
+    <p>La primera placa que mandé a fabricar se revisó en público antes de pedirla: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7515525883332440065/">catorce comentarios</a>, dos de los cuales cambiaron la siguiente revisión.</p>
 
     <p class="about-contact">
-      ¿Buscas a alguien para firmware, hardware o IA embebida? Escríbeme a
+      ¿Buscas a alguien para firmware o hardware embebido? Escríbeme a
       <a class="about-mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      — respondo más rápido que una palabra de activación.
+      o descarga el CV en <a href="{{ '/cv-es.pdf' | relative_url }}">español</a> o en <a href="{{ '/cv.pdf' | relative_url }}" hreflang="en">inglés</a>.
     </p>
-
-    <p class="meta">// Los proyectos, el laboratorio y el blog están en inglés: <a href="{{ '/#projects' | relative_url }}">ver proyectos</a> · <a href="{{ '/blog/' | relative_url }}">blog</a></p>
   </div>
 </section>

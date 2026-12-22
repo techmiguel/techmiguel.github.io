@@ -1,0 +1,15 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ site.social.name }}",
+  "alternateName": "Migue",
+  "jobTitle": "{% if page.lang == 'es' %}Ingeniero de sistemas embebidos{% else %}Embedded systems engineer{% endif %}",
+  "url": "{{ '/' | absolute_url }}",
+  "image": "{{ '/assets/img/miguel.jpg' | absolute_url }}",
+  "email": "mailto:{{ site.email }}",
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "CUJAE"},
+  "knowsAbout": ["Embedded systems", "Firmware", "C", "C++", "Rust", "ESP32", "KiCad", "PCB design", "TinyML", "TensorFlow Lite Micro"],
+  "sameAs": [{% for l in site.social.links %}"{{ l }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>

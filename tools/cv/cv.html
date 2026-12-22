@@ -70,7 +70,7 @@
   <div class="job-head"><b>Independent embedded engineer — freelance</b><span>2022 – present</span></div>
   <ul>
     <li><b>Delivered LoadPilot to a client's solar installation</b> (2026): four relay-controlled loads that ration themselves during a grid outage. Piloted at home, where it estimates the battery's charge because the inverter reads 100 % at ~40 % real. Release v0.4.3; LP-H1 board checked with kicad-verify.</li>
-    <li><b>Designed a mains relay</b> (2026), 110–120 VAC / 10 A; v3.1 was built fully assembled at JLCPCB and the boards came back correctly assembled; v3.2 adds current and mains sensing for a compressor. The design was reviewed in public before the first order and two of the fourteen comments — a routed isolation slot and copper weight instead of solder reinforcement — changed the next revision.</li>
+    <li><b>Designed a mains relay</b> (2026), 110–120 VAC / 10 A; v3.1 was built fully assembled at JLCPCB and the boards came back correctly assembled. The design was reviewed in public before the first order and two of the fourteen comments — a routed isolation slot and copper weight instead of solder reinforcement — changed the next revision.</li>
     <li><b>Built an automatic transfer switch for a freezer bank</b> (2022–2023): 110 VAC, 240 s dead time, 25 A relay, bill of materials costed at $22.6 per unit.</li>
     <li><b>Produced the verification package before fabrication</b> on the relay board, my first assembled order — DRC/ERC, clearances measured on the plot, power path sized with IPC-2221, reset behaviour.</li>
   </ul>
@@ -105,7 +105,7 @@
   <h3>SmartRele <span>— mains relay, 110–120 VAC / 10 A, ESP-12F · 2026</span></h3>
   <ul>
     <li>On the bench, started a 200 W motor that drew 1.2 kW at start (inverter reading), six times its running power, repeatedly and without an MCU reset.</li>
-    <li>Added compressor protection in v3.2: ACS724 Hall current sensor, EL817 mains-loss detection that drops the relay within 40 ms, RC snubber and routed isolation slots (3.0 mm creepage), all parts on one side.</li>
+    <li>Added compressor protection in v3.2: ACS724 Hall current sensor, EL817 mains-loss detection that drops the relay within 50 ms, RC snubber and routed isolation slots (3.0 mm creepage), all parts on one side.</li>
   </ul>
 </div>
 
@@ -125,9 +125,16 @@
 </div>
 
 <div class="item">
+  <h3>barnowl <span>— battery-powered environmental station in bare-metal Rust · 2026</span></h3>
+  <ul>
+    <li>Wrote no_std Rust firmware (esp-hal, Embassy) with the alert logic in a dependency-free crate tested in CI: 82 unit and 18 property tests.</li>
+  </ul>
+</div>
+
+<div class="item">
   <h3>SIAC <span>— environmental monitoring system · 2022</span></h3>
   <ul>
-    <li>Built a $108 sensor-to-dashboard system that ran 72 hours and ~4,300 MQTT packets without a failure, and published the result in a peer-reviewed journal.</li>
+    <li>Built a $108 sensor-to-dashboard system that ran 72 hours and ~4,300 MQTT packets without a failure; published in a peer-reviewed journal.</li>
   </ul>
 </div>
 
@@ -136,7 +143,6 @@
 <p class="kv"><b>Hardware</b> KiCad schematic and PCB, DRC and DFM, mains isolation and creepage, JLCPCB assembly, FreeCAD enclosures, metrology with INA219 and logic analysers</p>
 <p class="kv"><b>On-device AI</b> TensorFlow Lite and TFLite Micro, int8 quantisation, ESP-NN kernels, MFCC feature extraction, sensor fusion</p>
 <p class="kv"><b>Software</b> Python, pytest, Git, CI, Modbus RTU, MQTT, WebSockets, plain JavaScript</p>
-<p class="kv"><b>Practice</b> requirements with a source, verification before fabrication, regression tests on every change, measurement reports that separate measured from estimated</p>
 
 <h2>Education and publications</h2>
 <p><b>Ingeniero en Automática (Automation Engineering), CUJAE, 2022</b> — recognised in Spain as equivalent to a Grado (bachelor's degree) by the Ministry of Universities, 2026. Digital Systems track; thesis on open-hardware environmental monitoring.</p>

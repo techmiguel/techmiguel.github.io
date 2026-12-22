@@ -7,6 +7,17 @@ year: 2026
 description: An open-source ESP32-S3 voice assistant. The wake word runs offline on the chip; Whisper, a local LLM and streamed speech run on a home server. Every number is measured on the real board.
 tags: [ESP32-S3, TinyML, LLM, Voice]
 image: https://raw.githubusercontent.com/techmiguel/neo-robot/main/docs/metrics/consumo_20261024_preliminar/traza_interaccion.png
+featured: true
+status: "measured on the board"
+status_es: "medido en la placa"
+status_kind: "ok"
+proof: "95.7 % wake-word accuracy with a 16 KB int8 model, and 1.1 s from “Hola NEO” to confirmation."
+proof_es: "95,7 % de acierto en la palabra de activación con un modelo int8 de 16 KB, y 1,1 s desde «Hola NEO» hasta la confirmación."
+thumb: "https://raw.githubusercontent.com/techmiguel/neo-robot/main/docs/metrics/consumo_20261024_preliminar/traza_interaccion.png"
+thumb_alt: "Power trace of one interaction, measured on the board"
+thumb_alt_es: "Traza de consumo de una interacción, medida en la placa"
+lab: "/lab/wakeword/"
+description_es: "Un asistente de voz de código abierto con ESP32-S3. La palabra de activación se reconoce sin conexión en el chip; Whisper, un LLM local y la voz por streaming van en un servidor de casa. Cada cifra está medida en la placa real."
 ---
 
 ## The idea

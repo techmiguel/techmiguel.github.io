@@ -1,12 +1,23 @@
 ---
 title: SmartRele
 repo: smartRele
-order: 5
+order: 2
 related: loadpilot
 year: 2026
 description: A single-channel Wi-Fi relay for 110–120 VAC and 10 A loads, built around the ESP-12F. Open hardware, fabricated fully assembled at JLCPCB; v3.2 adds current and mains sensing for a compressor.
 tags: [ESP8266, KiCad, Mains, Power]
 image: https://raw.githubusercontent.com/techmiguel/smartRele/main/docs/pcb_top.png
+featured: true
+status: "fabricated"
+status_es: "fabricado"
+status_kind: "ok"
+proof: "On the bench it started a 200 W motor, 1.2 kW at start, again and again without a reset."
+proof_es: "En el banco arrancó un motor de 200 W, 1,2 kW en el arranque, una y otra vez sin reiniciarse."
+thumb: "/assets/img/posts/relay-v32/v31-pcb-top.png"
+thumb_alt: "KiCad render of the fabricated v3.1 board, top side"
+thumb_alt_es: "Render en KiCad de la placa v3.1 fabricada, cara superior"
+lab: "/lab/relay/"
+description_es: "Un relé Wi-Fi de un canal para cargas de 110–120 VAC y 10 A, con ESP-12F. Hardware abierto, fabricado con montaje completo en JLCPCB; la v3.2 añade medida de corriente y de red para un compresor."
 ---
 
 ## What it is
