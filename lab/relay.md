@@ -12,4 +12,4 @@ A Wi-Fi relay for a refrigerator compressor. Two isolated sensors: an **ACS724**
 
 {% include relay-demo.html %}
 
-**Design values for v3.2, computed from datasheets and firmware. That board is not fabricated yet, so nothing on this page is a measurement.** The design decisions behind it are in [the post]({{ '/blog/2026/mains-relay-design-decisions/' | relative_url }}); the schematic and firmware are in the [repository](https://github.com/techmiguel/smartRele/tree/v3.2-fridge).
+**Design values for v3.2, computed from datasheets and firmware. That board is not fabricated (yet), so nothing on this page is a measurement.** The design decisions behind it are in [the post]({{ '/blog/2026/mains-relay-design-decisions/' | relative_url }}); the schematic and firmware are in the [repository](https://github.com/techmiguel/smartRele).
