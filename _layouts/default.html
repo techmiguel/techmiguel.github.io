@@ -35,7 +35,7 @@
 
   <footer class="wrap foot">
     <span>© {{ 'now' | date: '%Y' }} {{ site.social.name }}</span>
-    <span><a href="https://www.linkedin.com/in/techmigue/">linkedin</a> · <a href="https://x.com/techmigue">x</a> · <a href="mailto:{{ site.email }}">Contact {{ site.email }}</a> · <a href="https://github.com/{{ site.github_user }}">@{{ site.github_user }}</a></span>
+    <span><a href="https://www.linkedin.com/in/techmigue/">linkedin</a> · <a href="https://x.com/techmigue">x</a> · <a href="mailto:{{ site.email }}">{% if page.lang == "es" %}Contacto{% else %}Contact{% endif %} {{ site.email }}</a> · <a href="https://github.com/{{ site.github_user }}">@{{ site.github_user }}</a></span>
   </footer>
   <script src="{{ '/assets/js/copy-email.js' | relative_url }}?v={{ asset_v }}" defer></script>
 </body>
