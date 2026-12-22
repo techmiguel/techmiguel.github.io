@@ -1082,3 +1082,7 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 }
 .copy-toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .copy-toast { transition: none; } }
+
+/* portada: menos aire sobre el nombre para que asome el primer proyecto */
+.hero { padding: 3vh 0 0; margin-bottom: 64px; }
+.hero-sub { margin-top: -4px; }
