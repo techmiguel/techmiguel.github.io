@@ -41,6 +41,7 @@
     </div>
     {%- if p.status %}<p class="card-status"><span class="badge badge-{{ p.status_kind | default: 'design' }}">{% if es %}{{ p.status_es }}{% else %}{{ p.status }}{% endif %}</span></p>{% endif %}
     <p>{% if es %}{{ p.description_es }}{% else %}{{ p.description }}{% endif %}</p>
+    {%- if p.proof %}<p class="card-proof">{% if es %}{{ p.proof_es }}{% else %}{{ p.proof }}{% endif %}</p>{% endif %}
     <p class="card-links">
       <a href="{{ p.url | relative_url }}">{% if es %}detalles{% else %}details{% endif %} →</a>
       <a href="https://github.com/{{ site.github_user }}/{{ p.repo }}">{% if es %}código{% else %}code{% endif %} →</a>

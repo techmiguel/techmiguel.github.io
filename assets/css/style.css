@@ -1049,3 +1049,15 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   .card-feat { grid-template-columns: 1fr; gap: 16px; }
 }
 .card:hover .card-link { color: var(--accent); text-shadow: none; }
+
+/* foto junto al nombre y trayectoria */
+.hero-head { display: flex; align-items: center; gap: 22px; }
+.hero-head h1 { margin-bottom: 18px; }
+.hero-photo { width: 112px; height: 112px; flex-shrink: 0; object-fit: cover; border: 1px solid var(--line); filter: saturate(.92) contrast(1.03); }
+.timeline b { color: var(--text); font-weight: 600; }
+.timeline a { color: var(--accent); }
+@media (max-width: 560px) {
+  .hero-head { gap: 14px; }
+  .hero-photo { width: 76px; height: 76px; }
+}
+.about-contact a { color: var(--accent); }

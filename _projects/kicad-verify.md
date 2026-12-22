@@ -9,6 +9,8 @@ tags: [Python, KiCad, CI, AI agents]
 status: "on PyPI"
 status_es: "en PyPI"
 status_kind: "ok"
+proof: "Blocked 21 of 23 defects seeded into a fabricated board, while the unmodified board passes."
+proof_es: "Bloqueó 21 de 23 defectos sembrados en una placa fabricada, y la placa sin modificar pasa."
 image: "/assets/img/og.png"
 cover: false
 description_es: "Un filtro de verificación para placas KiCad, para agentes de IA además de la línea de comandos y la CI. Dice qué está mal, qué no pudo comprobar y por qué."
