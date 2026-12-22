@@ -70,7 +70,7 @@
   <div class="job-head"><b>Ingeniero de sistemas embebidos — autónomo</b><span>2022 – actualidad</span></div>
   <ul>
     <li><b>Entregué LoadPilot en la instalación solar de un cliente</b> (2026): cuatro cargas controladas por relé que se racionan solas durante un corte de red. En casa estima la carga de la batería: el inversor marca 100 % con un 40 % real. Release v0.4.3; placa LP-H1 verificada con kicad-verify.</li>
-    <li><b>Diseñé un relé de red</b> (2026), 110–120 VAC / 10 A; la v3.1 se fabricó con montaje completo en JLCPCB y las placas llegaron bien montadas; la v3.2 añade medida de corriente y de red para un compresor. Revisado en público antes del primer pedido: dos de los catorce comentarios (ranura de aislamiento fresada y más cobre en lugar de refuerzo con estaño) cambiaron la siguiente revisión.</li>
+    <li><b>Diseñé un relé de red</b> (2026), 110–120 VAC / 10 A; la v3.1 se fabricó con montaje completo en JLCPCB y las placas llegaron bien montadas. Revisado en público antes del primer pedido: dos de los catorce comentarios (ranura de aislamiento fresada y más cobre en lugar de refuerzo con estaño) cambiaron la siguiente revisión.</li>
     <li><b>Construí un conmutador de transferencia automática para un banco de congeladores</b> (2022–2023): 110 VAC, 240 s de tiempo muerto, relé de 25 A, materiales a 22,6 $ por unidad.</li>
     <li><b>Preparé el paquete de verificación antes de fabricar</b> la placa del relé, mi primer pedido con montaje: DRC/ERC, distancias de aislamiento medidas sobre el plot, ruta de potencia dimensionada con IPC-2221 y comportamiento del reset.</li>
   </ul>
@@ -105,7 +105,7 @@
   <h3>SmartRele <span>— relé de red, 110–120 VAC / 10 A, ESP-12F · 2026</span></h3>
   <ul>
     <li>En el banco arrancó un motor de 200 W que pedía 1,2 kW en el arranque (lectura del inversor), seis veces su potencia de régimen, de forma repetida y sin un solo reset del microcontrolador.</li>
-    <li>Añadí protección de compresor en la v3.2: sensor de corriente Hall ACS724, detección de caída de red con EL817 que suelta el relé en menos de 40 ms, snubber RC y ranuras de aislamiento fresadas (3,0 mm de línea de fuga), todo en una cara.</li>
+    <li>Añadí protección de compresor en la v3.2: sensor de corriente Hall ACS724, detección de caída de red con EL817 que suelta el relé en menos de 50 ms, snubber RC y ranuras de aislamiento fresadas (3,0 mm de línea de fuga), todo en una cara.</li>
   </ul>
 </div>
 
@@ -125,21 +125,27 @@
 </div>
 
 <div class="item">
+  <h3>barnowl <span>— estación ambiental a batería en Rust bare-metal · 2026</span></h3>
+  <ul>
+    <li>Firmware en Rust no_std (esp-hal, Embassy); la lógica de alertas va en un crate sin dependencias con 82 tests unitarios y 18 de propiedades en la CI.</li>
+  </ul>
+</div>
+
+<div class="item">
   <h3>SIAC <span>— sistema de monitorización ambiental · 2022</span></h3>
   <ul>
-    <li>Construí un sistema de 108 $ desde el sensor hasta el panel que funcionó 72 horas y ~4.300 paquetes MQTT sin un fallo, y publiqué el resultado en una revista con revisión por pares.</li>
+    <li>Construí un sistema de 108 $ del sensor al panel: 72 h y ~4.300 paquetes MQTT sin fallos; publicado en una revista revisada por pares.</li>
   </ul>
 </div>
 
 <h2>Competencias técnicas</h2>
 <p class="kv"><b>Firmware</b> C, C++, Rust (no_std, esp-hal, Embassy), ESP-IDF, PlatformIO, Arduino, FreeRTOS, I2S, I2C, SPI, UART, OTA, bajo consumo</p>
-<p class="kv"><b>Hardware</b> esquema y PCB en KiCad, DRC y DFM, aislamiento de red y líneas de fuga, montaje en JLCPCB, carcasas en FreeCAD, medida con INA219 y analizador lógico</p>
+<p class="kv"><b>Hardware</b> esquema y PCB en KiCad, DRC y DFM, aislamiento de red y líneas de fuga, montaje en JLCPCB, carcasas en FreeCAD, INA219 y analizador lógico</p>
 <p class="kv"><b>IA embebida</b> TensorFlow Lite y TFLite Micro, cuantización int8, kernels ESP-NN, extracción de MFCC, fusión de sensores</p>
 <p class="kv"><b>Software</b> Python, pytest, Git, CI, Modbus RTU, MQTT, WebSockets, JavaScript sin frameworks</p>
-<p class="kv"><b>Método</b> requisitos con fuente, verificación antes de fabricar, regresión en cada cambio, informes que separan lo medido de lo estimado</p>
 
 <h2>Formación y publicaciones</h2>
-<p><b>Ingeniero en Automática, CUJAE, 2022</b> — equivalente a Grado (Ministerio de Universidades, 2026). Sistemas Digitales; TFG sobre monitorización ambiental.</p>
+<p><b>Ingeniero en Automática, CUJAE, 2022</b> — equivalente a Grado (Ministerio de Universidades, 2026). Sistemas Digitales; TFG: monitorización ambiental.</p>
 <p>González Muñoz, M. A. y Cabrera Sarmiento, A. J. (2022). <i>Revista Cubana de Transformación Digital</i> 3(3), 4–17.</p>
 
 <h2>Idiomas</h2>
