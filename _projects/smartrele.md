@@ -119,4 +119,4 @@ Later updates go over Wi-Fi (OTA), so J3 is only needed once.
 
 On first boot it opens a `SmartRele-XXXXXX` access point. Join it, give it your Wi-Fi network, and the relay's web page and JSON API are on your network. Holding SW1 for 8 s erases the Wi-Fi settings. Only then, with the board in its enclosure and the breaker in place, wire the mains terminal J1: pin 1 neutral, pin 2 load output, pin 3 line.
 
-The firmware on `main` (1.6.4) adds features for v3.2 and has not been tested on a board yet.
+The tested v3.1 board runs firmware 1.3.0, the version in this tag. The firmware on `main` (1.6.4) adds features for v3.2 and has not been tested on a board yet.

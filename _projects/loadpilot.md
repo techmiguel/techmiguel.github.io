@@ -183,6 +183,6 @@ pio run -e d1mini -t upload
 
 ### 4. What you should see
 
-The master's web page at `http://<master IP>/` on your network, or at `http://192.168.4.1/` from its own `LoadPilot-xxxxxx` network. Sign in with `LP_ADMIN_PASS` and it shows the battery level, whether the grid is up, the load and one card per relay. Add relays from **Settings → Add relay**: a SmartRele with firmware 1.4 or newer appears within a minute. Start in **observation mode**, where the master decides and logs but does not switch anything, until the rules do what you expect.
+The master's web page at `http://<master IP>/` on your network, or at `http://192.168.4.1/` from its own `LoadPilot-xxxxxx` network. Sign in with `LP_ADMIN_PASS` and it shows the battery level, whether the grid is up, the load and one card per relay. The page is in Spanish. To add a relay, open **⚙ Ajustes → Añadir relé**. A SmartRele on firmware 1.3, the version on the tested v3.1 board, has no ESP-NOW, so open **¿No aparece?** and type its IP address; the master then talks to it over Wi-Fi. Firmware 1.4 and later adds automatic pairing over ESP-NOW, which this guide does not cover. Start with **Solo observar** (observation only), where the master decides and logs but does not switch anything, until the rules do what you expect.
 
 No inverter at hand? `python scripts/mock_api.py` serves the same web page with 24 hours of simulated data at `http://localhost:8765` (session password `prueba`).
