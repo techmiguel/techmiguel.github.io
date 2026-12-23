@@ -9,6 +9,7 @@ tags: [ESP8266, Modbus, Solar, C++]
 quote: It manages the panels on its own, so the food stays good without anyone touching anything.
 quote_by: the client, after the first outage
 featured: true
+diy: build
 status: "in service"
 status_es: "en servicio"
 status_kind: "ok"
@@ -134,3 +135,54 @@ The latest release, v0.4.3, is for the D1 Mini master; the ESP32-S3 master runs 
 ## Try the rules
 
 The rule engine from `lib/core/Rules.cpp` runs in the browser against a simulated day: [cut the grid and watch the freezer ration itself](/lab/loadpilot/). The page uses the compiled C++ as its reference — 810 states, zero disagreements.
+
+## Build it yourself
+
+This is the master that runs the home pilot: a Wemos D1 Mini with a MAX3232 on the RS232 port of an ECO-LV 3.6 kW inverter (Sumry/PowMr family). It only reads the inverter and never writes to it. The LP-H1 board above is not fabricated (yet), so the guide uses the perfboard build. The full guide, in Spanish, is [`docs/GUIA.md`](https://github.com/techmiguel/LoadPilot/blob/v0.4.3/docs/GUIA.md).
+
+### 1. Parts
+
+- Wemos D1 Mini (ESP8266)
+- MAX3232 module (3.3 V), to convert the inverter's RS232
+- A network cable (RJ45), one end cut off for soldering
+- A 5 V USB supply
+- To switch loads, one [SmartRele](/projects/smartrele/) per load (up to four with the D1 Mini). Without relays it still reads the inverter.
+
+### 2. Wiring
+
+The inverter's RJ45 "RS232" port, T568B cable:
+
+| RJ45 pin | Colour | Goes to |
+|---|---|---|
+| 1 | white-orange | MAX3232 R1IN |
+| 2 | orange | MAX3232 T1OUT |
+| 8 | brown | MAX3232 GND |
+| 4 | blue | **nothing**: it carries +12 V |
+
+| MAX3232 | D1 Mini |
+|---|---|
+| VCC | 3V3 |
+| GND | G |
+| R1OUT | D7 |
+| T1IN | D8 |
+
+### 3. Flash it
+
+With [PlatformIO](https://platformio.org/) and the [v0.4.3 release](https://github.com/techmiguel/LoadPilot/tree/v0.4.3):
+
+1. Copy `include/secrets.example.h` to `include/secrets.h` and fill in the Wi-Fi, the master's own access-point password and the web password (`LP_ADMIN_PASS`). This file never goes into Git.
+2. Adjust `data/config.json`, or leave it and configure from the web page later.
+3. With the board on USB:
+
+```
+pio run -e d1mini -t uploadfs
+pio run -e d1mini -t upload
+```
+
+`uploadfs` erases the stored history, so use it only on the first install.
+
+### 4. What you should see
+
+The master's web page at `http://<master IP>/` on your network, or at `http://192.168.4.1/` from its own `LoadPilot-xxxxxx` network. Sign in with `LP_ADMIN_PASS` and it shows the battery level, whether the grid is up, the load and one card per relay. Add relays from **Settings → Add relay**: a SmartRele with firmware 1.4 or newer appears within a minute. Start in **observation mode**, where the master decides and logs but does not switch anything, until the rules do what you expect.
+
+No inverter at hand? `python scripts/mock_api.py` serves the same web page with 24 hours of simulated data at `http://localhost:8765` (session password `prueba`).
