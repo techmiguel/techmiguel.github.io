@@ -1086,3 +1086,8 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 /* portada: menos aire sobre el nombre para que asome el primer proyecto */
 .hero { padding: 3vh 0 0; margin-bottom: 64px; }
 .hero-sub { margin-top: -4px; }
+
+/* comentarios (giscus) en proyectos y laboratorio */
+.comments { margin-top: 72px; }
+.comments .meta { margin: 0 0 18px; }
+.comments .giscus { min-height: 120px; }

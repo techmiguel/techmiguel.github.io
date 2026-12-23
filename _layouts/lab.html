@@ -4,4 +4,5 @@ layout: default
 <article class="post">
   <p class="meta">{% if page.url == '/lab/' %}<a href="{{ '/' | relative_url }}">← home</a>{% else %}<a href="{{ '/lab/' | relative_url }}">← lab</a>{% endif %} · lab · {{ page.year | default: '2026' }}</p>
   {{ content }}
+  {% unless page.url == '/lab/' %}{% include comments.html %}{% endunless %}
 </article>

@@ -1,0 +1,24 @@
+{%- assign g = site.giscus -%}
+{%- if g and g.repo_id and g.repo_id != "" and g.category_id and g.category_id != "" -%}
+{%- assign es = false -%}{%- if page.lang == "es" -%}{%- assign es = true -%}{%- endif -%}
+<section class="comments" id="comments">
+  <h2 class="label">{% if es %}comentarios{% else %}comments{% endif %}</h2>
+  <p class="meta">{% if es %}// Deja una reacción o un comentario. Para comentar hace falta una cuenta de GitHub.{% else %}// Leave a reaction or a comment. Commenting needs a GitHub account.{% endif %}</p>
+  <script src="https://giscus.app/client.js"
+          data-repo="{{ g.repo }}"
+          data-repo-id="{{ g.repo_id }}"
+          data-category="{{ g.category }}"
+          data-category-id="{{ g.category_id }}"
+          data-mapping="pathname"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="transparent_dark"
+          data-lang="{% if es %}es{% else %}en{% endif %}"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async></script>
+  <noscript><p class="meta">{% if es %}Los comentarios necesitan JavaScript.{% else %}Comments need JavaScript.{% endif %} <a href="https://github.com/{{ g.repo }}/discussions">GitHub Discussions →</a></p></noscript>
+</section>
+{%- endif -%}
