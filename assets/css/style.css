@@ -1091,3 +1091,7 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 .comments { margin-top: 72px; }
 .comments .meta { margin: 0 0 18px; }
 .comments .giscus { min-height: 120px; }
+.warn { margin: 1.5em 0; padding: 16px 20px; border: 1px solid var(--accent2); border-left-width: 3px; background: rgba(255, 42, 109, .06); }
+.warn p:first-child { margin-top: 0; }
+.warn ul { margin-bottom: 0; }
+.warn strong { color: #ff9dbb; }

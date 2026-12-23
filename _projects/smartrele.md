@@ -1,5 +1,6 @@
 ---
 title: SmartRele
+seo_title: "SmartRele: open-hardware ESP-12F Wi-Fi mains relay (KiCad, JLCPCB) | Miguel Angel González Muñoz"
 repo: smartRele
 order: 2
 related: loadpilot
@@ -17,6 +18,7 @@ thumb: "/assets/img/posts/relay-v32/v31-pcb-top.png"
 thumb_alt: "KiCad render of the fabricated v3.1 board, top side"
 thumb_alt_es: "Render en KiCad de la placa v3.1 fabricada, cara superior"
 lab: "/lab/relay/"
+diy: build
 description_es: "Un relé Wi-Fi de un canal para cargas de 110–120 VAC y 10 A, con ESP-12F. Hardware abierto, fabricado con montaje completo en JLCPCB; la v3.2 añade medida de corriente y de red para un compresor."
 ---
 
@@ -72,4 +74,50 @@ The firmware on `main` is 1.6.4. On a v3.2 board it also runs the mains-loss cut
 
 DRC, ERC and schematic/PCB parity: 0 errors. Pinouts checked against datasheets with [kicad-verify](/projects/kicad-verify/), which uses this board as its reference.
 
-> This board runs at mains voltage. Assembly and installation by qualified people only.
+## Build it yourself
+
+<div class="warn" markdown="1">
+**This board switches mains voltage, and a mistake can kill.** Build and install it only if you are qualified to work on mains wiring. This guide covers the fabricated and tested board, **v3.1**, for **110–120 VAC only**: its varistor is not rated for 230 VAC. Before you connect anything, read the [safety section of the v3.1 README](https://github.com/techmiguel/smartRele/blob/v3.1/README.md#safety):
+
+- The load current does not flow through the on-board fuse. Install a **circuit breaker or fuse of 10 A or less** upstream, for this output alone.
+- **Never connect the programming header (J3) while the board is on mains.**
+- The board has no earth terminal. If the appliance has an earth conductor, join it straight from the supply to the appliance, outside the enclosure.
+- Mount it in an **insulating enclosure**, with metal screws only in MH1 and MH2. The printed enclosure is not certified: for a permanent installation, print it in a flame-retardant material or put it inside an approved junction box.
+</div>
+
+Everything below comes from the [`v3.1` tag](https://github.com/techmiguel/smartRele/tree/v3.1). The `main` branch now holds v3.2, which is not fabricated (yet), so its fabrication files are for a different board.
+
+### 1. Order the board
+
+Every part is on the top side, so JLCPCB assembles it completely and nothing is soldered by hand.
+
+1. Upload [`fabrication/gerbers_JLCPCB.zip`](https://github.com/techmiguel/smartRele/blob/v3.1/fabrication/gerbers_JLCPCB.zip) (2 layers, 1.6 mm).
+2. Turn on **PCB Assembly** for the top side and upload [`BOM_JLCPCB.csv`](https://github.com/techmiguel/smartRele/blob/v3.1/fabrication/BOM_JLCPCB.csv) and [`CPL_JLCPCB.csv`](https://github.com/techmiguel/smartRele/blob/v3.1/fabrication/CPL_JLCPCB.csv).
+3. Before paying, check in JLCPCB's viewer that U2 and K1 sit on their pads, the J1 wire entry faces the board edge, J3 pin 1 lands on the square pad (GND), and every BOM line has a part selected.
+
+The enclosure (STL files and print notes) is in [`enclosure/`](https://github.com/techmiguel/smartRele/tree/v3.1/enclosure).
+
+### 2. Flash it the first time
+
+With the board **disconnected from mains**:
+
+| USB-serial adapter (3.3 V logic) | J3 |
+|---|---|
+| TX | RX |
+| RX | TX |
+| GND | GND (pin 1, square pad) |
+| 5 V (VBUS) | 5V |
+
+J3 takes 5 V, not 3.3 V: a typical adapter's 3.3 V pin cannot supply the current peaks of the ESP8266. Hold **SW1** (GPIO0), press and release **SW2** (RST), then from [`firmware/`](https://github.com/techmiguel/smartRele/tree/v3.1/firmware):
+
+```
+pio run -e esp12f -t upload
+```
+
+Later updates go over Wi-Fi (OTA), so J3 is only needed once.
+
+### 3. What you should see
+
+On first boot it opens a `SmartRele-XXXXXX` access point. Join it, give it your Wi-Fi network, and the relay's web page and JSON API are on your network. Holding SW1 for 8 s erases the Wi-Fi settings. Only then, with the board in its enclosure and the breaker in place, wire the mains terminal J1: pin 1 neutral, pin 2 load output, pin 3 line.
+
+The tested v3.1 board runs firmware 1.3.0, the version in this tag. The firmware on `main` (1.6.4) adds features for v3.2 and has not been tested on a board yet.

@@ -1,4 +1,4 @@
-title: "Miguel Angel González Muñoz — Embedded systems & edge AI engineer"
+title: "Miguel Angel González Muñoz"
 tagline: Firmware · KiCad hardware · On-device AI
 description: "Embedded systems engineer. I write the firmware, design the board in KiCad and fit the model on the chip — then measure all three on the bench before calling them done."
 
@@ -9,7 +9,12 @@ baseurl: ""
 github_user: techmiguel
 email: techmigue@gmail.com
 image: /assets/img/og.png
-logo: /assets/img/og.png
+author:
+  name: Miguel Angel González Muñoz
+  url: https://techmiguel.github.io/
+  twitter: techmigue
+twitter:
+  username: techmigue
 social:
   name: Miguel Angel González Muñoz
   links:
@@ -35,6 +40,14 @@ defaults:
     values: {layout: post, image: /assets/img/og.png}
   - scope: {path: "", type: pages}
     values: {image: /assets/img/og.png}
+
+# Search engine ownership checks. Paste the code that Google Search Console
+# or Bing Webmaster Tools gives you for the "HTML tag" method and remove the
+# leading "# " from that line. An empty value would print an empty tag, so
+# leave the line commented until you have the code.
+webmaster_verifications:
+  google: AW97YUJcbNza8kBABOYxiIE198uLYObx9W4SBBrhLDA
+#  bing: PASTE_BING_CODE_HERE
 
 plugins:
   - jekyll-seo-tag
