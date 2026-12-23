@@ -56,3 +56,12 @@ plugins:
 exclude:
   - README.md
   - tools
+
+# Comments on project and lab pages, stored in this repository's GitHub
+# Discussions through giscus (https://giscus.app). The section stays hidden
+# until category_id is filled in.
+giscus:
+  repo: techmiguel/techmiguel.github.io
+  repo_id: R_kgDOWPwwWQ
+  category: Comments
+  category_id: "DIC_kwDOWPwwWc4DOMq4"
