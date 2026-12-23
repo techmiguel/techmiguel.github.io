@@ -1,5 +1,6 @@
 ---
 title: Stillpoint
+seo_title: "Stillpoint: open-hardware 60 GHz radar ceiling sensor design | Miguel Angel González Muñoz"
 repo: stillpoint
 order: 5
 related: kicad-verify

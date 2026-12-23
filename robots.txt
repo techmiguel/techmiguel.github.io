@@ -1,6 +1,8 @@
 ---
 layout: null
 ---
+# Every crawler may read the whole site: search engines, and the crawlers
+# that AI assistants use to search the web and fetch pages for an answer.
 User-agent: *
 Allow: /
 

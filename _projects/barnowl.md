@@ -1,5 +1,6 @@
 ---
 title: barnowl
+seo_title: "barnowl: battery ESP32 environmental station in bare-metal Rust | Miguel Angel González Muñoz"
 repo: barnowl
 order: 7
 year: 2026

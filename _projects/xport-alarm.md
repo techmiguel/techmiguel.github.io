@@ -1,5 +1,6 @@
 ---
 title: XPort Alarm System
+seo_title: "XPort Alarm System: 8-zone C8051F320 alarm over Ethernet | Miguel Angel González Muñoz"
 repo: xport-alarm-system
 order: 8
 related: siac

@@ -5,8 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
-  {% if page.seo_title %}<title>{{ page.seo_title }}</title>
-  {% seo title=false %}{% else %}{% seo %}{% endif %}
+  {%- if page.seo_title %}
+  <title>{{ page.seo_title | escape }}</title>
+  {%- capture seo_out %}{% seo title=false %}{% endcapture %}
+  {%- else %}
+  {%- capture seo_out %}{% seo %}{% endcapture %}
+  {%- endif %}
+  {%- if page.collection == "projects" %}
+  {%- comment %} jekyll-seo-tag would describe a project as a BlogPosting dated
+  at build time; replace its JSON-LD with a SoftwareSourceCode block. {% endcomment %}
+  {%- assign seo_parts = seo_out | split: '<script type="application/ld+json">' %}
+  {%- capture seo_out %}{{ seo_parts[0] }}{{ seo_parts[1] | split: '</script>' | last }}{% endcapture %}
+  {%- assign seo_lines = seo_out | newline_to_br | split: '<br />' %}
+  {%- for line in seo_lines %}{% unless line contains 'article:published_time' or line contains 'article:modified_time' %}{{ line }}{% endunless %}{% endfor %}
+  {% include project-ld.html %}
+  {%- else %}
+  {{ seo_out }}
+  {%- endif %}
   {%- if page.url == "/" or page.url == "/es/" %}
   <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
   <link rel="alternate" hreflang="es" href="{{ '/es/' | absolute_url }}">

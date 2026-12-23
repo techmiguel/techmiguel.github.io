@@ -1,5 +1,6 @@
 ---
 title: LoadPilot
+seo_title: "LoadPilot: load manager for hybrid solar inverters (ESP8266, ESP32-S3, Modbus) | Miguel Angel González Muñoz"
 repo: LoadPilot
 order: 1
 related: smartrele

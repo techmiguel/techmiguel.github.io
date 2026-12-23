@@ -1,5 +1,6 @@
 ---
 title: SmartRele
+seo_title: "SmartRele: open-hardware ESP-12F Wi-Fi mains relay (KiCad, JLCPCB) | Miguel Angel González Muñoz"
 repo: smartRele
 order: 2
 related: loadpilot

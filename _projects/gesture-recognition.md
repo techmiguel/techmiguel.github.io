@@ -1,5 +1,6 @@
 ---
 title: Gesture Recognition
+seo_title: "Gesture recognition on ESP32-S3 with an IMU and TensorFlow Lite Micro | Miguel Angel González Muñoz"
 repo: gesture-recognition
 order: 6
 related: neo

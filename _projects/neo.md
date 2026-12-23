@@ -1,5 +1,6 @@
 ---
 title: NEO
+seo_title: "NEO: open-source ESP32-S3 voice assistant with an on-chip wake word | Miguel Angel González Muñoz"
 repo: neo-robot
 order: 3
 related: gesture-recognition
