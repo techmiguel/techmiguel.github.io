@@ -46,7 +46,7 @@ defaults:
 # leading "# " from that line. An empty value would print an empty tag, so
 # leave the line commented until you have the code.
 webmaster_verifications:
-#  google: PASTE_GOOGLE_CODE_HERE
+  google: AW97YUJcbNza8kBABOYxiIE198uLYObx9W4SBBrhLDA
 #  bing: PASTE_BING_CODE_HERE
 
 plugins:
