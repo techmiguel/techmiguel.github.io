@@ -14,6 +14,7 @@ proof_es: "Bloqueó 21 de 23 defectos sembrados en una placa fabricada, y la pla
 image: "/assets/img/og.png"
 cover: false
 description_es: "Un filtro de verificación para placas KiCad, para agentes de IA además de la línea de comandos y la CI. Dice qué está mal, qué no pudo comprobar y por qué."
+diy: try
 ---
 
 ## The problem
@@ -59,5 +60,43 @@ It has since run on four more boards that are not fabricated (yet): [NEO](/proje
 - **`agent-review`** has an agent classify every finding as a real defect, noise, intended design or one for a human, each backed by quotes the code re-checks. With `--fix` it applies the proven fixes to a copy, re-runs the full verifier on it, and discards the copy if anything new appears.
 - **`bench`** runs a folder of boards against hand-confirmed verdicts and reports recall, known noise and unlabelled findings, so every change to the tool is judged against them.
 - New checks: controlled impedance from the board's own stackup, silkscreen left on pads, and an audit of the project's own ERC and DRC settings.
+
+## Try it
+
+It runs locally, with no account or API key, on boards saved by KiCad 8, 9 or 10. You need Python 3.10 or newer; the full gate also needs KiCad 10's `kicad-cli` (if it is not on your `PATH`, point `KICAD_CLI` at it).
+
+```
+pip install kicad-verify
+kicadverify setup                               # downloads the pinned analysis engine
+```
+
+**Boards to try it on, ready to download:**
+
+- **[SmartRele v3.1 (zip, 4.5 MB)](https://github.com/techmiguel/smartRele/archive/refs/tags/v3.1.zip):** the fabricated board, with its own `verification/pcb/` already set up. Unzip it and run the fab gate (needs KiCad 10):
+
+  ```
+  kicadverify verify smartRele-3.1 --gate fab
+  ```
+
+- **[kicad-verify with ten public example boards (zip, 11 MB)](https://github.com/techmiguel/kicad-verify/archive/refs/heads/main.zip):** KiCad 7 to 10, two to six layers, mains, RF and FPGA designs, with their licences. The fast checks run without KiCad installed:
+
+  ```
+  kicadverify verify --fast kicad-verify-main/examples/openevse
+  ```
+
+**On your own board:**
+
+```
+kicadverify init path/to/project --ci github    # creates verification/pcb/ and a GitHub Actions workflow
+kicadverify verify path/to/project --gate fab   # ready to fabricate?
+```
+
+On a two-layer board the full run takes 10 to 20 s, and `verify --fast` about 4 s. What you should see:
+
+- **A summary line** with how many requirements are VERIFIED, FAILED, NOT_VERIFIABLE and NOT_RUN, then each failure with the part and net it concerns, like the reversed LED above.
+- **A gate verdict** and an exit code: 0 the gate passes, 1 blocked, 2 the requirement set has errors, 3 no KiCad project found.
+- **Reports** in `verification/pcb/reports/`: `verification_report.md` to read and `verify_report.json` for CI or an agent.
+
+Expect the first run on a new board to block, the example boards included. That is the tool working: each NOT_VERIFIABLE requirement names the input it needs, such as your fab's limits, the critical pins from the datasheets or the mounting holes. Provide it, or exclude the requirement with a reason.
 
 > No tool can prove a board works. VERIFIED means "no defect of this kind, within this coverage".

@@ -25,6 +25,9 @@
         {%- if p.lab %}
         <a href="{{ p.lab | relative_url }}">{% if es %}pruébalo en el navegador{% else %}try it in the browser{% endif %} →</a>
         {%- endif %}
+        {%- if p.diy %}
+        <a href="{{ p.url | relative_url }}#{% if p.diy == 'try' %}try-it{% else %}build-it-yourself{% endif %}">{% if p.diy == 'try' %}{% if es %}pruébalo{% else %}try it{% endif %}{% else %}{% if es %}móntalo tú{% else %}build it yourself{% endif %}{% endif %} →</a>
+        {%- endif %}
       </p>
       <p class="tags">{{ p.tags | join: ' · ' }}</p>
     </div>
@@ -45,6 +48,9 @@
     <p class="card-links">
       <a href="{{ p.url | relative_url }}">{% if es %}detalles{% else %}details{% endif %} →</a>
       <a href="https://github.com/{{ site.github_user }}/{{ p.repo }}">{% if es %}código{% else %}code{% endif %} →</a>
+      {%- if p.diy %}
+      <a href="{{ p.url | relative_url }}#{% if p.diy == 'try' %}try-it{% else %}build-it-yourself{% endif %}">{% if p.diy == 'try' %}{% if es %}pruébalo{% else %}try it{% endif %}{% else %}{% if es %}móntalo tú{% else %}build it yourself{% endif %}{% endif %} →</a>
+      {%- endif %}
     </p>
     <p class="tags">{{ p.tags | join: ' · ' }}</p>
   </article>
