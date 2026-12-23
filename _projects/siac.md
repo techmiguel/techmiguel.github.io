@@ -1,5 +1,6 @@
 ---
 title: SIAC
+seo_title: "SIAC: open-hardware environmental monitoring system (CUJAE thesis) | Miguel Angel González Muñoz"
 repo: siac-environmental-monitoring-system
 order: 9
 related: xport-alarm

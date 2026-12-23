@@ -1,15 +1,26 @@
+{%- assign es = false -%}{%- if page.lang == "es" -%}{%- assign es = true -%}{%- endif -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "{{ site.social.name }}",
+  "@id": "{{ '/' | absolute_url }}#person",
+  "name": {{ site.social.name | jsonify }},
   "alternateName": "Migue",
-  "jobTitle": "{% if page.lang == 'es' %}Ingeniero de sistemas embebidos{% else %}Embedded systems engineer{% endif %}",
+  "jobTitle": "{% if es %}Ingeniero de sistemas embebidos{% else %}Embedded systems engineer{% endif %}",
+  "description": {{ page.description | default: site.description | jsonify }},
   "url": "{{ '/' | absolute_url }}",
   "image": "{{ '/assets/img/miguel.jpg' | absolute_url }}",
   "email": "mailto:{{ site.email }}",
+  "nationality": {"@type": "Country", "name": "Spain"},
+  "knowsLanguage": ["es", "en"],
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "CUJAE"},
-  "knowsAbout": ["Embedded systems", "Firmware", "C", "C++", "Rust", "ESP32", "KiCad", "PCB design", "TinyML", "TensorFlow Lite Micro"],
-  "sameAs": [{% for l in site.social.links %}"{{ l }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "degree",
+    "name": "{% if es %}Ingeniero en Automática{% else %}Automation Engineering degree (Ingeniero en Automática){% endif %}",
+    "recognizedBy": {"@type": "CollegeOrUniversity", "name": "CUJAE"}
+  },
+  "knowsAbout": ["Embedded systems", "Firmware", "C", "C++", "Rust", "ESP32", "ESP-IDF", "FreeRTOS", "KiCad", "PCB design", "TinyML", "TensorFlow Lite Micro", "Modbus", "MQTT"],
+  "sameAs": {{ site.social.links | jsonify }}
 }
 </script>

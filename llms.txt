@@ -1,0 +1,36 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign projects = site.projects | sort: 'order' -%}
+# {{ site.social.name }}
+
+> Embedded systems engineer who writes the firmware, designs the board in KiCad and fits the machine-learning model on the chip, then measures all three on the bench before calling them done. Open to embedded firmware and hardware roles: Sevilla, Spain, from March 2027, or remote in the EU; remote interviews now. Spanish citizen; Automation Engineering degree (CUJAE, 2022) recognised in Spain as a Grado.
+
+Base URL: {{ '/' | absolute_url }}
+
+Also known as Migue. GitHub: [techmiguel](https://github.com/{{ site.github_user }}). Contact: {{ site.email }}. Every project below is open source on GitHub; each project page says what has been measured on real hardware and what has not, and a board that is designed but not built is marked "not fabricated (yet)".
+
+Skills: C, C++, Rust (no_std), Python; ESP-IDF, FreeRTOS, Embassy, PlatformIO; I2C, SPI, UART, I2S, Modbus RTU, MQTT, ESP-NOW; KiCad schematic and PCB, DRC/DFM, mains isolation and creepage, JLCPCB assembly; TensorFlow Lite Micro, int8 quantisation.
+
+## About
+
+- [Home (English)]({{ '/' | absolute_url }}): who he is, availability, selected work, experience and skills
+- [Inicio (español)]({{ '/es/' | absolute_url }}): the same page in Spanish
+- [CV (PDF, English)]({{ '/cv.pdf' | absolute_url }}): one-page CV
+- [CV (PDF, español)]({{ '/cv-es.pdf' | absolute_url }}): one-page CV in Spanish
+
+## Projects
+{% for p in projects %}
+- [{{ p.title }}]({{ p.url | absolute_url }}): {{ p.description }}{% if p.status %} Status: {{ p.status }}.{% endif %} Code: https://github.com/{{ site.github_user }}/{{ p.repo }}
+{%- endfor %}
+
+## Blog
+{% assign posts = site.posts | sort: 'date' | reverse %}{% for post in posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }} ({{ post.date | date: '%Y-%m-%d' }})
+{%- endfor %}
+
+## Lab (interactive, in the browser)
+{% assign labs = site.pages | where: "layout", "lab" | sort: 'url' %}{% for l in labs %}{% if l.url != '/lab/' %}
+- [{{ l.title }}]({{ l.url | absolute_url }}): {{ l.description }}
+{%- endif %}{% endfor %}

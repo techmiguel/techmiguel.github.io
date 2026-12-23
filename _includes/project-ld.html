@@ -1,0 +1,29 @@
+{%- assign img = page.image | default: site.image -%}
+{%- unless img contains "://" -%}{%- assign img = img | absolute_url -%}{%- endunless -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "image": {{ img | jsonify }},
+  "codeRepository": "https://github.com/{{ site.github_user }}/{{ page.repo }}",
+  "keywords": {{ page.tags | jsonify }},
+  {%- if page.status %}
+  "creativeWorkStatus": {{ page.status | jsonify }},
+  {%- endif %}
+  {%- if page.year %}
+  "dateCreated": "{{ page.year }}",
+  {%- endif %}
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "@id": "{{ '/' | absolute_url }}#person",
+    "name": {{ site.social.name | jsonify }},
+    "url": "{{ '/' | absolute_url }}"
+  },
+  "isPartOf": {"@type": "WebSite", "name": {{ site.title | jsonify }}, "url": "{{ '/' | absolute_url }}"}
+}
+</script>

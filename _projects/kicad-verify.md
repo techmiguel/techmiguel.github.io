@@ -1,5 +1,6 @@
 ---
 title: kicad-verify
+seo_title: "kicad-verify: verification gate for KiCad PCBs, for CI and AI agents | Miguel Angel González Muñoz"
 repo: kicad-verify
 order: 4
 related: smartrele
