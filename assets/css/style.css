@@ -1095,3 +1095,29 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 .warn p:first-child { margin-top: 0; }
 .warn ul { margin-bottom: 0; }
 .warn strong { color: #ff9dbb; }
+
+/* machine-copilot: "What's coming next" */
+.mc-next { margin: 56px 0 8px; padding-top: 28px; border-top: 1px solid var(--line); }
+.mc-next-label { margin: 0 0 18px; font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mc-product { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; align-items: start; }
+.mc-device { width: 100%; height: auto; fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.mc-device .lid { stroke: var(--accent); }
+.mc-device .lid-in { stroke: var(--accent); opacity: .45; }
+.post .mc-product h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.mc-sub { margin: 0 0 12px; font-size: .92rem; line-height: 1.6; color: var(--muted); }
+.mc-feats { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; font-size: .86rem; line-height: 1.5; }
+.mc-feats li { padding-left: 14px; position: relative; color: var(--text); }
+.mc-feats li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 1px; background: var(--accent); }
+.mc-note { margin: 14px 0 0; font-size: .8rem; color: var(--muted); }
+.mc-road { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; counter-reset: none; }
+.mc-road li { padding-top: 10px; border-top: 2px solid var(--line); font-size: .78rem; line-height: 1.45; color: var(--muted); }
+.mc-road li span { display: block; margin-bottom: 4px; font-family: var(--mono); font-size: .72rem; color: var(--text); }
+.mc-road li.is-done { border-top-color: var(--accent); }
+@media (max-width: 720px) {
+  .mc-product { grid-template-columns: 1fr; }
+  .mc-device { max-width: 200px; }
+  .mc-feats { grid-template-columns: 1fr; }
+  .mc-road { grid-template-columns: 1fr; gap: 0; }
+  .mc-road li { padding: 8px 0 8px 14px; border-top: 0; border-left: 2px solid var(--line); }
+  .mc-road li.is-done { border-left-color: var(--accent); }
+}
