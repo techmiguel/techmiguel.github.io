@@ -63,6 +63,9 @@ Everything above is written and checked in CI, and none of it has run on the pro
     </div>
   </div>
 
+  <p class="mc-sub mc-inside">Inside, one 66 × 50 mm board does the work. Tap a part to see what it does.</p>
+  {% include mc-board.html %}
+
   <ol class="mc-road">
     <li class="is-done"><span>2026</span>v1 module: firmware, portable core and board design</li>
     <li class="is-done"><span>Dec 2026</span>Pro node designed: boards, firmware and enclosure</li>
