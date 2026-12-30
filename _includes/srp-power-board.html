@@ -1,0 +1,159 @@
+<figure class="mcb mcb-ns" id="srp-power" data-face="F" data-blocks="{&quot;mains&quot;: [&quot;Mains input&quot;, &quot;230 V terminals, fuse, surge protection and snubber.&quot;], &quot;switch&quot;: [&quot;Relays&quot;, &quot;Two 16 A relays, one per pole, so the load is cut on line and neutral.&quot;], &quot;meter&quot;: [&quot;Metering&quot;, &quot;Class 0.2 metering chip on a Kelvin shunt and voltage dividers, plus a hardware overcurrent trip.&quot;], &quot;iso&quot;: [&quot;Isolation&quot;, &quot;Reinforced isolation between the mains and everything you can touch: SPI, fault lines and RS-485.&quot;], &quot;psu&quot;: [&quot;Isolated supply&quot;, &quot;Isolated 5 V supply from the mains for the whole device.&quot;], &quot;mech&quot;: [&quot;Mechanics&quot;, &quot;Board-to-board socket, terminals guard slot and marks for automated assembly.&quot;]}">
+  <div class="mcb-faces" role="group" aria-label="Board side"><button type="button" data-face="F" aria-pressed="true">Top side</button><button type="button" data-face="B" aria-pressed="false">Bottom side</button></div>
+  <div class="mcb-legend" role="toolbar" aria-label="Sections of the board">
+<button type="button" data-b="mains">Mains input</button>
+<button type="button" data-b="switch">Relays</button>
+<button type="button" data-b="meter">Metering</button>
+<button type="button" data-b="iso">Isolation</button>
+<button type="button" data-b="psu">Isolated supply</button>
+<button type="button" data-b="mech">Mechanics</button>
+  </div>
+  <svg class="mcb-svg" viewBox="99.14 99.14 88.23 51.73" role="group" aria-label="Power board, 86.5 by 50 mm, seen from the top. Each part can be selected to show what it does." style="--lbl:1.90px">
+<rect class="edge" x="100.00" y="100.00" width="86.50" height="50.00" rx="0.6"/>
+<path class="cut" d="M103.40 124.10L109.30 124.10 M100.00 100.00L100.00 150.00 M109.30 124.10A0.90 0.90 0 0 1 109.30 125.90 M103.40 125.90L109.30 125.90 M186.50 100.00L100.00 100.00 M186.50 150.00L186.50 100.00 M103.40 125.90A0.90 0.90 0 0 1 103.40 124.10 M100.00 150.00L186.50 150.00"/>
+<rect x="110.95" y="113.89" width="25.90" height="25.90" rx="0.30" class="p big" data-f="F" data-b="psu" data-r="PS1" data-t="Isolated AC/DC supply" data-d="5 V from the mains with 4.25 kV isolation." data-pn="BAC05S05DC"/>
+<rect x="150.40" y="120.45" width="13.00" height="29.30" rx="0.30" class="p big" data-f="F" data-b="switch" data-r="K1" data-t="Line relay" data-d="16 A relay on the line pole." data-pn="G2RL-1A-E"/>
+<rect x="137.10" y="120.45" width="13.00" height="29.30" rx="0.30" class="p big" data-f="F" data-b="switch" data-r="K2" data-t="Neutral relay" data-d="16 A relay on the neutral pole." data-pn="G2RL-1A-E"/>
+<rect x="100.10" y="100.30" width="10.81" height="16.25" rx="0.30" class="p big" data-f="F" data-b="iso" data-r="J3" data-t="RS-485 terminals" data-d="A, B and isolated ground for the bus."/>
+<rect x="176.50" y="116.50" width="10.00" height="17.50" rx="0.30" class="p big" data-f="F" data-b="mains" data-r="RV1" data-t="Surge protector" data-d="Thermally protected varistor against surges on the mains." data-pn="TMOV14RP275E"/>
+<rect x="176.50" y="134.00" width="10.00" height="16.00" rx="0.30" class="p big" data-f="F" data-b="mains" data-r="J2" data-t="Load output terminals" data-d="Line and neutral out to the compressor, pump or fan."/>
+<rect x="100.00" y="134.00" width="10.00" height="16.00" rx="0.30" class="p big" data-f="F" data-b="mains" data-r="J1" data-t="Mains input terminals" data-d="Line and neutral in, 7.5 mm pitch, for 16 A."/>
+<rect x="154.07" y="100.35" width="11.86" height="13.30" rx="0.30" class="p big" data-f="F" data-b="iso" data-r="U1" data-t="SPI isolator" data-d="Reinforced 4-channel isolator with its own isolated supply, for the metering chip." data-pn="ISOW7741"/>
+<rect x="111.37" y="100.35" width="11.86" height="13.30" rx="0.30" class="p big" data-f="F" data-b="iso" data-r="U3" data-t="Isolated RS-485" data-d="Isolated transceiver with its own supply, for Modbus." data-pn="ADM2587E"/>
+<rect x="132.56" y="106.97" width="21.35" height="6.10" rx="0.30" class="p big" data-f="F" data-b="mech" data-r="J4" data-t="Board-to-board socket" data-d="Joins the power board to the control board above it."/>
+<rect x="154.07" y="101.60" width="11.86" height="10.80" rx="0.30" class="p big" data-f="B" data-b="iso" data-r="U2" data-t="Fault isolator" data-d="Reinforced 2-channel isolator for the metering interrupt and the overcurrent fault. Fails safe." data-pn="ISO7720"/>
+<rect x="124.88" y="104.05" width="7.10" height="9.40" rx="0.30" class="p big" data-f="F" data-b="psu" data-r="C2" data-t="5 V reservoir" data-d="Covers the relay and radio current peaks."/>
+<rect x="175.37" y="105.37" width="7.26" height="7.26" rx="0.30" class="p big" data-f="F" data-b="meter" data-r="U6" data-t="Metering chip" data-d="Three-phase-capable metering front end with 24-bit converters, used here for class 0.2 single-phase energy and power quality." data-pn="ADE9000"/>
+<rect x="118.30" y="132.07" width="11.40" height="4.26" rx="0.30" class="p big" data-f="B" data-b="psu" data-r="F1" data-t="Supply fuse" data-d="Time-lag fuse for the supply branch." data-pn="T4A"/>
+<rect x="165.05" y="141.30" width="5.90" height="7.40" rx="0.30" class="p big" data-f="B" data-b="mains" data-r="C1" data-t="Snubber capacitor" data-d="X2 safety capacitor that softens the switching of inductive loads."/>
+<rect x="163.60" y="134.25" width="4.00" height="7.50" rx="0.30" class="p big" data-f="F" data-b="meter" data-r="RS1" data-t="Current shunt" data-d="1 mΩ Kelvin shunt in the line."/>
+<rect x="170.08" y="139.18" width="3.84" height="7.64" rx="0.30" class="p big" data-f="F" data-b="meter" data-r="R33" data-t="High-voltage divider" data-d="1 MΩ resistor of a mains voltage divider."/>
+<rect x="176.08" y="122.18" width="3.84" height="7.64" rx="0.30" class="p big" data-f="B" data-b="meter" data-r="R30" data-t="High-voltage divider" data-d="1 MΩ resistor of a mains voltage divider."/>
+<rect x="169.08" y="124.68" width="3.84" height="7.64" rx="0.30" class="p big" data-f="B" data-b="meter" data-r="R35" data-t="High-voltage divider" data-d="1 MΩ resistor of a mains voltage divider."/>
+<rect x="166.08" y="133.58" width="3.84" height="7.64" rx="0.30" class="p big" data-f="B" data-b="mains" data-r="R1" data-t="Snubber resistor" data-d="Works with the snubber capacitor."/>
+<rect x="171.68" y="135.58" width="7.64" height="3.84" rx="0.30" class="p big" data-f="B" data-b="mains" data-r="R2" data-t="Snubber resistor" data-d="Works with the snubber capacitor."/>
+<rect x="171.67" y="112.95" width="3.50" height="6.96" rx="0.30" class="p big" data-f="B" data-b="meter" data-r="U8" data-t="Overcurrent comparator" data-d="Trips the hardware fault line on a short circuit, without waiting for firmware." data-pn="TLV1702"/>
+<rect x="182.80" y="110.25" width="3.60" height="6.15" rx="0.30" class="p big" data-f="F" data-b="mains" data-r="J6" data-t="Part" data-d="Part of the mains input network."/>
+<rect x="182.70" y="104.50" width="3.40" height="4.20" rx="0.30" class="p big" data-f="F" data-b="meter" data-r="Y1" data-t="Metering crystal" data-d="24.576 MHz crystal for the metering chip."/>
+<rect x="142.48" y="113.76" width="4.10" height="3.40" rx="0.30" class="p big" data-f="F" data-b="iso" data-r="U5" data-t="Bus buffer" data-d="Keeps the metering chip off the shared SPI bus when it is not addressed."/>
+<rect x="171.35" y="117.70" width="4.10" height="3.40" rx="0.30" class="p big" data-f="F" data-b="meter" data-r="U7" data-t="Metering supply" data-d="3.3 V regulator for the metering side, at mains potential." data-pn="TLV75533P"/>
+<rect x="170.46" y="104.95" width="4.10" height="3.40" rx="0.30" class="p big" data-f="F" data-b="meter" data-r="U9" data-t="Logic gate" data-d="Combines the two overcurrent comparators into one fault line."/>
+<rect x="108.68" y="105.70" width="3.84" height="3.40" rx="0.30" class="p big" data-f="B" data-b="iso" data-r="D10" data-t="Bus protection" data-d="TVS on the RS-485 lines."/>
+<rect x="149.45" y="101.87" width="2.30" height="4.70" rx="0.30" class="p big" data-f="F" data-b="switch" data-r="D2" data-t="Coil clamp" data-d="Lets the line relay open faster, which saves its contacts."/>
+<rect x="136.45" y="104.23" width="4.70" height="2.30" rx="0.30" class="p big" data-f="F" data-b="switch" data-r="D4" data-t="Coil clamp" data-d="Lets the neutral relay open faster, which saves its contacts."/>
+<rect x="146.70" y="101.77" width="2.30" height="4.70" rx="0.30" class="p big" data-f="F" data-b="switch" data-r="D1" data-t="Coil diode" data-d="Part of the fast-release circuit of the line relay coil."/>
+<rect x="141.60" y="104.23" width="4.70" height="2.30" rx="0.30" class="p big" data-f="F" data-b="switch" data-r="D3" data-t="Coil diode" data-d="Part of the fast-release circuit of the neutral relay coil."/>
+<rect x="137.29" y="113.60" width="4.60" height="2.30" rx="0.30" class="p big" data-f="F" data-b="psu" data-r="C6" data-t="Capacitor" data-d="Decoupling of the isolated supply."/>
+<rect x="133.28" y="101.95" width="2.30" height="4.60" rx="0.30" class="p big" data-f="F" data-b="psu" data-r="C3" data-t="Capacitor" data-d="Decoupling of the isolated supply."/>
+<rect x="107.32" y="109.64" width="2.24" height="4.56" rx="0.30" class="p big" data-f="B" data-b="iso" data-r="R93" data-t="Resistor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="114.01" y="110.61" width="2.50" height="3.30" rx="0.30" class="p big" data-f="B" data-b="iso" data-r="JP1" data-t="Bus termination" data-d="Close to terminate the bus at this node."/>
+<rect x="111.70" y="101.72" width="1.96" height="3.40" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C94" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="120.50" y="112.77" width="3.40" height="1.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C92" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="126.20" y="101.69" width="3.40" height="1.96" rx="0.30" class="p" data-f="F" data-b="psu" data-r="C5" data-t="Capacitor" data-d="Decoupling of the isolated supply."/>
+<rect x="172.33" y="102.47" width="3.40" height="1.96" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C10" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="164.70" y="114.52" width="3.40" height="1.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C83" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="152.65" y="112.87" width="3.40" height="1.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C80" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="130.10" y="101.00" width="2.66" height="2.50" rx="0.30" class="p" data-f="F" data-b="psu" data-r="U4" data-t="3.3 V regulator" data-d="Supply for the isolators and the RS-485 side." data-pn="TLV75533P"/>
+<rect x="100.75" y="117.75" width="2.50" height="2.50" rx="1.25" class="p" data-f="F" data-b="mech" data-r="FID1" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="143.75" y="99.95" width="2.50" height="2.50" rx="1.25" class="p" data-f="F" data-b="mech" data-r="FID2" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="184.15" y="99.85" width="2.50" height="2.50" rx="1.25" class="p" data-f="F" data-b="mech" data-r="FID3" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="143.75" y="99.95" width="2.50" height="2.50" rx="1.25" class="p" data-f="B" data-b="mech" data-r="FID5" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="100.75" y="117.75" width="2.50" height="2.50" rx="1.25" class="p" data-f="B" data-b="mech" data-r="FID4" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="184.15" y="99.85" width="2.50" height="2.50" rx="1.25" class="p" data-f="B" data-b="mech" data-r="FID6" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="123.63" y="100.63" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="iso" data-r="R90" data-t="Resistor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="109.72" y="100.61" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C95" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="114.24" y="103.71" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="FB1" data-t="Ferrite bead" data-d="Filters the emissions of the isolated supply."/>
+<rect x="111.98" y="110.72" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C96" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="110.04" y="109.51" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="R91" data-t="Resistor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="121.22" y="109.27" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C90" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="119.22" y="109.27" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C93" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="107.74" y="102.22" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="R92" data-t="Resistor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="112.95" y="107.12" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C97" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="121.22" y="101.77" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C91" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="150.62" y="117.87" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="iso" data-r="C81" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="136.20" y="102.27" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="psu" data-r="C4" data-t="Capacitor" data-d="Decoupling of the isolated supply."/>
+<rect x="179.37" y="114.35" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mains" data-r="R3" data-t="Resistor" data-d="Part of the mains input network."/>
+<rect x="179.40" y="102.93" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mains" data-r="R4" data-t="Resistor" data-d="Bias for the unfitted leakage-current input."/>
+<rect x="143.05" y="117.73" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="psu" data-r="C8" data-t="Capacitor" data-d="Decoupling of the isolated supply."/>
+<rect x="179.28" y="100.98" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C16" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="150.62" y="100.88" width="2.96" height="1.46" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C87" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="179.20" y="117.49" width="2.96" height="1.46" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R71" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="172.76" y="104.02" width="2.96" height="1.46" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R34" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="171.27" y="111.20" width="2.96" height="1.46" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R67" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="182.43" y="116.23" width="2.96" height="1.46" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R32" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="170.76" y="109.41" width="2.96" height="1.46" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R68" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="166.12" y="111.47" width="2.96" height="1.46" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C84" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="171.03" y="110.15" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C14" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="177.49" y="100.77" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C12" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="141.87" y="100.81" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="iso" data-r="R80" data-t="Resistor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="139.61" y="100.77" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="psu" data-r="C7" data-t="Capacitor" data-d="Decoupling of the isolated supply."/>
+<rect x="172.08" y="113.60" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R65" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="172.08" y="122.92" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R64" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="179.27" y="114.25" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R70" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="177.18" y="100.67" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R36" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="152.12" y="102.90" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C82" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="184.27" y="107.60" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R31" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="167.42" y="106.91" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C85" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="103.52" y="134.07" width="2.96" height="1.46" rx="0.30" class="p" data-f="B" data-b="mains" data-r="TH1" data-t="Terminal temperature sensor" data-d="Watches the temperature of the input terminal."/>
+<rect x="167.42" y="102.46" width="1.46" height="2.96" rx="0.30" class="p" data-f="B" data-b="iso" data-r="C86" data-t="Capacitor" data-d="Bias, termination or decoupling of the isolated interfaces."/>
+<rect x="174.47" y="139.52" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="mains" data-r="TH2" data-t="Terminal temperature sensor" data-d="Watches the temperature of the output terminal."/>
+<rect x="171.12" y="136.42" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R62" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="172.70" y="132.92" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R63" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="147.16" y="117.01" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="switch" data-r="TP2" data-t="Test point" data-d="Bench test point."/>
+<rect x="147.03" y="114.46" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="switch" data-r="TP1" data-t="Test point" data-d="Bench test point."/>
+<rect x="149.64" y="115.41" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="switch" data-r="TP3" data-t="Test point" data-d="Bench test point."/>
+<rect x="154.10" y="117.25" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="switch" data-r="TP4" data-t="Test point" data-d="Bench test point."/>
+<rect x="152.17" y="114.22" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="switch" data-r="TP5" data-t="Test point" data-d="Bench test point."/>
+<rect x="174.25" y="105.75" width="2.00" height="2.00" rx="1.00" class="p" data-f="B" data-b="meter" data-r="TP11" data-t="Test point" data-d="Bench test point at mains potential. Isolated probing only."/>
+<rect x="181.70" y="106.81" width="2.00" height="2.00" rx="1.00" class="p" data-f="B" data-b="meter" data-r="TP12" data-t="Test point" data-d="Bench test point at mains potential. Isolated probing only."/>
+<rect x="179.25" y="102.30" width="2.00" height="2.00" rx="1.00" class="p" data-f="B" data-b="meter" data-r="TP10" data-t="Test point" data-d="Bench test point at mains potential. Isolated probing only."/>
+<rect x="182.25" y="104.50" width="2.00" height="2.00" rx="1.00" class="p" data-f="B" data-b="meter" data-r="TP13" data-t="Test point" data-d="Bench test point at mains potential. Isolated probing only."/>
+<rect x="166.26" y="112.01" width="0.94" height="1.86" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R18" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="168.29" y="104.63" width="1.86" height="0.94" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R11" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="166.39" y="100.90" width="0.94" height="1.86" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R16" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="167.90" y="112.76" width="0.94" height="1.86" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R14" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="168.38" y="103.38" width="1.86" height="0.94" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R15" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="169.36" y="112.72" width="0.94" height="1.86" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R13" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="166.42" y="103.64" width="0.94" height="1.86" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R19" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="174.85" y="113.10" width="0.94" height="1.86" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R73" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="173.88" y="115.31" width="1.86" height="0.94" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R66" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="167.63" y="105.92" width="0.94" height="1.86" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R12" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="171.05" y="102.65" width="0.94" height="1.86" rx="0.30" class="p" data-f="F" data-b="meter" data-r="R10" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="171.49" y="107.09" width="0.94" height="1.86" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R72" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="178.80" y="111.89" width="0.94" height="1.86" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R21" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="172.93" y="107.21" width="0.94" height="1.86" rx="0.30" class="p" data-f="B" data-b="meter" data-r="R69" data-t="Resistor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="168.10" y="109.14" width="0.92" height="1.82" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C22" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="166.42" y="109.66" width="0.92" height="1.82" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C26" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="166.29" y="105.86" width="0.92" height="1.82" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C27" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="184.79" y="108.42" width="0.92" height="1.82" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C19" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="173.85" y="123.17" width="0.92" height="1.82" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C64" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="172.81" y="110.04" width="0.92" height="1.82" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C11" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="176.22" y="101.98" width="0.92" height="1.82" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C13" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="171.47" y="133.78" width="0.92" height="1.82" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C63" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="170.50" y="112.93" width="0.92" height="1.82" rx="0.30" class="p" data-f="B" data-b="meter" data-r="C65" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="182.24" y="112.20" width="0.92" height="1.82" rx="0.30" class="p" data-f="B" data-b="meter" data-r="C29" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="175.46" y="114.52" width="0.92" height="1.82" rx="0.30" class="p" data-f="B" data-b="meter" data-r="C62" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="171.35" y="108.69" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C67" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="168.54" y="101.93" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C23" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="176.14" y="113.74" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C15" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="173.49" y="121.44" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C61" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="168.35" y="100.66" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C24" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="172.12" y="101.12" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C18" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="175.20" y="100.64" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C17" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="168.50" y="111.30" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C21" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="171.49" y="121.44" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C60" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="183.12" y="103.50" width="1.82" height="0.92" rx="0.30" class="p" data-f="F" data-b="meter" data-r="C20" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="181.19" y="114.48" width="1.82" height="0.92" rx="0.30" class="p" data-f="B" data-b="meter" data-r="C32" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="176.69" y="113.55" width="1.82" height="0.92" rx="0.30" class="p" data-f="B" data-b="meter" data-r="C31" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="172.10" y="120.20" width="1.82" height="0.92" rx="0.30" class="p" data-f="B" data-b="meter" data-r="C66" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="174.99" y="101.53" width="1.82" height="0.92" rx="0.30" class="p" data-f="B" data-b="meter" data-r="C34" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="174.61" y="102.79" width="1.82" height="0.92" rx="0.30" class="p" data-f="B" data-b="meter" data-r="C33" data-t="Capacitor" data-d="Voltage sensing, filtering or decoupling of the metering side."/>
+<rect x="167.85" y="133.85" width="0.50" height="1.50" rx="0.30" class="p" data-f="F" data-b="meter" data-r="NT1" data-t="Ground tie" data-d="Single-point reference of the metering side to the shunt."/>
+<g class="lbl" aria-hidden="true"><text x="156.90" y="135.77" data-f="F">K1 L</text><text x="143.60" y="135.77" data-f="F">K2 N</text><text x="123.90" y="127.51" data-f="F">PSU</text><text x="179.00" y="109.67" data-f="F">ADE9000</text><text x="105.00" y="142.67" data-f="F">IN</text><text x="181.50" y="142.67" data-f="F">OUT</text><text x="105.50" y="109.09" data-f="F">RS-485</text><text x="165.60" y="138.67" data-f="F">SHUNT</text><text x="160.00" y="107.67" data-f="F">ISO</text></g>
+</svg>
+  <div class="mcb-info" aria-live="polite">
+    <p class="mcb-k">Power board · 86.5 × 50 mm · 4 layers, 2 oz</p>
+    <p class="mcb-t">Tap a part or a section</p>
+    <p class="mcb-d">Mains on one side of the barrier, everything you can touch on the other.</p>
+  </div>
+</figure>

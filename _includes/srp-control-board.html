@@ -1,0 +1,119 @@
+<figure class="mcb mcb-ns" id="srp-control" data-face="F" data-blocks="{&quot;mcu&quot;: [&quot;Processor&quot;, &quot;Wi-Fi processor that runs the metering, the diagnosis and the connection, with USB-C for service.&quot;], &quot;safety&quot;: [&quot;Safety chain&quot;, &quot;Hardware logic and a window watchdog between the processor and the relays. Firmware cannot override it.&quot;], &quot;periph&quot;: [&quot;Memory and clock&quot;, &quot;Non-volatile memory for energy counters and the event log, a real-time clock with backup, and the ambient sensor.&quot;], &quot;power&quot;: [&quot;Power&quot;, &quot;3.3 V supply from the isolated 5 V rail, and a monitor that warns before the supply drops.&quot;], &quot;mech&quot;: [&quot;Mechanics&quot;, &quot;Board-to-board header and marks for automated assembly.&quot;]}">
+  <div class="mcb-faces" role="group" aria-label="Board side"><button type="button" data-face="F" aria-pressed="true">Front side</button><button type="button" data-face="B" aria-pressed="false">Rear side</button></div>
+  <div class="mcb-legend" role="toolbar" aria-label="Sections of the board">
+<button type="button" data-b="mcu">Processor</button>
+<button type="button" data-b="safety">Safety chain</button>
+<button type="button" data-b="periph">Memory and clock</button>
+<button type="button" data-b="power">Power</button>
+<button type="button" data-b="mech">Mechanics</button>
+  </div>
+  <svg class="mcb-svg" viewBox="99.43 99.43 58.14 50.14" role="group" aria-label="Control board, 57 by 49 mm, seen from the front cover. Each part can be selected to show what it does." style="--lbl:1.25px">
+<rect class="edge" x="100.00" y="100.00" width="57.00" height="49.00" rx="0.6"/>
+<path class="cut" d="M100.00 149.00L157.00 149.00 M157.00 100.00L100.00 100.00 M157.00 149.00L157.00 100.00 M100.00 100.00L100.00 149.00"/>
+<rect x="122.30" y="115.05" width="26.45" height="18.90" rx="0.30" class="p big" data-f="F" data-b="mcu" data-r="U1" data-t="Processor module" data-d="ESP32-S3 with Wi-Fi and Bluetooth, 16 MB of flash and 8 MB of RAM." data-pn="ESP32-S3-WROOM-1"/>
+<rect x="117.81" y="106.43" width="21.35" height="6.15" rx="0.30" class="p big" data-f="B" data-b="mech" data-r="J4" data-t="Board-to-board header" data-d="Carries the 5 V rail and the isolated signals from the power board."/>
+<rect x="106.95" y="131.60" width="10.10" height="6.80" rx="0.30" class="p big" data-f="F" data-b="mcu" data-r="SW1" data-t="User button" data-d="Pressed through a plunger in the cover."/>
+<rect x="125.03" y="139.80" width="9.94" height="6.40" rx="0.30" class="p big" data-f="F" data-b="mcu" data-r="J5" data-t="USB-C service port" data-d="Reached through the front cover for setup and service. Isolated from the mains."/>
+<rect x="111.90" y="100.30" width="5.40" height="7.40" rx="0.30" class="p big" data-f="F" data-b="periph" data-r="U11" data-t="FRAM memory" data-d="Stores energy counters and the event log without wearing out." data-pn="MB85RS256B"/>
+<rect x="135.85" y="138.50" width="3.50" height="7.00" rx="0.30" class="p big" data-f="F" data-b="power" data-r="D4" data-t="Service power diode" data-d="Lets USB power the logic on the bench, with no mains connected."/>
+<rect x="118.67" y="140.35" width="5.06" height="4.50" rx="0.30" class="p big" data-f="F" data-b="power" data-r="L1" data-t="Regulator inductor" data-d="Energy store of the 3.3 V regulator."/>
+<rect x="118.15" y="125.25" width="3.30" height="5.50" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="U8" data-t="Fault latch" data-d="Keeps the relays open after a fault until the cause is cleared on purpose."/>
+<rect x="140.05" y="101.85" width="3.90" height="3.90" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="U5" data-t="Window watchdog" data-d="Opens the relays if the firmware stops answering, or answers too fast." data-pn="TPS3430"/>
+<rect x="110.95" y="112.35" width="4.60" height="3.20" rx="0.30" class="p big" data-f="F" data-b="periph" data-r="C32" data-t="Backup supercapacitor" data-d="Keeps the clock running while the mains is off."/>
+<rect x="150.95" y="101.70" width="4.10" height="3.40" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="U7" data-t="Logic gate" data-d="Sets the fault latch on overcurrent, low supply or watchdog expiry."/>
+<rect x="145.45" y="101.70" width="4.10" height="3.40" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="U6" data-t="Logic gate" data-d="Part of the hardware safety chain."/>
+<rect x="118.10" y="118.95" width="3.40" height="4.10" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="U10" data-t="Relay gate, neutral pole" data-d="The neutral relay can only close when the watchdog is happy and no fault is latched."/>
+<rect x="118.10" y="112.75" width="3.40" height="4.10" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="U9" data-t="Relay gate, line pole" data-d="The line relay can only close when the watchdog is happy and no fault is latched."/>
+<rect x="138.95" y="134.50" width="4.10" height="3.40" rx="0.30" class="p big" data-f="F" data-b="power" data-r="U4" data-t="Supply monitor" data-d="Signals a falling 5 V rail early, so the relays and the memory are put in a safe state first." data-pn="TPS3808"/>
+<rect x="127.95" y="135.90" width="4.10" height="3.40" rx="0.30" class="p big" data-f="F" data-b="mcu" data-r="U2" data-t="USB protection" data-d="Protects the USB lines against electrostatic discharge." data-pn="USBLC6-2"/>
+<rect x="114.35" y="140.30" width="4.10" height="3.40" rx="0.30" class="p big" data-f="F" data-b="power" data-r="U3" data-t="3.3 V regulator" data-d="Synchronous buck from the 5 V rail." data-pn="TLV62569"/>
+<rect x="150.08" y="141.30" width="3.84" height="3.40" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="Q2" data-t="Relay driver" data-d="Drives the neutral relay coil."/>
+<rect x="144.08" y="141.30" width="3.84" height="3.40" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="Q1" data-t="Relay driver" data-d="Drives the line relay coil."/>
+<rect x="121.70" y="101.80" width="3.80" height="3.20" rx="0.30" class="p big" data-f="F" data-b="periph" data-r="U12" data-t="Real-time clock" data-d="Keeps time through power cuts, on the supercapacitor." data-pn="RV-3028-C7"/>
+<rect x="119.71" y="134.80" width="2.30" height="4.60" rx="0.30" class="p big" data-f="F" data-b="power" data-r="C11" data-t="Capacitor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="122.56" y="136.95" width="4.60" height="2.30" rx="0.30" class="p big" data-f="F" data-b="power" data-r="C10" data-t="Capacitor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="150.28" y="145.33" width="4.56" height="2.24" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="R28" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="144.28" y="145.33" width="4.56" height="2.24" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="R25" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="127.07" y="103.16" width="2.50" height="3.30" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="JP1" data-t="Watchdog reset jumper" data-d="Open for development, closed in the product."/>
+<rect x="139.46" y="112.25" width="3.40" height="1.96" rx="0.30" class="p big" data-f="F" data-b="mcu" data-r="C1" data-t="Capacitor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="111.78" y="139.30" width="1.96" height="3.40" rx="0.30" class="p big" data-f="F" data-b="power" data-r="C14" data-t="Capacitor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="107.56" y="139.52" width="3.40" height="1.96" rx="0.30" class="p big" data-f="F" data-b="power" data-r="C15" data-t="Capacitor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="109.75" y="145.15" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mcu" data-r="TP4" data-t="Test point" data-d="Bench test point."/>
+<rect x="106.95" y="142.35" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mcu" data-r="TP7" data-t="Test point" data-d="Bench test point."/>
+<rect x="107.75" y="100.35" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mech" data-r="FID3" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="101.35" y="145.15" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mcu" data-r="TP1" data-t="Test point" data-d="Bench test point."/>
+<rect x="104.15" y="145.15" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mcu" data-r="TP2" data-t="Test point" data-d="Bench test point."/>
+<rect x="106.95" y="145.15" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mcu" data-r="TP3" data-t="Test point" data-d="Bench test point."/>
+<rect x="118.75" y="145.95" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mech" data-r="FID2" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="101.35" y="142.35" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mcu" data-r="TP5" data-t="Test point" data-d="Bench test point."/>
+<rect x="101.35" y="138.15" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mech" data-r="FID1" data-t="Fiducial" data-d="Optical mark for the assembly machine."/>
+<rect x="104.15" y="142.35" width="2.50" height="2.50" rx="1.25" class="p big" data-f="F" data-b="mcu" data-r="TP6" data-t="Test point" data-d="Bench test point."/>
+<rect x="130.09" y="102.89" width="3.20" height="1.90" rx="0.30" class="p big" data-f="F" data-b="safety" data-r="D5" data-t="Watchdog reset diode" data-d="Lets the watchdog restart the processor when the jumper is closed."/>
+<rect x="103.60" y="102.20" width="2.00" height="2.40" rx="0.30" class="p" data-f="F" data-b="periph" data-r="U13" data-t="Ambient sensor" data-d="Temperature and humidity inside the enclosure." data-pn="SHT40"/>
+<rect x="110.52" y="124.27" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="D3" data-t="Blue status light" data-d="Under a light pipe in the front cover."/>
+<rect x="113.72" y="124.27" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="R5" data-t="Resistor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="125.85" y="112.56" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R24" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="118.26" y="105.05" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R44" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="112.50" y="121.21" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R41" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="113.72" y="108.27" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="R3" data-t="Resistor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="101.37" y="101.22" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="periph" data-r="C33" data-t="Capacitor" data-d="Decoupling or pull-ups of the memory, clock and sensor."/>
+<rect x="110.52" y="116.27" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="D2" data-t="Red status light" data-d="Under a light pipe in the front cover."/>
+<rect x="103.45" y="105.37" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="periph" data-r="R51" data-t="Resistor" data-d="Decoupling or pull-ups of the memory, clock and sensor."/>
+<rect x="110.52" y="108.27" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="D1" data-t="Green status light" data-d="Under a light pipe in the front cover."/>
+<rect x="122.29" y="112.81" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R23" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="116.07" y="119.52" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C26" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="114.97" y="110.22" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="periph" data-r="C31" data-t="Capacitor" data-d="Decoupling or pull-ups of the memory, clock and sensor."/>
+<rect x="106.24" y="103.37" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="periph" data-r="R52" data-t="Resistor" data-d="Decoupling or pull-ups of the memory, clock and sensor."/>
+<rect x="109.74" y="103.96" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R45" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="117.87" y="101.52" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="periph" data-r="C30" data-t="Capacitor" data-d="Decoupling or pull-ups of the memory, clock and sensor."/>
+<rect x="111.50" y="110.40" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R46" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="113.72" y="116.27" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="R4" data-t="Resistor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="116.07" y="112.82" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C25" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="116.07" y="126.52" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C24" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="151.52" y="105.67" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C23" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="142.84" y="108.72" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R43" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="139.26" y="110.24" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="R1" data-t="Resistor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="146.02" y="105.67" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C22" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="112.99" y="144.22" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="power" data-r="R11" data-t="Resistor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="134.15" y="103.15" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R20" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="134.16" y="105.12" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="periph" data-r="R50" data-t="Resistor" data-d="Decoupling or pull-ups of the memory, clock and sensor."/>
+<rect x="131.14" y="113.11" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R40" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="140.29" y="106.57" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C21" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="135.68" y="113.00" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="C2" data-t="Capacitor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="115.23" y="146.48" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="power" data-r="C13" data-t="Capacitor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="143.34" y="111.42" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="C3" data-t="Capacitor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="124.19" y="134.89" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="R2" data-t="Resistor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="115.06" y="144.32" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="power" data-r="R10" data-t="Resistor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="112.59" y="129.00" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R42" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="118.52" y="131.37" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R26" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="137.71" y="103.12" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C20" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="145.39" y="110.76" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R47" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="126.88" y="146.69" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="R6" data-t="Resistor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="140.38" y="144.50" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C27" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="140.32" y="142.49" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R33" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="143.77" y="137.70" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="power" data-r="C16" data-t="Capacitor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="149.53" y="137.25" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="C28" data-t="Capacitor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="130.64" y="146.85" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="R7" data-t="Resistor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="145.90" y="138.99" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R36" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="132.56" y="134.57" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="mcu" data-r="C4" data-t="Capacitor" data-d="Supports the processor: decoupling, pull-ups, LED current or USB-C setup."/>
+<rect x="140.14" y="140.47" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="power" data-r="C17" data-t="Capacitor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="150.47" y="139.35" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="safety" data-r="R27" data-t="Resistor" data-d="Timing, decoupling or default-off bias of the safety chain."/>
+<rect x="140.12" y="138.47" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="power" data-r="R13" data-t="Resistor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="136.13" y="134.62" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="power" data-r="C12" data-t="Capacitor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="143.66" y="135.47" width="2.96" height="1.46" rx="0.30" class="p" data-f="F" data-b="power" data-r="R12" data-t="Resistor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="147.50" y="134.55" width="1.46" height="2.96" rx="0.30" class="p" data-f="F" data-b="power" data-r="R14" data-t="Resistor" data-d="Decoupling, feedback or timing of the power supply."/>
+<rect x="135.80" y="100.40" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="safety" data-r="TP13" data-t="Test point" data-d="Bench test point."/>
+<rect x="129.20" y="100.40" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="safety" data-r="TP11" data-t="Test point" data-d="Bench test point."/>
+<rect x="127.00" y="100.40" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="safety" data-r="TP10" data-t="Test point" data-d="Bench test point."/>
+<rect x="138.00" y="100.40" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="safety" data-r="TP15" data-t="Test point" data-d="Bench test point."/>
+<rect x="133.60" y="100.40" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="safety" data-r="TP16" data-t="Test point" data-d="Bench test point."/>
+<rect x="146.35" y="107.97" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="safety" data-r="TP14" data-t="Test point" data-d="Bench test point."/>
+<rect x="131.40" y="100.40" width="2.00" height="2.00" rx="1.00" class="p" data-f="F" data-b="safety" data-r="TP12" data-t="Test point" data-d="Bench test point."/>
+<g class="lbl" aria-hidden="true"><text x="135.53" y="124.94" data-f="F">ESP32-S3</text><text x="130.00" y="143.44" data-f="F">USB-C</text><text x="142.00" y="104.24" data-f="F">WDT</text><text x="119.80" y="128.44" data-f="F">LATCH</text><text x="114.60" y="104.44" data-f="F">FRAM</text><text x="123.60" y="103.84" data-f="F">RTC</text></g>
+</svg>
+  <div class="mcb-info" aria-live="polite">
+    <p class="mcb-k">Control board · 57 × 49 mm · 4 layers</p>
+    <p class="mcb-t">Tap a part or a section</p>
+    <p class="mcb-d">It sits above the power board, behind the front cover.</p>
+  </div>
+</figure>

@@ -24,4 +24,6 @@ layout: default
   {% endif %}
 
   {% include comments.html %}
+
+  {% if page.coming_next %}<p class="next-link"><a href="{{ page.coming_next | relative_url }}">What's coming next →</a></p>{% endif %}
 </article>

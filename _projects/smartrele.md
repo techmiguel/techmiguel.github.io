@@ -9,6 +9,7 @@ description: A single-channel Wi-Fi relay for 110–120 VAC and 10 A loads, buil
 tags: [ESP8266, KiCad, Mains, Power]
 image: https://raw.githubusercontent.com/techmiguel/smartRele/main/docs/pcb_top.png
 featured: true
+coming_next: /projects/smartrele/next/
 status: "fabricated"
 status_es: "fabricado"
 status_kind: "ok"
