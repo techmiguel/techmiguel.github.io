@@ -9,6 +9,7 @@ description: A 60 GHz radar ceiling sensor designed to count people, read their 
 tags: [60 GHz radar, Matter, KiCad, C]
 image: /assets/img/stillpoint/og.jpg
 cover: false
+coming_next: /projects/stillpoint/next/
 status: "not fabricated (yet)"
 status_es: "sin fabricar (todavía)"
 status_kind: "design"
